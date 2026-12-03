@@ -81,3 +81,33 @@ bash <(curl -Ls https://raw.githubusercontent.com/Dushnilin/tachyon-ui/main/inst
 11. [Полный справочник по всем вкладкам, кнопкам и модалкам UI](docs/ru/11-ui-every-tab-and-button-guide.md)
 12. [Универсальный Мастер настройки (все режимы, сайт, балансировщики, Vault доступов) и возможности `v0.5.0-rc.1`](docs/ru/12-unified-setup-wizard-and-v050.md)
 13. [Каталог всех 27 протокольных гайдов (`docs/ru/protocols/`)](docs/ru/protocols/README.md)
+
+---
+
+## Сообщество, экосистема и поддержка проекта
+
+- **Telegram-канал и новости:** [`@tachyon_proxy`](https://t.me/tachyon_proxy)
+- **GitHub разработчика:** [`@Dushnilin`](https://github.com/Dushnilin)
+
+### Репозитории экосистемы Tachyon
+
+| Репозиторий | Назначение |
+| :--- | :--- |
+| [tachyon-core](https://github.com/Dushnilin/tachyon-core) | Pure-Rust сетевое ядро маршрутизации, протоколов (`TewFai`, VLESS REALITY, Hysteria2, TUIC, AmneziaWG) и балансировщиков |
+| [tachyon-ui](https://github.com/Dushnilin/tachyon-ui) | Панель управления, документация, установщик и мультинодовый кластер `Master ↔ Child` |
+| [tachyon-lists](https://github.com/Dushnilin/tachyon-lists) | Актуальные списки маршрутизации РФ, подсетей, доменов, банков, сервисов и правил `.trs` |
+| [tachyon-installer](https://github.com/Dushnilin/tachyon-installer) | Автоматический установщик и скрипты развёртывания экосистемы Tachyon на серверах и роутерах |
+| [tachyon (OpenWrt)](https://github.com/Dushnilin/tachyon) | Клиент и прошивки для роутеров OpenWrt с маршрутизацией `nftables`/PBR и минимальным потреблением RAM |
+| [tachyon-desync](https://github.com/Dushnilin/tachyon-desync) | Инструмент низкоуровневой десинхронизации пакетов и обхода DPI для Windows и Linux |
+
+### Поддержать разработку
+
+| Способ | Ссылка или адрес |
+| :--- | :--- |
+| **Boosty (Подписка и донат)** | https://boosty.to/tachyon |
+| **СБП (Ozon Банк)** | https://finance.ozon.ru/apps/sbp/ozonbankpay/019af2ed-d158-77a9-a698-2805a5e61be5 |
+| **Карты РФ и СБП (CloudTips)** | https://pay.cloudtips.ru/p/449c5ef9 |
+| **Bitcoin (BTC)** | `bc1q9ehdv7y9g948jejyflkq7xmau3tytgunxgh35h` |
+| **Ethereum (ETH / ERC-20)** | `0x6CB7a4547eD62EF64990D5C6B5D9fdA58EB223E6` |
+| **TON (The Open Network)** | `UQDPhLRjMz5KltDLACAT3YXXHDVEtIDOHky2i33ZIOtsMEoR` |
+| **Solana (SOL)** | `3csTGaNeU9KjhCKHEKAU3XLS5UfVjEeBVhXihpsETZwh` |

@@ -69,3 +69,33 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 11. [Complete UI Reference: Every Tab, Modal, Control & Button](docs/en/11-ui-every-tab-and-button-guide.md)
 12. [Unified Setup Wizard (All Modes, Stealth Site, Balancers, Credentials Vault) & `v0.5.0-rc.1` Modules](docs/en/12-unified-setup-wizard-and-v050.md)
 13. [27-Protocol & Transport Reference Catalog (`01..27`)](docs/en/protocols/README.md)
+
+---
+
+## Community, Ecosystem & Support
+
+- **Telegram Channel:** [`@tachyon_proxy`](https://t.me/tachyon_proxy)
+- **GitHub Profile:** [`@Dushnilin`](https://github.com/Dushnilin)
+
+### Tachyon Ecosystem Repositories
+
+| Repository | Purpose |
+| :--- | :--- |
+| [tachyon-core](https://github.com/Dushnilin/tachyon-core) | Pure-Rust routing engine, protocol stack (`TewFai`, VLESS REALITY, Hysteria2, TUIC, AmneziaWG), and balancers |
+| [tachyon-ui](https://github.com/Dushnilin/tachyon-ui) | Control panel, documentation, installer, and `Master ↔ Child` cluster management |
+| [tachyon-lists](https://github.com/Dushnilin/tachyon-lists) | Curated `.trs` routing lists for domains, subnets, services, and selective delivery |
+| [tachyon-installer](https://github.com/Dushnilin/tachyon-installer) | Automated deployment scripts for Linux servers and routers |
+| [tachyon (OpenWrt)](https://github.com/Dushnilin/tachyon) | Low-RAM OpenWrt router client and firmware with transparent `nftables`/PBR routing |
+| [tachyon-desync](https://github.com/Dushnilin/tachyon-desync) | Low-level packet desynchronization and DPI circumvention tool for Windows and Linux |
+
+### Support Development
+
+| Method | Link or Address |
+| :--- | :--- |
+| **Boosty (Subscription & Donations)** | https://boosty.to/tachyon |
+| **SBP (Ozon Bank)** | https://finance.ozon.ru/apps/sbp/ozonbankpay/019af2ed-d158-77a9-a698-2805a5e61be5 |
+| **RU Cards & SBP (CloudTips)** | https://pay.cloudtips.ru/p/449c5ef9 |
+| **Bitcoin (BTC)** | `bc1q9ehdv7y9g948jejyflkq7xmau3tytgunxgh35h` |
+| **Ethereum (ETH / ERC-20)** | `0x6CB7a4547eD62EF64990D5C6B5D9fdA58EB223E6` |
+| **TON (The Open Network)** | `UQDPhLRjMz5KltDLACAT3YXXHDVEtIDOHky2i33ZIOtsMEoR` |
+| **Solana (SOL)** | `3csTGaNeU9KjhCKHEKAU3XLS5UfVjEeBVhXihpsETZwh` |
