@@ -327,12 +327,58 @@ OPEN_WEB_PORTS="${OPEN_WEB_PORTS:-0}"
 info "Открытие портов панели (${PANEL_PORT}/tcp) и всех протоколов (8441-8472/tcp+udp)..."
 
 # Извлекаем все настроенные порты инбаундов и опциональные web-порты (80/443) из tachyon-ui.json
+extract_public_inbound_ports() {
+    local cfg="$1"
+    if command -v python3 >/dev/null 2>&1; then
+        python3 - "$cfg" <<'PYEOF' 2>/dev/null || true
+import json, sys
+try:
+    with open(sys.argv[1], "r", encoding="utf-8") as f:
+        data = json.load(f)
+except Exception:
+    sys.exit(0)
+ports = set()
+for inb in data.get("inbounds") or []:
+    if not isinstance(inb, dict) or not inb.get("enabled", True):
+        continue
+    proto = str(inb.get("protocol") or "").strip().lower()
+    if proto == "cloudflared":
+        continue
+    listen = str(inb.get("listen") or "").strip().lower()
+    if listen in ("127.0.0.1", "::1", "localhost", "[::1]") or listen.startswith("127."):
+        continue
+    if proto in ("mixed", "socks", "http"):
+        clients = inb.get("clients") or []
+        if not any(isinstance(c, dict) and c.get("enabled", True) for c in clients):
+            continue
+    p = inb.get("port") or 0
+    if isinstance(p, int) and p > 0:
+        ports.add(p)
+for p in sorted(ports):
+    print(p)
+PYEOF
+    elif command -v jq >/dev/null 2>&1; then
+        jq -r '
+            (.inbounds // [])[]
+            | select((.enabled // true) == true)
+            | (.protocol // "" | ascii_downcase) as $pr
+            | select($pr != "cloudflared")
+            | (.listen // "" | ascii_downcase) as $ls
+            | select(($ls != "127.0.0.1") and ($ls != "::1") and ($ls != "localhost") and ($ls != "[::1]") and (($ls | startswith("127.")) | not))
+            | select((["mixed", "socks", "http"] | index($pr)) == null or ((.clients // []) | any((.enabled // true) == true)))
+            | .port // 0 | select(. > 0)
+        ' "$cfg" 2>/dev/null | sort -nu || true
+    else
+        grep -o '"port": *[0-9]*' "$cfg" | awk -F: '{gsub(/ /,"",$2); if ($2 != 10808 && $2 != 10809 && $2 != 10810) print $2}' | sort -nu
+    fi
+}
+
 INB_PORTS=()
 WEB_PORTS=()
 if [[ -f "$DATA_DIR/tachyon-ui.json" ]]; then
     while IFS= read -r p; do
         [[ -n "$p" && "$p" -gt 0 ]] && INB_PORTS+=("$p")
-    done < <(grep -o '"port": *[0-9]*' "$DATA_DIR/tachyon-ui.json" | awk -F: '{gsub(/ /,"",$2); print $2}' | sort -nu)
+    done < <(extract_public_inbound_ports "$DATA_DIR/tachyon-ui.json")
 
     CFG_HTTP_PORT=$(grep -o '"web_http_port": *[0-9]*' "$DATA_DIR/tachyon-ui.json" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
     CFG_HTTPS_PORT=$(grep -o '"web_https_port": *[0-9]*' "$DATA_DIR/tachyon-ui.json" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
