@@ -1,0 +1,71 @@
+# Tachyon-UI
+
+**English** | [Русский](README.ru.md)
+
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.0-rc.1` + `tachyon-core 0.7.0-rc.1`): a single static binary with zero C dependencies or external runtimes, an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+
+> **New in `v0.5.0-rc.1`:** **Unified Setup Wizard** (`Standalone`, `Master + Fleet 1..50 nodes` over SSH & existing panels, `Child`) with built-in **Domain / SSL / Stealth Web (`Unified 443 Front`)** setup, per-protocol site requirement checks (`naive_https` requires domain + stealth site), extended presets (`amneziawg` randomized `H1..H4` / `MTU 1280` / Port Hopping, `wireguard`, `hysteria2_salamander`), dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`) & service routing (`svc-ai`, `svc-youtube`, `svc-streaming`, `svc-social`, `svc-gaming`, `svc-dev`, `svc-telegram`, `ru_direct`, custom), and a RAM-backed **Credentials Vault** (30-min TTL + manual wipe, QR, `.TXT`/`.JSON` export); **TOTP 2FA (RFC 6238)** + IP Allowlist + `ctl reset-2fa`; **Cloud Backups** (pure-Rust S3/R2 SigV4 & WebDAV); **Squads (`AccessGroupRecord`) & Subscription Response Rules (`SRR`)**; **VPS Billing**, **Host Bandwidth Guard (`80%`/`95%`)**, **Soft `FUP`** & **RRD Analytics (`24h/7d/30d/90d`)**; **HMAC-SHA256 Webhooks**; and **1-Click Cloudflare WARP / WARP+ Manager**. See [Unified Setup Wizard & v0.5.0-rc.1 Guide](docs/en/12-unified-setup-wizard-and-v050.md), [Complete Guide](docs/en/00-complete-guide.md), [Full Cluster Setup Guide](docs/en/07-full-setup-and-cluster-guide.md), [Complete UI Reference](docs/en/11-ui-every-tab-and-button-guide.md), and [27-Protocol Catalog](docs/en/protocols/README.md).
+
+---
+
+## Key Features (version `v0.5.0-rc.1`)
+
+| Subsystem | Capabilities |
+| :--- | :--- |
+| **Unified Setup Wizard & Credentials Vault** | 6-step wizard for `Standalone`, `Master + Fleet (1..50 nodes)`, and `Child`: parallel SSH/API rollout (`Semaphore(3)`), Bulk Paste, per-node protocol/WARP overrides, built-in Domain/SSL/Stealth Web (`Unified 443 Front`) setup with protocol site-requirement checks, dynamic balancers, Dry-Run preview, `retry-failed`, and a RAM-backed Credentials Vault (URLs, logins, passwords, Cluster Tokens, QR, Child bulk-import line, `.TXT`/`.JSON` export, 30-min TTL + manual clear). |
+| **Zero-C Pure Rust Stack, CLI & 16 Themes** | Single static binary (`linux-amd64`, `linux-arm64` `musl`, and `windows-amd64`) with embedded responsive SPA (`ui.html`, zero `backdrop-filter` overhead). TLS powered 100% by pure Rust (`rustls`, `tokio-rustls`, `oxitls-rustcrypto-provider`). HTTP `gzip`, precompressed `UI_HTML` cache, `ETag`/`304`, Keep-Alive (up to 128 reqs/conn), first-run **Setup Wizard**, **`tachyon-panel ctl`** CLI (`status`, `url`, `reset-pass`, `reset-2fa`, `backup`, `restore`, `operators`, `menu`), and **16 built-in themes**. |
+| **Dual HTTP + HTTPS, Dual-Stack IPv6 & Decoy Proxy** | Simultaneous HTTP/HTTPS and **Dual-Stack IPv6 (`::`)** on one port, **Decoy Reverse Proxy (`decoy_upstream`)**, 6 built-in cover site templates, custom `.zip` hosting (`<= 15 MiB`), and active Honeypot. |
+| **Domain Roles, ACME, ECH & Unified 443 Front** | Named **Domain Profiles** (`Direct`, `Cdn`, `CdnIpPool` with `probe-cdn`, `Worker`, `Relay`, and strict **`SubOnly`** blocking `/` & `/api/*` with `404`), **5 binding profiles** (`dual_single_port`, `native_80_443`, `reality_self_steal`, `reverse_proxy`, `unified_443_front`), built-in ACME HTTP-01 / Cloudflare DNS-01, **ECH (`ech=1`)**, and **Split xHTTP (`downloadSettings`)**. |
+| **RBAC, 2FA, IP Allowlist, Cloud Backups & Webhooks** | **`Owner` / `Operator` / `Reseller`** roles with isolated subscriptions and 60s traffic quota checks, **TOTP 2FA (RFC 6238)** + 8 recovery codes, **Admin IP/CIDR Allowlist**, new-IP login alerts, **`tyk_*` Scoped API Keys** (`read_only`, `billing`, `admin`), **OpenAPI 3.1.0** (`/api/openapi.json`), pure-Rust **S3 / Cloudflare R2 / WebDAV Cloud Backups** (SigV4, `.tybk`, retention), **Event Webhooks** with HMAC-SHA256 (`json`/`discord`/`telegram` + SSRF guard), PBKDF2-HMAC-SHA256, `AuditLog`, automated `UFW` / `firewalld` / `iptables` / `ip6tables` rules (`tachyon-ui:managed`), strict `web_base_path`, and 9-check Self-Audit (`0–100`). |
+| **Stealth Subscriptions, Squads, SRR & Billing** | **Squads (`AccessGroupRecord`)** with auto-sync, **Subscription Response Rules (`SRR`)** by OS / `User-Agent` / countries, quota/expiry info pseudo-nodes, **VPS Billing (`NodeBillingConfig`)**, **Host Bandwidth Guard (`80%` warn / `95%` pause)**, traffic multipliers, Soft **`FUP`** & `speed_limit_mbps`, billing-day resets, **RRD Time-Series Analytics (`24h | 7d | 30d | 90d`)**, path suffixes (`/sub/<id>/{auto,clash,singbox,wg,wireguard,raw,openwrt}`), portal `?lang=ru|en`, **Child-Only** mode, **Preview / URI Inspector / Header Inspector**, **Bulk Create (<= 1000, `N × M <= 10,000` guard)**, CSV/JSON migration (**`Dry Run`**), independent HWID `device_limit` vs `ip_limit`, Covert Knock, and WireGuard/AmneziaWG `.conf` export. |
+| **`tachyon-core` Balancers & WARP** | All 12 `urltest` modes, **dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`)** across JSON and Clash YAML, auto-generated `country-*` / `proto-*` / `svc-*` rules, full `balancer` object (`pool`, `pool_tolerance`, `sticky_hash`, `quota_mib`, `tiers`), `selector` (`auto_failover`, live switching), multi-hop `chain`, and **1-Click Cloudflare WARP / WARP+** with Anycast endpoint rotation. |
+| **Protocols, Routing & Automation** | **TewFai Multi-Carrier** (`quic`/`tcp`/`http`, `salamander`/`gecko`, `xhttp`, `desync`, `sni_pool`, `server_ports`, `handover`), VLESS/REALITY, VMess, Trojan, Hysteria/Hy2, TUIC, AnyTLS, Naive, ShadowTLS, WireGuard/AWG (Port Hopping, automatic free `wg_client_ip` allocation), MASQUE (`keep_alive_period: 20s`, `idle_timeout: 50s`), FPTN, TrustTunnel, OpenConnect, Mieru, Snell, MTProto (`mtproto`/`mtproxy` + 1-click **`Telegram WebSocket (KWS)`** `telegram-ws`/`kws` & `sub_client_telegram_ws`), WDTT, Sudoku, Cloudflared, SSH, Tor, Bridge, Desync; country groups with zero-reload metadata edits & batch country actions; `.trs` lists, `time_window`, `udp_nat_mode`, `smart_queue`, SNI scanner, Auto-Healer, Unlock Probe, Cloudflare DNS Failover, Zero-Traffic Watchdog, and Smart Relay Failover. |
+| **SmartDNS v2 / GeoHide & SNI Proxy** | Built-in pure-Rust DNS server (UDP/TCP `:53` with automatic `systemd-resolved` fallback), DoH (RFC 8484 `/dns-query`), DoT (`:853`), and transparent SNI proxy (`:443` / `:80`) over `direct` or `socks5` (including Child SOCKS5 bridge egress) for PS5, Xbox, Nintendo Switch, SmartTVs, desktops, and routers. 6 curated presets, built-in AdBlock, Open Resolver / Open Proxy protection (`allow_public=false`, `/dns-bind/<token>` DDNS link), live query log, and a 4-step Setup Wizard. |
+| **Unified Cluster, Fuzzer, AI Doctor v3.0 & Bot** | **Unified Master ↔ Child** control (`#topbar-node-switch`, **Manage** button, `/api/nodes/:id/proxy/*`, instant client + `cached_remote_inbounds` auto-sync, **Offline-First Delta Sync** with `last_sync_seq` / `pending_delta_count` / `Sync Delta`), **4-step Cluster & SSH Wizard**, end-to-end **Dual-Stack IPv6 (`::`)** (`[ipv6]:port` URLs, `curl -6`/`curl -g`, `tls_insecure` & SHA-256 pinning), pre-flight **`tachyon-core check -c`** & SHA-256 config skip, **Packet Strategy Fuzzer**, **AI Doctor v3.0**, built-in Telegram bot + Mini App, `Live Connections Dock` (`Ctrl+\``), `Alt+P` Privacy Mask, and `Ctrl+K` Command Palette. |
+
+---
+
+## Quick Start
+
+### One-Command Installer (Ubuntu / Debian / RHEL / Alpine Linux)
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/Dushnilin/tachyon-ui/main/install.sh)
+```
+
+The installer sets up the `tachyon-ui` binary, a `systemd` service, and the `tachyon-panel` CLI, opens the panel port in the firewall, and prints the panel URL and initial credentials (change them immediately in Settings after first sign-in).
+
+See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMIN_PASS`, `PANEL_PORT`, `PUBLIC_IP`, `SERVER_COUNTRY`, `OPEN_WEB_PORTS`), static `x86_64`/`aarch64` `musl` cross-compilation, automated firewall management, and CLI tools (`tachyon-panel info`, `reset-pass`, `reset-path`, `open-web-ports`, `tachyon-ui --reset-creds`).
+
+---
+
+## Interface Overview
+
+![Tachyon-UI Dashboard](docs/images/en/02-dashboard.png)
+
+| Masking Wizard: Domain & Unified 443 Front | Balancer Builder (12 `urltest` Modes, `tiers`, `chain`) |
+| :---: | :---: |
+| ![Domain & Unified 443 Front Wizard](docs/images/en/28-wizard-domain-unified443.png) | ![Balancer Builder](docs/images/en/12-sub-modal-balancers.png) |
+| **4-Step Cluster & SSH Wizard** | **Unified Child Context Banner** |
+| ![Cluster & Server Wizard Step 1](docs/images/ui/en/ui-11-cluster-wizard-step1.png) | ![Unified Master-Child Context Banner](docs/images/ui/en/ui-14-child-context-banner.png) |
+| **Packet Strategy Fuzzer (`desync` Sandbox)** | **AI Doctor v3.0 (14 Checks, 6 Subsystems)** |
+| ![Packet Strategy Fuzzer Modal](docs/images/ui/en/ui-15-strategy-fuzzer-modal.png) | ![AI Doctor v3.0 Overview](docs/images/ui/en/ui-16-ai-doctor-overview.png) |
+
+---
+
+## Documentation Index (`v0.5.0-rc.1`)
+
+0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
+1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)
+2. [Public Website, Dual HTTP+HTTPS, Domain Profiles, ACME & Self-Audit](docs/en/02-stealth-web-domain-tls.md)
+3. [Subscriptions, Web Portal, Vouchers & Tachyon Covert Knock](docs/en/03-subscriptions-and-covert-knock.md)
+4. [Balancers (12 `urltest` Modes, Dynamic `@all`/`@country`/`@proto`/`@node`), `chain` & Routing](docs/en/04-balancers-chain-and-routes.md)
+5. [Protocols, Multi-Node Clusters, Cascades & Telegram Bot](docs/en/05-protocols-nodes-and-tgbot.md)
+6. [Core Diagnostics, Privacy Mask (`Alt+P`) & REST API Reference](docs/en/06-diagnostics-privacy-and-api.md)
+7. [Full Step-by-Step Guide: Panel Setup, Personal Cluster & Unified Subscription](docs/en/07-full-setup-and-cluster-guide.md)
+8. [Self-Hosted SmartDNS / GeoHide, SNI Proxy, DoH/DoT & Setup Wizard](docs/en/08-smartdns-geohide-guide.md)
+9. [Tachyon Protocol Encyclopedia: From Flagship TewFai to WireGuard, QUIC & Utility Transports](docs/en/09-protocols-encyclopedia.md)
+10. [Tachyon 2.0 Router Subscription Guide: Country Groups, Balancers & Native JSON](docs/en/10-tachyon-router-subscription-guide.md)
+11. [Complete UI Reference: Every Tab, Modal, Control & Button](docs/en/11-ui-every-tab-and-button-guide.md)
+12. [Unified Setup Wizard (All Modes, Stealth Site, Balancers, Credentials Vault) & `v0.5.0-rc.1` Modules](docs/en/12-unified-setup-wizard-and-v050.md)
+13. [27-Protocol & Transport Reference Catalog (`01..27`)](docs/en/protocols/README.md)
