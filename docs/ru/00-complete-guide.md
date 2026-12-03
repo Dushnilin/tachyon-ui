@@ -1,8 +1,8 @@
-# 0. Сводный путеводитель: от чистого сервера до продакшена (Tachyon-UI v0.5.0-rc.3)
+# 0. Сводный путеводитель: от чистого сервера до продакшена (Tachyon-UI v0.5.0)
 
-[English version](../en/00-complete-guide.md) | [К оглавлению](../../README.ru.md) | [Полный справочник UI](./11-ui-every-tab-and-button-guide.md) | [Универсальный Мастер (v0.5.0-rc.3)](./12-unified-setup-wizard-and-v050.md) | [Каталог 27 протоколов](./protocols/README.md)
+[English version](../en/00-complete-guide.md) | [К оглавлению](../../README.ru.md) | [Полный справочник UI](./11-ui-every-tab-and-button-guide.md) | [Универсальный Мастер (v0.5.0)](./12-unified-setup-wizard-and-v050.md) | [Каталог 27 протоколов](./protocols/README.md)
 
-Этот документ объединяет всю архитектуру **Tachyon-UI `v0.5.0-rc.3`** (`tachyon-core 0.7.0-rc.5`) в единую карту внедрения: от быстрого старта через **Универсальный Мастер настройки** (`Standalone` / `Master + Fleet` / `Child` + сайт-прикрытие + Vault доступов) и серверного CLI **`tachyon-panel ctl`** до единого мультинодового кластера `Master ↔ Child` (со сквозным Dual-Stack IPv6 `::`, автосинхронизацией и Offline-First Delta Sync), **TOTP 2FA**, **Cloud Backups (S3/R2/WebDAV)**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD-аналитики**, **Event Webhooks**, **1-Click Cloudflare WARP**, нативного **Telegram MTProxy (Fake-TLS)** и улучшенного редактора балансировщиков, доменных ролей (`SubOnly`, `CdnIpPool`, ECH, Split xHTTP, `decoy_upstream`), RBAC и Scoped API Keys (`tyk_*`), роутерных подписок `Tachyon 2.0`, встроенного `SmartDNS v2 / GeoHide`, **Packet Strategy Fuzzer**, **AI Doctor v3.0** и коммерческого сервиса через Telegram-бота.
+Этот документ объединяет всю архитектуру **Tachyon-UI `v0.5.0`** (`tachyon-core 0.7.0-rc.5`) в единую карту внедрения: от быстрого старта через **Универсальный Мастер настройки** (`Standalone` / `Master + Fleet` / `Child` + сайт-прикрытие + Vault доступов) и серверного CLI **`tachyon-panel ctl`** до единого мультинодового кластера `Master ↔ Child` (со сквозным Dual-Stack IPv6 `::`, автосинхронизацией и Offline-First Delta Sync), **TOTP 2FA**, **Cloud Backups (S3/R2/WebDAV)**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD-аналитики**, **Event Webhooks**, **1-Click Cloudflare WARP**, нативного **Telegram MTProxy (Fake-TLS)** и улучшенного редактора балансировщиков, доменных ролей (`SubOnly`, `CdnIpPool`, ECH, Split xHTTP, `decoy_upstream`), RBAC и Scoped API Keys (`tyk_*`), роутерных подписок `Tachyon 2.0`, встроенного `SmartDNS v2 / GeoHide`, **Packet Strategy Fuzzer**, **AI Doctor v3.0** и коммерческого сервиса через Telegram-бота.
 
 > **Новые исчерпывающие справочники:**
 > - [Полный справочник по всем вкладкам, кнопкам и модалкам UI](./11-ui-every-tab-and-button-guide.md) — точное описание каждого элемента управления, модальных окон, горячих клавиш и режимов интерфейса.
@@ -61,12 +61,12 @@ flowchart LR
     SDNS -->|"выход direct / socks5 / Child-мост"| CORE_C
 ```
 
-### Ключевые обновления `v0.5.0-rc.3`
+### Ключевые обновления `v0.5.0`
 
 - **Универсальный Мастер настройки и Vault доступов:** 6-шаговый мастер для всех режимов (`Standalone`, `Master + Fleet 1..50`, `Child`), настройка домена/SSL/сайта-прикрытия (`Unified 443 Front`), проверка требований протоколов к сайту, динамические балансировщики (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`) и RAM-хранилище итоговых логинов, паролей, токенов и QR (30-мин TTL). Подробнее — [Глава 12](./12-unified-setup-wizard-and-v050.md).
 - **Безопасность, бэкапы и уведомления:** TOTP 2FA (RFC 6238) + коды восстановления, Admin IP/CIDR Allowlist, облачные бэкапы S3/R2/WebDAV (SigV4, `.tybk`), `ctl reset-2fa` и Event Webhooks (HMAC-SHA256).
 - **Squads, SRR, биллинг трафика, WARP и RRD-аналитика:** группы доступа `AccessGroupRecord`, правила выдачи `SRR`, `Host Bandwidth Guard` (`80%`/`95%`), Soft `FUP`, `NodeBillingConfig`, 1-Click Cloudflare WARP / WARP+ и графики RRD (`24h/7d/30d/90d`).
-- **Редактор балансировщиков и Telegram MTProxy Fake-TLS (`v0.5.0-rc.3` + `tachyon-core 0.7.0-rc.5`):** прокручиваемый список узлов без перекрытия панели «Опции», строгий выбор узлов без лишних авто-страновых групп, а также нативный инбаунд `Telegram MTProxy (Fake-TLS)` (`mode: "telegram"`, `ee...`) с экспортом чистых ссылок `tg://proxy`.
+- **Редактор балансировщиков и Telegram MTProxy Fake-TLS (`v0.5.0` + `tachyon-core 0.7.0-rc.5`):** прокручиваемый список узлов без перекрытия панели «Опции», строгий выбор узлов без лишних авто-страновых групп, а также нативный инбаунд `Telegram MTProxy (Fake-TLS)` (`mode: "telegram"`, `ee...`) с экспортом чистых ссылок `tg://proxy`.
 
 ### Навигатор по разделам документации (`01..12` и `protocols/`)
 
@@ -83,7 +83,7 @@ flowchart LR
 | [09. Энциклопедия протоколов простыми словами](09-protocols-encyclopedia.md) | Обзорное сравнение и рекомендации по выбору протоколов под разные сети |
 | [10. Подписка для роутера Tachyon 2.0](10-tachyon-router-subscription-guide.md) | Настройка `tachyon_json_profile`, стран, балансировщиков и `.trs` для роутеров |
 | **[11. Полный справочник по всем вкладкам и кнопкам UI](./11-ui-every-tab-and-button-guide.md)** | **Исчерпывающий путеводитель по каждой вкладке, кнопке, форме, модалке и хоткею** |
-| **[12. Универсальный Мастер и модули `v0.5.0-rc.3`](./12-unified-setup-wizard-and-v050.md)** | **Настройка всех режимов + сайт-прикрытие + Vault паролей, 2FA, S3/WebDAV, Squads/SRR, RRD, Webhooks, WARP и MTProto Fake-TLS** |
+| **[12. Универсальный Мастер и модули `v0.5.0`](./12-unified-setup-wizard-and-v050.md)** | **Настройка всех режимов + сайт-прикрытие + Vault паролей, 2FA, S3/WebDAV, Squads/SRR, RRD, Webhooks, WARP и MTProto Fake-TLS** |
 | **[Каталог 27 протоколов (`01..27`)](./protocols/README.md)** | **Индивидуальные спецификации всех 27 протоколов, транспортов и балансировщиков** |
 
 ---

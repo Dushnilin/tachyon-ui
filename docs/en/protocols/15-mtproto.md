@@ -11,7 +11,7 @@
 
 ## Purpose and How It Works in `tachyon-core`
 
-Starting with **`tachyon-ui v0.5.0-rc.3`** and **`tachyon-core 0.7.0-rc.5+`**, the **`mtproto`** protocol covers three distinct workflows:
+Starting with **`tachyon-ui v0.5.0`** and **`tachyon-core 0.7.0-rc.5+`**, the **`mtproto`** protocol covers three distinct workflows:
 
 1. **Native `Telegram MTProxy (Fake-TLS)` (`mode: "telegram"`, recommended for direct `tg://proxy` links in Telegram apps):**
    - A server `inbound` (`type: "mtproto"`) with `"mode": "telegram"` serves as a direct MTProxy endpoint for **official Telegram apps** (iOS, Android, Desktop, macOS).

@@ -2,11 +2,11 @@
 
 [English](README.md) | **Русский**
 
-Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.0-rc.3` + `tachyon-core 0.7.0-rc.5`): единый статический бинарник без C-зависимостей и внешнего рантайма, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и HTTP/2), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
+Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.0` + `tachyon-core 0.7.0-rc.5`): единый статический бинарник без C-зависимостей и внешнего рантайма, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и HTTP/2), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
 
 ---
 
-## Ключевые возможности (версия `v0.5.0-rc.3`)
+## Ключевые возможности (версия `v0.5.0`)
 
 | Подсистема | Возможности |
 | :--- | :--- |
@@ -82,10 +82,10 @@ docker run -d --name tachyon-ui --restart unless-stopped \
 
 ---
 
-## Оглавление документации (`v0.5.0-rc.3`)
+## Оглавление документации (`v0.5.0`)
 
 > Быстрый переход к полным справочникам:
-> - **[Универсальный Мастер настройки и новые модули `v0.5.0-rc.3`](docs/ru/12-unified-setup-wizard-and-v050.md)** — настройка `Standalone` / `Master Fleet (1..50 нод)` / `Child` с сайтом-прикрытием, динамическими балансировщиками, итоговым Vault паролей и разбором 2FA, S3/WebDAV бэкапов, Squads/SRR, RRD, Webhooks, WARP и Telegram MTProxy Fake-TLS.
+> - **[Универсальный Мастер настройки и новые модули `v0.5.0`](docs/ru/12-unified-setup-wizard-and-v050.md)** — настройка `Standalone` / `Master Fleet (1..50 нод)` / `Child` с сайтом-прикрытием, динамическими балансировщиками, итоговым Vault паролей и разбором 2FA, S3/WebDAV бэкапов, Squads/SRR, RRD, Webhooks, WARP и Telegram MTProxy Fake-TLS.
 > - **[Полный справочник по всем вкладкам и кнопкам UI](docs/ru/11-ui-every-tab-and-button-guide.md)** — разбор каждой кнопки, переключателя, модального окна, горячей клавиши и диалоговой формы панели.
 > - **[Энциклопедия всех 27 протоколов (`01..27`)](docs/ru/protocols/README.md)** — детальные спецификации каждого протокола (поля UI, маппинг JSON в `tachyon-core`, пресеты, правила файрвола и форматы подписок).
 
@@ -101,7 +101,7 @@ docker run -d --name tachyon-ui --restart unless-stopped \
 9. [Энциклопедия протоколов Tachyon: от флагманского TewFai до WireGuard, QUIC и служебных транспортов](docs/ru/09-protocols-encyclopedia.md)
 10. [Настройка единой подписки `tachyon-ui` для роутера Tachyon 2.0: страны, балансировщики и нативный JSON](docs/ru/10-tachyon-router-subscription-guide.md)
 11. [Полный справочник по всем вкладкам, кнопкам и модалкам UI](docs/ru/11-ui-every-tab-and-button-guide.md)
-12. [Универсальный Мастер настройки (все режимы, сайт, балансировщики, Vault доступов) и возможности `v0.5.0-rc.3`](docs/ru/12-unified-setup-wizard-and-v050.md)
+12. [Универсальный Мастер настройки (все режимы, сайт, балансировщики, Vault доступов) и возможности `v0.5.0`](docs/ru/12-unified-setup-wizard-and-v050.md)
 13. [Каталог всех 27 протокольных гайдов (`docs/ru/protocols/`)](docs/ru/protocols/README.md)
 
 ---

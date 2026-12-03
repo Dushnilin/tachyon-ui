@@ -1,8 +1,8 @@
-# 11. Complete UI Reference: Every Tab, Menu, Button, Toggle, Modal & Shortcut (`v0.5.0-rc.1`)
+# 11. Complete UI Reference: Every Tab, Menu, Button, Toggle, Modal & Shortcut (`v0.5.0`)
 
-[Русская версия](../ru/11-ui-every-tab-and-button-guide.md) | [Complete Guide](00-complete-guide.md) | [Chapter 12 — Unified Setup Wizard (v0.5.0-rc.3)](12-unified-setup-wizard-and-v050.md) | [Protocols Catalog](protocols/README.md) | [Back to Index](../../README.md)
+[Русская версия](../ru/11-ui-every-tab-and-button-guide.md) | [Complete Guide](00-complete-guide.md) | [Chapter 12 — Unified Setup Wizard (v0.5.0)](12-unified-setup-wizard-and-v050.md) | [Protocols Catalog](protocols/README.md) | [Back to Index](../../README.md)
 
-This exhaustive reference documents **every single control** in the **Tachyon-UI `v0.5.0-rc.3`** web interface (engine **`tachyon-core 0.7.0-rc.5`**)—covering the sign-in gate, topbar, persistent cluster switcher, Child Context Banner, Tools menu, global hotkeys, 16 themes and live theme studio, floating bulk bar, all 9 navigation tabs in exact menu order, every modal, drawer, wizard (including the **Unified Setup Wizard**, 4-step Cluster Wizard, Packet Strategy Fuzzer, and AI Doctor v3.0), `v0.5.0-rc.3` modules (`RRD` charts, `2FA`, `Cloud Backup`, `Squads/SRR`, `Webhooks`, `1-Click WARP`, scrollable balancer drawer, and native Telegram MTProxy Fake-TLS), and diagnostic console. Every entry follows the **What · Where · How · Why · Pitfalls** pattern so operators know exactly what happens before clicking.
+This exhaustive reference documents **every single control** in the **Tachyon-UI `v0.5.0`** web interface (engine **`tachyon-core 0.7.0-rc.5`**)—covering the sign-in gate, topbar, persistent cluster switcher, Child Context Banner, Tools menu, global hotkeys, 16 themes and live theme studio, floating bulk bar, all 9 navigation tabs in exact menu order, every modal, drawer, wizard (including the **Unified Setup Wizard**, 4-step Cluster Wizard, Packet Strategy Fuzzer, and AI Doctor v3.0), `v0.5.0` modules (`RRD` charts, `2FA`, `Cloud Backup`, `Squads/SRR`, `Webhooks`, `1-Click WARP`, scrollable balancer drawer, and native Telegram MTProxy Fake-TLS), and diagnostic console. Every entry follows the **What · Where · How · Why · Pitfalls** pattern so operators know exactly what happens before clicking.
 
 ---
 
@@ -561,7 +561,7 @@ Launched from **Dashboard → AI Doctor v3.0**, **Tools → AI Doctor v3.0 & Ass
 
 ---
 
-### 6.8. Unified Setup Wizard (`#modal-unified-setup-wizard`) & `v0.5.0-rc.3` UI Cards
+### 6.8. Unified Setup Wizard (`#modal-unified-setup-wizard`) & `v0.5.0` UI Cards
 
 | Unified Setup Wizard (Step 0: Mode) | Wizard Step 5 (Dry-Run Validation) | 1-Click WARP Manager |
 | :---: | :---: | :---: |
@@ -572,7 +572,7 @@ Launched from **Dashboard → AI Doctor v3.0**, **Tools → AI Doctor v3.0 & Ass
 | ![Squads Modal](../images/ui/en/ui-24-squads-modal.png) | ![SRR Modal](../images/ui/en/ui-25-srr-rules-modal.png) | ![RRD Analytics & VPS Billing](../images/ui/en/ui-28-webhooks-billing-analytics.png) |
 
 - **Unified Setup Wizard (`#modal-unified-setup-wizard`)**: Launched from **Dashboard**, **`Ctrl+K`**, **Nodes (`#nodes`)**, **Settings (`#settings`)**, or Step 1 of `#modal-cluster-wizard`. Guides **Standalone**, **Master + Child Fleet (`1..50`)**, or **Child** deployments end-to-end across 6 steps—including **Domain / SSL / Stealth Site (`Unified 443 Front`)**, per-protocol site requirement checks (`naive_https` requires domain + site), mixed SSH/existing-panel fleet onboarding (**Bulk Paste** + per-node overrides), **1-Click WARP**, dynamic balancers (`country-*`, `proto-*`, `svc-*`), **Subscription & Squad**, Dry-Run validation, `retry-failed`, and a RAM-backed **Credentials Vault** (30-min TTL, manual wipe, QR code, Child Bulk Import line, `.TXT`/`.JSON` export).
-- **`v0.5.0-rc.3` Panels & Features**: Dashboard **RRD Time-Series (`24h | 7d | 30d | 90d`)**, Settings **TOTP 2FA + Admin IP Allowlist** ([screenshot](../images/ui/en/ui-27-security-2fa-allowlist-backups.png)) and **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **Event Webhooks (`HMAC-SHA256`)**, **1-Click Cloudflare WARP / WARP+**, upgraded scrollable balancer drawer with node search, and native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`). Full documentation is in **[Chapter 12](12-unified-setup-wizard-and-v050.md)**.
+- **`v0.5.0` Panels & Features**: Dashboard **RRD Time-Series (`24h | 7d | 30d | 90d`)**, Settings **TOTP 2FA + Admin IP Allowlist** ([screenshot](../images/ui/en/ui-27-security-2fa-allowlist-backups.png)) and **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **Event Webhooks (`HMAC-SHA256`)**, **1-Click Cloudflare WARP / WARP+**, upgraded scrollable balancer drawer with node search, and native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`). Full documentation is in **[Chapter 12](12-unified-setup-wizard-and-v050.md)**.
 
 ---
 

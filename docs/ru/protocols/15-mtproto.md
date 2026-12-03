@@ -11,7 +11,7 @@
 
 ## Зачем нужен и как работает в `tachyon-core`
 
-Начиная с **`tachyon-ui v0.5.0-rc.3`** и ядра **`tachyon-core 0.7.0-rc.5+`**, протокол **`mtproto`** поддерживает три практических сценария:
+Начиная с **`tachyon-ui v0.5.0`** и ядра **`tachyon-core 0.7.0-rc.5+`**, протокол **`mtproto`** поддерживает три практических сценария:
 
 1. **Нативный `Telegram MTProxy (Fake-TLS)` (`mode: "telegram"`, рекомендуется для прямой ссылки `tg://proxy` в приложении Telegram):**
    - Серверный `inbound` `type: "mtproto"` со значением `"mode": "telegram"` работает как полноценный прокси для **официальных приложений Telegram** (iOS, Android, Desktop, macOS).

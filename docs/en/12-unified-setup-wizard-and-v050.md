@@ -1,8 +1,8 @@
-# 12. Unified Setup Wizard & `v0.5.0-rc.3` Capabilities
+# 12. Unified Setup Wizard & `v0.5.0` Capabilities
 
 [Русская версия](../ru/12-unified-setup-wizard-and-v050.md) | [Complete Guide](00-complete-guide.md) | [Full Cluster Setup Guide](07-full-setup-and-cluster-guide.md) | [Complete UI Reference](11-ui-every-tab-and-button-guide.md) | [Back to Index](../../README.md)
 
-Starting with **`tachyon-ui v0.5.0`** (current release candidate **`v0.5.0-rc.3`** + **`tachyon-core 0.7.0-rc.5`**), full infrastructure provisioning is consolidated into the **Unified Setup Wizard** (`#modal-unified-setup-wizard`), alongside enterprise security, billing, analytics modules, the upgraded subscription balancer drawer, and native **Telegram MTProxy (Fake-TLS)**.
+Starting with **`tachyon-ui v0.5.0`** (+ **`tachyon-core 0.7.0-rc.5`**), full infrastructure provisioning is consolidated into the **Unified Setup Wizard** (`#modal-unified-setup-wizard`), alongside enterprise security, billing, analytics modules, the upgraded subscription balancer drawer, and native **Telegram MTProxy (Fake-TLS)**.
 
 ---
 
@@ -160,13 +160,13 @@ Subscriptions across both JSON profiles (`tachyon` / `sing-box` / `openwrt`) and
 
 ---
 
-## 8. Balancer Drawer Upgrades (`v0.5.0-rc.3`) & Native Telegram MTProxy Fake-TLS
+## 8. Balancer Drawer Upgrades (`v0.5.0`) & Native Telegram MTProxy Fake-TLS
 
 | Balancer Builder: Scrollable Node Grid, Filter & Options Panel | Native Telegram MTProxy (Fake-TLS, `ee...`) |
 | :---: | :---: |
-| ![Balancer Builder v0.5.0-rc.3](../images/en/12-sub-modal-balancers.png) | ![Telegram MTProxy Fake-TLS in tachyon-ui](../images/protocols/en/proto-15-mtproto.png) |
+| ![Balancer Builder v0.5.0](../images/en/12-sub-modal-balancers.png) | ![Telegram MTProxy Fake-TLS in tachyon-ui](../images/protocols/en/proto-15-mtproto.png) |
 
-- **Strict Manual Balancer Selection & Overlap Fix (`v0.5.0-rc.3`):**
+- **Strict Manual Balancer Selection & Overlap Fix (`v0.5.0`):**
   - Eliminated forced cascade injection into manual node lists (`auto` and custom balancers) and suppressed automatic generation of 60+ `country-*` groups whenever the subscription defines its own balancers.
   - Added an independently scrollable `.node-grid` (`max-height: 220px`) inside `.bal-drawer` so large node lists (120+) never overlap the **Options** panel, paired with an instant text filter and **All / Clear** buttons.
 - **Native Telegram MTProxy Fake-TLS (`tachyon-core 0.7.0-rc.5+`):**
