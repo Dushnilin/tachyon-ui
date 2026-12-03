@@ -29,7 +29,9 @@ Balancer groups are configured in the subscription editor (**Balancers** tab), d
 | **`throughput`** | Selects the member with the highest measured transfer throughput. | Large downloads, high-bitrate media streaming, and bulk transfers. |
 | **`quota`** | Tracks byte volume per outbound (`quota_mib`) and rotates when quota is reached. | Multiple VPS relays with strict monthly bandwidth caps. |
 
-#### Nested `urltest`, `balancer` Fields & Dynamic Selectors (`v0.5.0-rc.1`)
+#### Nested `urltest`, `balancer` Fields, Dynamic Selectors & UI Upgrades (`v0.5.0-rc.3`)
+
+- **Strict Manual Selection & Clean Drawer UI (`v0.5.0-rc.3`):** Manual node checkboxes in balancers (including `auto`) strictly preserve only checked nodes without forced cascade injection, and router JSON profiles omit automatic 60+ `country-*` group synthesis whenever custom balancers are already defined. The node picker grid features independent vertical scrolling (`max-height: 220px`) so large node sets (120+) never overlap the **Options** panel, paired with an instant search box and **All / Clear** controls.
 
 - **Dynamic Balancer Selectors:** Both JSON profiles (`tachyon` / `sing-box` / `openwrt`) and Clash YAML exports expand dynamic member tokens inside `SubBalancerRecord`:
   - `@all` — all active leaf proxy outbounds (`valid_leaf_tags`) in the subscription;

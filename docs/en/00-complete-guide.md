@@ -1,19 +1,20 @@
-# 0. Complete End-to-End Guide: From Fresh Server to Production (`v0.5.0-rc.1`)
+# 0. Complete End-to-End Guide: From Fresh Server to Production (`v0.5.0-rc.3`)
 
-[Русская версия](../ru/00-complete-guide.md) | [Unified Setup Wizard (v0.5.0-rc.1)](12-unified-setup-wizard-and-v050.md) | [Back to Index](../../README.md)
+[Русская версия](../ru/00-complete-guide.md) | [Unified Setup Wizard (v0.5.0-rc.3)](12-unified-setup-wizard-and-v050.md) | [Back to Index](../../README.md)
 
-This master playbook walks you through **Tachyon-UI `v0.5.0-rc.1`** (`tachyon-core 0.7.0-rc.1`) from a clean Linux VPS to production across all deployment patterns—turnkey onboarding via the **Unified Setup Wizard** (`Standalone`, `Master + Fleet 1..50`, `Child` + Stealth Site + Credentials Vault), **TOTP 2FA & IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD Analytics**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP**, single stealth nodes with **Domain Roles (`SubOnly`, `CdnIpPool`, ECH)** and **`decoy_upstream`**, multi-node **`Master ↔ Child`** clusters (with **Dual-Stack IPv6 `::`**, instant auto-sync & **Offline-First Delta Sync**), **RBAC & `tyk_*` Scoped API Keys**, Tachyon 2.0 router feeds, SmartDNS v2 / GeoHide, **Packet Strategy Fuzzer**, **AI Doctor v3.0**, and Telegram Bot + Mini App automation.
+This master playbook walks you through **Tachyon-UI `v0.5.0-rc.3`** (`tachyon-core 0.7.0-rc.5`) from a clean Linux VPS to production across all deployment patterns—turnkey onboarding via the **Unified Setup Wizard** (`Standalone`, `Master + Fleet 1..50`, `Child` + Stealth Site + Credentials Vault), **TOTP 2FA & IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD Analytics**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP**, native **Telegram MTProxy (Fake-TLS)** and the upgraded balancer drawer, single stealth nodes with **Domain Roles (`SubOnly`, `CdnIpPool`, ECH)** and **`decoy_upstream`**, multi-node **`Master ↔ Child`** clusters (with **Dual-Stack IPv6 `::`**, instant auto-sync & **Offline-First Delta Sync**), **RBAC & `tyk_*` Scoped API Keys**, Tachyon 2.0 router feeds, SmartDNS v2 / GeoHide, **Packet Strategy Fuzzer**, **AI Doctor v3.0**, and Telegram Bot + Mini App automation.
 
-> **Quick Reference Guides (`v0.5.0-rc.1`):**
-> - **[Unified Setup Wizard & `v0.5.0-rc.1` Modules](12-unified-setup-wizard-and-v050.md)** — `Standalone` / `Master Fleet (1..50)` / `Child`, Domain/SSL/Stealth Site setup, protocol site-requirement checks, dynamic balancers, Credentials Vault, 2FA, Cloud Backups, Squads/SRR, RRD & WARP.
+> **Quick Reference Guides (`v0.5.0-rc.3`):**
+> - **[Unified Setup Wizard & `v0.5.0-rc.3` Modules](12-unified-setup-wizard-and-v050.md)** — `Standalone` / `Master Fleet (1..50)` / `Child`, Domain/SSL/Stealth Site setup, protocol site-requirement checks, dynamic balancers, Credentials Vault, 2FA, Cloud Backups, Squads/SRR, RRD, WARP & MTProto Fake-TLS.
 > - **[Complete UI Reference: Every Tab, Modal & Button](11-ui-every-tab-and-button-guide.md)** — control-by-control reference across Topbar, Hotkeys, Themes, all 9 tabs, Wizards, and Service Modals.
-> - **[27-Protocol & Transport Reference Catalog](protocols/README.md)** — field mappings, TLS/REALITY rules, presets, firewall ports, and diagnostics for every protocol (`01..27`), including [01. TewFai](protocols/01-tewfai.md), [02. VLESS](protocols/02-vless.md), [24. Desync](protocols/24-desync.md), and [27. Balancers & Chain](protocols/27-balancers-and-chain.md).
+> - **[27-Protocol & Transport Reference Catalog](protocols/README.md)** — field mappings, TLS/REALITY rules, presets, firewall ports, and diagnostics for every protocol (`01..27`), including [01. TewFai](protocols/01-tewfai.md), [02. VLESS](protocols/02-vless.md), [15. MTProto](protocols/15-mtproto.md), [24. Desync](protocols/24-desync.md), and [27. Balancers & Chain](protocols/27-balancers-and-chain.md).
 
-## What's New in `v0.5.0-rc.1`
+## What's New in `v0.5.0-rc.3`
 
 - **Unified Setup Wizard & Credentials Vault:** 6-step wizard across `Standalone`, `Master + Fleet (1..50 nodes)`, and `Child` modes with built-in Domain/SSL/Stealth Web (`Unified 443 Front`), per-protocol site-requirement checks (`naive_https` requires domain + site), dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), `retry-failed`, and a RAM-backed Credentials Vault (30-min TTL). See [Chapter 12](12-unified-setup-wizard-and-v050.md).
 - **Security, Backups & Webhooks:** TOTP 2FA (RFC 6238) + 8 recovery codes, Admin IP/CIDR Allowlist, new-IP login alerts, `ctl reset-2fa`, pure-Rust S3/R2 SigV4 & WebDAV Cloud Backups, and HMAC-SHA256 Event Webhooks.
 - **Squads, SRR, VPS Billing, WARP & RRD Analytics:** `AccessGroupRecord` groups, `SubResponseRule` shaping, Host Bandwidth Guard (`80%` warn / `95%` auto-pause), Soft `FUP`, `NodeBillingConfig`, 1-Click Cloudflare WARP/WARP+, and RRD SVG charts (`24h/7d/30d/90d`).
+- **Balancer Drawer & Native Telegram MTProxy Fake-TLS:** Independently scrollable balancer node drawer with instant search & strict selection (no forced cascade injection or unwanted auto country groups) plus native **`Telegram MTProxy (Fake-TLS)`** (`mode: "telegram"`, `ee...`) exporting direct `tg://proxy` links.
 
 ![Tachyon-UI Sign-In Screen](../images/en/01-login.png)
 
@@ -144,6 +145,18 @@ flowchart LR
 | 41 | `../images/ui/en/ui-15-strategy-fuzzer-modal.png` | Packet Strategy Fuzzer (`desync` Sandbox & Benchmarks) | [06](06-diagnostics-privacy-and-api.md), [11](11-ui-every-tab-and-button-guide.md) |
 | 42 | `../images/ui/en/ui-16-ai-doctor-overview.png` | AI Doctor v3.0 — 6-Subsystem Health & 1-Click Fixes | [06](06-diagnostics-privacy-and-api.md), [11](11-ui-every-tab-and-button-guide.md) |
 | 43 | `../images/ui/en/ui-17-ai-doctor-chat.png` | AI Doctor v3.0 — RAG Knowledge Base & LLM Chat | [06](06-diagnostics-privacy-and-api.md), [11](11-ui-every-tab-and-button-guide.md) |
+| 44 | `../images/ui/en/ui-18-unified-wizard-step0.png` | Unified Setup Wizard — Step 0 (`Standalone` / `Master` / `Child`) | [12](12-unified-setup-wizard-and-v050.md) |
+| 45 | `../images/ui/en/ui-19-unified-wizard-step1.png` | Unified Setup Wizard — Step 1 (Fleet `Bulk Paste` & Stealth Site) | [12](12-unified-setup-wizard-and-v050.md) |
+| 46 | `../images/ui/en/ui-20-unified-wizard-step2.png` | Unified Setup Wizard — Step 2 (Protocols, Site Checks & 1-Click WARP) | [12](12-unified-setup-wizard-and-v050.md) |
+| 47 | `../images/ui/en/ui-21-unified-wizard-step3.png` | Unified Setup Wizard — Step 3 (Dynamic Balancers & Service Rules) | [12](12-unified-setup-wizard-and-v050.md) |
+| 48 | `../images/ui/en/ui-22-unified-wizard-step4.png` | Unified Setup Wizard — Step 4 (Subscription, Squad & Sync) | [12](12-unified-setup-wizard-and-v050.md) |
+| 49 | `../images/ui/en/ui-23-unified-wizard-step5.png` | Unified Setup Wizard — Step 5 (Dry-Run Validation & Rollout) | [12](12-unified-setup-wizard-and-v050.md) |
+| 50 | `../images/ui/en/ui-24-squads-modal.png` | Dynamic Access Groups (`Squads`) Modal | [12](12-unified-setup-wizard-and-v050.md) |
+| 51 | `../images/ui/en/ui-25-srr-rules-modal.png` | Subscription Response Rules (`SRR`) Modal | [12](12-unified-setup-wizard-and-v050.md) |
+| 52 | `../images/ui/en/ui-26-warp-manager-modal.png` | 1-Click Cloudflare WARP / WARP+ Manager Modal | [12](12-unified-setup-wizard-and-v050.md) |
+| 53 | `../images/ui/en/ui-27-security-2fa-allowlist-backups.png` | Security Settings: TOTP 2FA & Admin IP Allowlist | [12](12-unified-setup-wizard-and-v050.md) |
+| 54 | `../images/ui/en/ui-28-webhooks-billing-analytics.png` | Dashboard RRD Analytics (`24h..90d`) & Host Bandwidth Guard | [12](12-unified-setup-wizard-and-v050.md) |
+| 55 | `../images/protocols/en/proto-15-mtproto.png` | Native Telegram MTProxy Fake-TLS (`mode: "telegram"`) Form | [15. MTProto](protocols/15-mtproto.md) |
 
 ---
 

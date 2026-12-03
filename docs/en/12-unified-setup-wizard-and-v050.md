@@ -1,12 +1,24 @@
-# 12. Unified Setup Wizard & `v0.5.0-rc.1` Capabilities
+# 12. Unified Setup Wizard & `v0.5.0-rc.3` Capabilities
 
 [Русская версия](../ru/12-unified-setup-wizard-and-v050.md) | [Complete Guide](00-complete-guide.md) | [Full Cluster Setup Guide](07-full-setup-and-cluster-guide.md) | [Complete UI Reference](11-ui-every-tab-and-button-guide.md) | [Back to Index](../../README.md)
 
-Starting with **`tachyon-ui v0.5.0-rc.1`**, full infrastructure provisioning is consolidated into the **Unified Setup Wizard** (`#modal-unified-setup-wizard`) covering every panel role (`Standalone`, `Master + Fleet`, `Child`), domain/SSL/stealth cover site setup (`Unified 443 Front`), dynamic balancer generation, and enterprise security, billing, and analytics modules.
+Starting with **`tachyon-ui v0.5.0`** (current release candidate **`v0.5.0-rc.3`** + **`tachyon-core 0.7.0-rc.5`**), full infrastructure provisioning is consolidated into the **Unified Setup Wizard** (`#modal-unified-setup-wizard`), alongside enterprise security, billing, analytics modules, the upgraded subscription balancer drawer, and native **Telegram MTProxy (Fake-TLS)**.
 
 ---
 
 ## 1. Unified Setup Wizard (`modal-unified-setup-wizard`)
+
+| Step 0: Mode (`Standalone` / `Master + Fleet` / `Child`) | Step 1: Nodes Fleet (`Bulk Paste`) & Stealth Site |
+| :---: | :---: |
+| ![Unified Setup Wizard — Step 0](../images/ui/en/ui-18-unified-wizard-step0.png) | ![Unified Setup Wizard — Step 1](../images/ui/en/ui-19-unified-wizard-step1.png) |
+
+| Step 2: Protocols, Site Checks & 1-Click WARP | Step 3: Balancers & Service Routing Rules |
+| :---: | :---: |
+| ![Unified Setup Wizard — Step 2](../images/ui/en/ui-20-unified-wizard-step2.png) | ![Unified Setup Wizard — Step 3](../images/ui/en/ui-21-unified-wizard-step3.png) |
+
+| Step 4: Subscription, Squad & Auto-Sync | Step 5: Dry-Run Preview & Rollout |
+| :---: | :---: |
+| ![Unified Setup Wizard — Step 4](../images/ui/en/ui-22-unified-wizard-step4.png) | ![Unified Setup Wizard — Step 5 (Dry-Run)](../images/ui/en/ui-23-unified-wizard-step5.png) |
 
 ### Entry Points in the UI
 
@@ -97,6 +109,8 @@ Subscriptions across both JSON profiles (`tachyon` / `sing-box` / `openwrt`) and
 
 ## 3. Security: TOTP 2FA, Admin IP Allowlist & Alerts
 
+![Security: TOTP 2FA & Admin IP Allowlist](../images/ui/en/ui-27-security-2fa-allowlist-backups.png)
+
 - **RFC 6238 TOTP 2FA:** Base32/SHA-1 authenticator app enrollment via QR code in panel settings.
 - **8 Single-Use Recovery Codes (`XXXX-XXXX`):** Generated on activation for emergency fallback logins.
 - **Admin IP/CIDR Allowlist (`admin_ip_allowlist`):** Restricts admin UI and privileged API access to approved IPv4/IPv6 addresses/CIDR ranges, paired with Telegram/Webhook alerts on new-IP admin logins.
@@ -116,6 +130,10 @@ Subscriptions across both JSON profiles (`tachyon` / `sing-box` / `openwrt`) and
 
 ## 5. Squads (`AccessGroupRecord`) & Subscription Response Rules
 
+| Dynamic Access Groups (`Squads`) | Subscription Response Rules (`SRR`) |
+| :---: | :---: |
+| ![Squads Modal](../images/ui/en/ui-24-squads-modal.png) | ![Subscription Response Rules Modal](../images/ui/en/ui-25-srr-rules-modal.png) |
+
 - **Squads:** Group access profiles binding users to specific local inbounds and managed Child nodes, with priorities, group bandwidth limits (`speed_limit_mbps`), and idempotent cluster-wide client sync.
 - **Subscription Response Rules (`SRR`):** Conditional subscription shaping based on client OS, `User-Agent`, allowed countries (`only_countries`), and excluded protocols/transports.
 - **Client Auto-Filtering & Quota Info Nodes:** `auto_filter_client_protocols` adapts exported nodes per client capability, while optional traffic/expiry pseudo-nodes surface subscription status in client lists (automatically skipped during Child node sync).
@@ -124,17 +142,35 @@ Subscriptions across both JSON profiles (`tachyon` / `sing-box` / `openwrt`) and
 
 ## 6. VPS Billing, Host Bandwidth Guard, Soft FUP & RRD Analytics
 
+![RRD Traffic Analytics, Infrastructure Cost & Host Bandwidth Guard](../images/ui/en/ui-28-webhooks-billing-analytics.png)
+
 - **Node Billing (`NodeBillingConfig`):** Tracks VPS provider, monthly cost, currency, renewal cycle, and currency totals across Master and all Child nodes.
 - **Host Bandwidth Guard:** Monitors monthly host transfer caps—alerts at **`80%`** and automatically pauses/excludes nodes at **`95%`** until their billing-day cycle resets.
-- **Traffic Multipliers, `speed_limit_mbps` & Soft `FUP`:** Per-inbound/per-node `traffic_multiplier`, subscription speed caps, Soft **Fair Usage Policy (`FUP`)** throttling instead of hard lockouts, and deferred `PendingNodeReset` queues for offline Child nodes.
+- **Traffic Multipliers, `speed_limit_mbps` & Soft `FUP`:** Per-inbound/per-node `traffic_multiplier`, subscription speed caps, Soft **Fair Usage Policy (`FUP`)** throttling instead of hard lockouts, and deferred `PendingNodeReset` queues for offline Child nodes (visible under the **Limits & Devices** tab).
 - **RRD Time-Series Analytics:** Compact `traffic_timeseries.json` ring store tracks **`168` hourly**, **`90` daily** buckets, and daily top-500 subscriptions to render live SVG charts (`24h | 7d | 30d | 90d`) on the Dashboard.
 
 ---
 
 ## 7. Event Webhooks (HMAC-SHA256) & 1-Click Cloudflare WARP
 
+![1-Click Cloudflare WARP / WARP+ Manager](../images/ui/en/ui-26-warp-manager-modal.png)
+
 - **Event Webhooks:** Asynchronous dispatcher (`json`, `discord`, `telegram`) with 3 delivery retries, **`X-Tachyon-Signature: sha256=...`** HMAC headers, built-in SSRF blocking for private/loopback targets, and a delivery log (`/api/webhooks/deliveries`).
 - **1-Click Cloudflare WARP / WARP+:** Registers WARP WireGuard accounts in one click (or imports manual keys / WARP+ license keys with 3-byte `reserved` decoding), provisions `warp-out`, applies routing presets (`ai`, `google`, `streaming`, `all`), and supports Anycast endpoint rotation.
+
+---
+
+## 8. Balancer Drawer Upgrades (`v0.5.0-rc.3`) & Native Telegram MTProxy Fake-TLS
+
+| Balancer Builder: Scrollable Node Grid, Filter & Options Panel | Native Telegram MTProxy (Fake-TLS, `ee...`) |
+| :---: | :---: |
+| ![Balancer Builder v0.5.0-rc.3](../images/en/12-sub-modal-balancers.png) | ![Telegram MTProxy Fake-TLS in tachyon-ui](../images/protocols/en/proto-15-mtproto.png) |
+
+- **Strict Manual Balancer Selection & Overlap Fix (`v0.5.0-rc.3`):**
+  - Eliminated forced cascade injection into manual node lists (`auto` and custom balancers) and suppressed automatic generation of 60+ `country-*` groups whenever the subscription defines its own balancers.
+  - Added an independently scrollable `.node-grid` (`max-height: 220px`) inside `.bal-drawer` so large node lists (120+) never overlap the **Options** panel, paired with an instant text filter and **All / Clear** buttons.
+- **Native Telegram MTProxy Fake-TLS (`tachyon-core 0.7.0-rc.5+`):**
+  - Added **`Telegram MTProxy (Fake-TLS)`** mode (`mode: "telegram"`, `fake_tls: true`, `domain`, optional `ad_tag`) on `mtproto` inbounds, exporting clean `tg://proxy?server=...&port=...&secret=ee...` links directly for official Telegram apps with no owned domain required. See [Protocol Guide 15: MTProto](protocols/15-mtproto.md).
 
 ---
 
