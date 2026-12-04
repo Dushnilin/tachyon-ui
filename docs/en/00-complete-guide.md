@@ -2,7 +2,7 @@
 
 [Русская версия](../ru/00-complete-guide.md) | [Unified Setup Wizard (v0.5.0)](12-unified-setup-wizard-and-v050.md) | [Back to Index](../../README.md)
 
-This master playbook walks you through **Tachyon-UI `v0.5.0`** (`tachyon-core 0.7.0-rc.5`) from a clean Linux VPS to production across all deployment patterns—turnkey onboarding via the **Unified Setup Wizard** (`Standalone`, `Master + Fleet 1..50`, `Child` + Stealth Site + Credentials Vault), **TOTP 2FA & IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD Analytics**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP**, native **Telegram MTProxy (Fake-TLS)** and the upgraded balancer drawer, single stealth nodes with **Domain Roles (`SubOnly`, `CdnIpPool`, ECH)** and **`decoy_upstream`**, multi-node **`Master ↔ Child`** clusters (with **Dual-Stack IPv6 `::`**, instant auto-sync & **Offline-First Delta Sync**), **RBAC & `tyk_*` Scoped API Keys**, Tachyon 2.0 router feeds, SmartDNS v2 / GeoHide, **Packet Strategy Fuzzer**, **AI Doctor v3.0**, and Telegram Bot + Mini App automation.
+This master playbook walks you through **Tachyon-UI `v0.5.0`** (`tachyon-core 0.7.0-rc.5`) from a clean Linux VPS to production across all deployment patterns—turnkey onboarding via the **Unified Setup Wizard** (`Standalone`, `Master + Fleet 1..50`, `Child` + Stealth Site + Credentials Vault), **TOTP 2FA & IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD Analytics**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP**, native **Telegram MTProxy (Fake-TLS)** and the upgraded balancer drawer, single stealth nodes with **Domain Roles (`SubOnly`, `CdnIpPool`, ECH)** and **`decoy_upstream`**, multi-node **`Master ↔ Child`** clusters (with **Dual-Stack IPv6 `::`**, instant auto-sync & **Offline-First Delta Sync**), **RBAC & `tyk_*` Scoped API Keys**, Tachyon 2.0 router feeds, Tachyon DNS v2 / GeoHide, **Packet Strategy Fuzzer**, **AI Doctor v3.0**, and Telegram Bot + Mini App automation.
 
 > **Quick Reference Guides (`v0.5.0`):**
 > - **[Unified Setup Wizard & `v0.5.0` Modules](12-unified-setup-wizard-and-v050.md)** — `Standalone` / `Master Fleet (1..50)` / `Child`, Domain/SSL/Stealth Site setup, protocol site-requirement checks, dynamic balancers, Credentials Vault, 2FA, Cloud Backups, Squads/SRR, RRD, WARP & MTProto Fake-TLS.
@@ -27,7 +27,7 @@ flowchart LR
     CLIENT["Client Apps / Tachyon 2.0 Router / Console & SmartTV"] -->|"TCP :443 (TLS / Covert Knock / REALITY)<br/>UDP :443 (Hysteria2 / TUIC / TewFai)<br/>DNS :53 / DoT :853 / DoH"| FRONT["NGINX Unified 443 Front<br/>(ssl_preread, NO proxy_protocol)"]
     FRONT -->|"Own domain SNI + hidden paths"| PANEL["tachyon-ui Panel<br/>(127.0.0.1 HTTP + SiteEngine + StealthSubGate)"]
     FRONT -->|"Foreign SNI / L7 loopback / UDP :443"| CORE["tachyon-core Engine<br/>(REALITY, TewFai Multi-Carrier, Hy2, MASQUE :18080)"]
-    FRONT -->|"DNS :53 / :853 / /dns-query"| SDNS["SmartDNS v2 + SNI Proxy<br/>(tachyon-lists .trs, AdBlock, /dns-bind/)"]
+    FRONT -->|"DNS :53 / :853 / /dns-query"| SDNS["Tachyon DNS v2 + SNI Proxy<br/>(tachyon-lists .trs, AdBlock, /dns-bind/)"]
     CORE -->|"Outbound / Cascade / Socks5"| MASTER["Master Node (Sub Sync, HWID, Quotas)"]
     SDNS -->|"direct or socks5"| MASTER
     MASTER -->|"Master → Child API + cluster-link-*"| CHILD1["Child Node DE (node-de.example.com)"]
@@ -61,7 +61,7 @@ flowchart LR
    - *SSH path*: Enter IPv4/IPv6/host, SSH port/user, in-memory private key or password, child panel port (`2053`), country, cluster role (`direct` / `hybrid` / `relay`), optional Dual-Stack IPv6 (`::`), and starter inbound preset (`vless_reality`, `vless_xhttp_reality`, `tewfai`, `hysteria2`, `tuic`, or `none`).
    - *Existing panel path*: Enter `http(s)://[ipv6]:2053` or domain + `node_api_token`, choose `tls_insecure` or a 64-hex `tls_cert_sha256` pin, and run **Test Connection** (`POST /api/cluster/probe`).
 4. **Step 3 — Live Provisioning / Connection**: Watch real-time SSH installation stages (`connecting` → `uploading_binary` → `installing` with `--init-child` → `registering`) or connect immediately.
-5. **Step 4 — Ready & Manage**: Optionally add a 1-click starter inbound (`POST /api/nodes/:id/proxy/inbounds/quick-preset`), then click **Manage Server** (`enterChildPanel`) or switch via `#topbar-node-switch` anytime. All `/api/*` actions on Dashboard, Inbounds, Outbounds, Routes, SmartDNS, and Settings transparently proxy through `/api/nodes/:id/proxy/*`, while the top context banner lets you restart the child core or return to Master in one click.
+5. **Step 4 — Ready & Manage**: Optionally add a 1-click starter inbound (`POST /api/nodes/:id/proxy/inbounds/quick-preset`), then click **Manage Server** (`enterChildPanel`) or switch via `#topbar-node-switch` anytime. All `/api/*` actions on Dashboard, Inbounds, Outbounds, Routes, Tachyon DNS, and Settings transparently proxy through `/api/nodes/:id/proxy/*`, while the top context banner lets you restart the child core or return to Master in one click.
 
 #### Manual Onboarding & Cluster Outbound Export
 1. **Prepare `Child` Nodes (`01`, `05`)**: Install `tachyon-ui v0.4.23` on each secondary VPS (`198.51.100.20`, `203.0.113.30`, or `[2001:db8::20]`), or run `tachyon-ui --init-child` with `TACHYON_CLUSTER_TOKEN` to initialize Child mode offline, and copy the **Cluster API Token (`node_api_token`)** from **Settings**.
@@ -79,11 +79,11 @@ flowchart LR
 
 ---
 
-### Playbook 4: SmartDNS v2 / GeoHide for Consoles, SmartTVs & Phones (`08`)
+### Playbook 4: Tachyon DNS v2 / GeoHide for Consoles, SmartTVs & Phones (`08`)
 1. **Port Planning & `Unified 443 Front` Check (`02`, `08`)**:
-   - SmartDNS listens on UDP/TCP `:53` (automatic fallback from `127.0.0.53` to your external IPv4 when `systemd-resolved` occupies `:53`), SNI Proxy on `:443` / `:80`, DoT on `:853`, and DoH on the panel port (`/dns-query` or `/dns-query/<token>`).
-   - **Important when running `Unified 443 Front`**: because NGINX + `tachyon-core` already own `:443` and `stream` runs without `proxy_protocol`, use a dedicated VPS (or move `tachyon-core` off `:443`) for the SmartDNS `:443/:80` SNI Proxy, and always open `/dns-bind/<token>` on the **direct panel port** (not behind `:443` NGINX) so the panel observes your true client IP instead of `127.0.0.1`.
-2. **4-Step SmartDNS Wizard (`08`)**: Open `#smartdns`, run **Quick Setup Wizard**, pick `console_tv`, `ai_work`, `full_geohide`, or `adblock_only`, enable curated `tachyon-lists` presets + AdBlock, authorize your home IP/CIDR (`allow_public=false` prevents Open Resolver/Open Proxy abuse), and choose egress:
+   - Tachyon DNS listens on UDP/TCP `:53` (automatic fallback from `127.0.0.53` to your external IPv4 when `systemd-resolved` occupies `:53`), SNI Proxy on `:443` / `:80`, DoT on `:853`, and DoH on the panel port (`/dns-query` or `/dns-query/<token>`).
+   - **Important when running `Unified 443 Front`**: because NGINX + `tachyon-core` already own `:443` and `stream` runs without `proxy_protocol`, use a dedicated VPS (or move `tachyon-core` off `:443`) for the Tachyon DNS `:443/:80` SNI Proxy, and always open `/dns-bind/<token>` on the **direct panel port** (not behind `:443` NGINX) so the panel observes your true client IP instead of `127.0.0.1`.
+2. **4-Step Tachyon DNS Wizard (`08`)**: Open `#smartdns`, run **Quick Setup Wizard**, pick `console_tv`, `ai_work`, `full_geohide`, or `adblock_only`, enable curated `tachyon-lists` presets + AdBlock, authorize your home IP/CIDR (`allow_public=false` prevents Open Resolver/Open Proxy abuse), and choose egress:
    - `direct` — fast local VPS egress;
    - `socks5` — chain SNI Proxy egress through a local SOCKS5 inbound or a **Child SOCKS5 bridge** (`127.0.0.1:10808` forwarded over a Child relay) to place console/SmartTV traffic in another country.
 3. **Device Setup**: Point PS5 / Xbox / Switch / SmartTV DNS to `effective_proxy_ipv4`, or configure DoH/DoT on Android, iOS, and routers.
@@ -125,8 +125,8 @@ flowchart LR
 | 21 | `../images/en/21-routes-simulator.png` | 2-Tier Route Simulator & Live Core Tracing | [04](04-balancers-chain-and-routes.md) |
 | 22 | `../images/en/22-nodes-cluster.png` | Multi-Node Cluster (`Master → Child`) List | [05](05-protocols-nodes-and-tgbot.md), [07](07-full-setup-and-cluster-guide.md) |
 | 23 | `../images/en/23-node-drawer-cascade.png` | Node Inspector Drawer & Cascade Builder | [05](05-protocols-nodes-and-tgbot.md), [07](07-full-setup-and-cluster-guide.md) |
-| 24 | `../images/en/24-smartdns-overview.png` | SmartDNS v2 / GeoHide & SNI Proxy Overview | [08](08-smartdns-geohide-guide.md) |
-| 25 | `../images/en/25-smartdns-wizard.png` | SmartDNS 4-Step Setup Wizard | [08](08-smartdns-geohide-guide.md) |
+| 24 | `../images/en/24-smartdns-overview.png` | Tachyon DNS v2 / GeoHide & SNI Proxy Overview | [08](08-smartdns-geohide-guide.md) |
+| 25 | `../images/en/25-smartdns-wizard.png` | Tachyon DNS 4-Step Setup Wizard | [08](08-smartdns-geohide-guide.md) |
 | 26 | `../images/en/26-tgbot-billing.png` | Telegram Bot, Tariffs, Billing & Live Simulator | [05](05-protocols-nodes-and-tgbot.md) |
 | 27 | `../images/en/27-wizard-site-masking.png` | Masking Wizard Step 1: Public Site (`SiteEngine`) | [02](02-stealth-web-domain-tls.md) |
 | 28 | `../images/en/28-wizard-domain-unified443.png` | Masking Wizard Step 2: Domain & `Unified 443 Front` | [02](02-stealth-web-domain-tls.md) |

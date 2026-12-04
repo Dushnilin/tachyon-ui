@@ -1,6 +1,6 @@
 # 7. Full Step-by-Step Guide: From Fresh Server to Multi-Node Unified Subscription
 
-[Back to Index](../../README.md) | [Chapter 6 — Diagnostics & API](06-diagnostics-privacy-and-api.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Unified Setup Wizard (v0.5.0)](12-unified-setup-wizard-and-v050.md) | [Protocol Guides Catalog](protocols/README.md) | [Русский](../ru/07-full-setup-and-cluster-guide.md) | [Next: Chapter 8 — SmartDNS / GeoHide](08-smartdns-geohide-guide.md)
+[Back to Index](../../README.md) | [Chapter 6 — Diagnostics & API](06-diagnostics-privacy-and-api.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Unified Setup Wizard (v0.5.0)](12-unified-setup-wizard-and-v050.md) | [Protocol Guides Catalog](protocols/README.md) | [Русский](../ru/07-full-setup-and-cluster-guide.md) | [Next: Chapter 8 — Tachyon DNS / GeoHide](08-smartdns-geohide-guide.md)
 
 This is a complete A-to-Z walkthrough for **`tachyon-ui v0.5.0`** + **`tachyon-core 0.7.0-rc.5`**: how to set up your primary server (`Master`) with the **Setup Wizard** and **`tachyon-panel ctl`** CLI, enable end-to-end **Dual-Stack IPv6 (`::`)**, configure stealth cover (`SiteEngine` / **Decoy Reverse Proxy**) and `Unified 443 Front`, provision or connect Child nodes with **instant auto-sync** and **Offline-First Delta Sync**, deliver unified or **Child-Only** subscriptions with multi-format path suffixes, **Bulk Create** & CSV/JSON migration, **Multi-Domain Profiles (`SubOnly`, CDN IP Pool, ECH, Split xHTTP)**, **RBAC & Scoped API Keys (`tyk_*`)**, and troubleshoot empty subscriptions or IPv6 issues.
 
@@ -141,7 +141,7 @@ If your `Master` has a domain (`A` / `AAAA` DNS record pointing to the VPS):
 2. Open **Setup Wizard → Domain & TLS**, issue a Let's Encrypt certificate (`HTTP-01` or `Cloudflare DNS-01`), choose **`dual_single_port`**, **`unified_443_front`** (NGINX + Core on `:443` TCP/UDP with `ssl_preread` and loopback UDP masquerade `:18080`), or **`unified_443_native`**, and click **Apply to NGINX**.
 
 > [!NOTE]
-> Under **`unified_443_front`**, `REALITY` stream forwarding does not inject `proxy_protocol`, so L7 requests proxied via NGINX `:443` arrive at the panel from `127.0.0.1`. Use the direct panel port (`:2053`) when binding client external IPs via SmartDNS `/dns-bind/<token>`.
+> Under **`unified_443_front`**, `REALITY` stream forwarding does not inject `proxy_protocol`, so L7 requests proxied via NGINX `:443` arrive at the panel from `127.0.0.1`. Use the direct panel port (`:2053`) when binding client external IPs via Tachyon DNS `/dns-bind/<token>`.
 
 ---
 
@@ -201,7 +201,7 @@ Open **Nodes (`#nodes`) → Cluster Wizard** (or **Dashboard → Cluster Wizard 
 
 ![Blue Child Context Banner and Persistent Topbar Switcher](../images/ui/en/ui-14-child-context-banner.png)
 
-Click **Manage** on any `managed_tachyon_node` row or select it from `#topbar-node-switch`. The blue **Child Context Banner** routes **Dashboard**, **Inbounds**, **Outbounds**, **Routes**, **SmartDNS**, and **Settings** through `/api/nodes/:id/proxy/*` on that Child, while **Subs**, **Nodes**, and **Bot & Billing** display a blue `Master` badge.
+Click **Manage** on any `managed_tachyon_node` row or select it from `#topbar-node-switch`. The blue **Child Context Banner** routes **Dashboard**, **Inbounds**, **Outbounds**, **Routes**, **Tachyon DNS**, and **Settings** through `/api/nodes/:id/proxy/*` on that Child, while **Subs**, **Nodes**, and **Bot & Billing** display a blue `Master` badge.
 
 ---
 
@@ -319,4 +319,4 @@ Keep both `Master` and `Child` on **`tachyon-ui v0.4.23`** + **`tachyon-core 0.7
 
 ---
 
-[Previous: Chapter 6 — Core Diagnostics, Privacy Mask (`Alt+P`) & REST API Reference](06-diagnostics-privacy-and-api.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [Back to Index](../../README.md) | [Next: Chapter 8 — SmartDNS / GeoHide](08-smartdns-geohide-guide.md)
+[Previous: Chapter 6 — Core Diagnostics, Privacy Mask (`Alt+P`) & REST API Reference](06-diagnostics-privacy-and-api.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [Back to Index](../../README.md) | [Next: Chapter 8 — Tachyon DNS / GeoHide](08-smartdns-geohide-guide.md)

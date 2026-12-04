@@ -2,7 +2,7 @@
 
 [English version](../en/00-complete-guide.md) | [К оглавлению](../../README.ru.md) | [Полный справочник UI](./11-ui-every-tab-and-button-guide.md) | [Универсальный Мастер (v0.5.0)](./12-unified-setup-wizard-and-v050.md) | [Каталог 27 протоколов](./protocols/README.md)
 
-Этот документ объединяет всю архитектуру **Tachyon-UI `v0.5.0`** (`tachyon-core 0.7.0-rc.5`) в единую карту внедрения: от быстрого старта через **Универсальный Мастер настройки** (`Standalone` / `Master + Fleet` / `Child` + сайт-прикрытие + Vault доступов) и серверного CLI **`tachyon-panel ctl`** до единого мультинодового кластера `Master ↔ Child` (со сквозным Dual-Stack IPv6 `::`, автосинхронизацией и Offline-First Delta Sync), **TOTP 2FA**, **Cloud Backups (S3/R2/WebDAV)**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD-аналитики**, **Event Webhooks**, **1-Click Cloudflare WARP**, нативного **Telegram MTProxy (Fake-TLS)** и улучшенного редактора балансировщиков, доменных ролей (`SubOnly`, `CdnIpPool`, ECH, Split xHTTP, `decoy_upstream`), RBAC и Scoped API Keys (`tyk_*`), роутерных подписок `Tachyon 2.0`, встроенного `SmartDNS v2 / GeoHide`, **Packet Strategy Fuzzer**, **AI Doctor v3.0** и коммерческого сервиса через Telegram-бота.
+Этот документ объединяет всю архитектуру **Tachyon-UI `v0.5.0`** (`tachyon-core 0.7.0-rc.5`) в единую карту внедрения: от быстрого старта через **Универсальный Мастер настройки** (`Standalone` / `Master + Fleet` / `Child` + сайт-прикрытие + Vault доступов) и серверного CLI **`tachyon-panel ctl`** до единого мультинодового кластера `Master ↔ Child` (со сквозным Dual-Stack IPv6 `::`, автосинхронизацией и Offline-First Delta Sync), **TOTP 2FA**, **Cloud Backups (S3/R2/WebDAV)**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard + Soft FUP + RRD-аналитики**, **Event Webhooks**, **1-Click Cloudflare WARP**, нативного **Telegram MTProxy (Fake-TLS)** и улучшенного редактора балансировщиков, доменных ролей (`SubOnly`, `CdnIpPool`, ECH, Split xHTTP, `decoy_upstream`), RBAC и Scoped API Keys (`tyk_*`), роутерных подписок `Tachyon 2.0`, встроенного `Tachyon DNS v2 / GeoHide`, **Packet Strategy Fuzzer**, **AI Doctor v3.0** и коммерческого сервиса через Telegram-бота.
 
 > **Новые исчерпывающие справочники:**
 > - [Полный справочник по всем вкладкам, кнопкам и модалкам UI](./11-ui-every-tab-and-button-guide.md) — точное описание каждого элемента управления, модальных окон, горячих клавиш и режимов интерфейса.
@@ -16,7 +16,7 @@
 
 ## 1. Архитектура платформы `v0.4.23`
 
-В `Tachyon-UI v0.4.23` панель управления, движок `tachyon-core`, DNS/SNI-прокси `SmartDNS v2`, веб-маскировка `SiteEngine` и контроллер единого кластера `Master ↔ Child` работают внутри единого статического Rust-бинарника, а при необходимости закрываются внешним фронтендом `Unified 443 Front (NGINX + Core)` на единственном публичном порту `443` TCP/UDP.
+В `Tachyon-UI v0.4.23` панель управления, движок `tachyon-core`, DNS/SNI-прокси `Tachyon DNS v2`, веб-маскировка `SiteEngine` и контроллер единого кластера `Master ↔ Child` работают внутри единого статического Rust-бинарника, а при необходимости закрываются внешним фронтендом `Unified 443 Front (NGINX + Core)` на единственном публичном порту `443` TCP/UDP.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
     subgraph MASTER["Узел Master (Tachyon-UI v0.4.23)"]
         PANEL["Веб-панель + REST API + TG-бот / Mini App"]
         CORE_M["tachyon-core (L7 127.0.0.1 + REALITY + UDP :443 Hy2/TUIC)"]
-        SDNS["SmartDNS v2 (:53 / DoH / DoT + SNI-прокси)"]
+        SDNS["Tachyon DNS v2 (:53 / DoH / DoT + SNI-прокси)"]
     end
 
     subgraph CLUSTER["Дочерние узлы (node-de.example.com / relay.example.com)"]
@@ -79,7 +79,7 @@ flowchart LR
 | [05. Протоколы, кластер `Master → Child`, каскады и TG-бот](05-protocols-nodes-and-tgbot.md) | Конструктор инбаундов и пресеты, `TewFai`, ноды и каскады, бот и Live-симулятор |
 | [06. Дашборд, диагностика ядра, темы, `Alt+P` и REST API](06-diagnostics-privacy-and-api.md) | 5-вкладочная диагностика `tachyon-core`, Live Dock, 16 тем, маскировка `Alt+P` и API |
 | [07. Полное пошаговое руководство и кластер](07-full-setup-and-cluster-guide.md) | Сквозная сборка личного мультинодового кластера и единой подписки |
-| [08. SmartDNS v2 / GeoHide и SNI-прокси](08-smartdns-geohide-guide.md) | DNS `:53`, DoH/DoT, SNI-прокси `:443/:80`, `tachyon-lists`, AdBlock и 4-шаговый Мастер |
+| [08. Tachyon DNS v2 / GeoHide и SNI-прокси](08-smartdns-geohide-guide.md) | DNS `:53`, DoH/DoT, SNI-прокси `:443/:80`, `tachyon-lists`, AdBlock и 4-шаговый Мастер |
 | [09. Энциклопедия протоколов простыми словами](09-protocols-encyclopedia.md) | Обзорное сравнение и рекомендации по выбору протоколов под разные сети |
 | [10. Подписка для роутера Tachyon 2.0](10-tachyon-router-subscription-guide.md) | Настройка `tachyon_json_profile`, стран, балансировщиков и `.trs` для роутеров |
 | **[11. Полный справочник по всем вкладкам и кнопкам UI](./11-ui-every-tab-and-button-guide.md)** | **Исчерпывающий путеводитель по каждой вкладке, кнопке, форме, модалке и хоткею** |
@@ -121,11 +121,11 @@ flowchart LR
 - [ ] **Шаг 3. Настройка бинарных списков `.trs`.** В `#routes` (или карточке на дашборде) установите стек `tachyon-lists` и выберите клиентский режим (`?mode=ru-direct` или `antiblock`), при необходимости включите `smart_queue` и `udp_nat_mode`. → [Глава 4](04-balancers-chain-and-routes.md)
 - [ ] **Шаг 4. Постоянный Covert Knock URL.** В карточке **Ссылки / Knock** скопируйте постоянный Covert Knock URL (`?v=...&fmt=tachyon`) или команду **OpenWrt 1-Click SSH** и вставьте в интерфейс `Tachyon 2.0` (при `User-Agent: tachyon-core/2.0` панель отдает плоский `tachyon_json_profile` со всеми протоколами, включая `TewFai` и `MASQUE`). → [Глава 3](03-subscriptions-and-covert-knock.md), [Глава 10](10-tachyon-router-subscription-guide.md)
 
-### Сценарий 4. `SmartDNS v2 / GeoHide` для консолей, SmartTV и телефонов
+### Сценарий 4. `Tachyon DNS v2 / GeoHide` для консолей, SmartTV и телефонов
 
 Подходит для PlayStation, Xbox, Nintendo Switch, Apple TV, SmartTV и смартфонов, где невозможно или неудобно ставить VPN-приложение.
 
-- [ ] **Шаг 1. Запуск Мастера SmartDNS (`#smartdns`).** Откройте 4-шаговый Мастер настройки: проверьте свободные порты (`53/udp+tcp`, `853/tcp`, `443/tcp`), включите авто-фоллбэк от `systemd-resolved` и TLS-сертификат для DoH/DoT. → [Глава 8](08-smartdns-geohide-guide.md)
+- [ ] **Шаг 1. Запуск Мастера Tachyon DNS (`#smartdns`).** Откройте 4-шаговый Мастер настройки: проверьте свободные порты (`53/udp+tcp`, `853/tcp`, `443/tcp`), включите авто-фоллбэк от `systemd-resolved` и TLS-сертификат для DoH/DoT. → [Глава 8](08-smartdns-geohide-guide.md)
 - [ ] **Шаг 2. Выбор списков `tachyon-lists` и AdBlock.** Подключите нужные каталоги из `tachyon-lists` (стриминг, игры, AI, голосовые звонки) и при желании встроенный AdBlock. → [Глава 8](08-smartdns-geohide-guide.md)
 - [ ] **Шаг 3. Выход через `direct`, `socks5` или Child-мост.** Если на том же сервере используется `Unified 443 Front` с REALITY (где `proxy_protocol` отключён и NGINX видит `127.0.0.1`), для привязки клиентского IP через `/dns-bind/<token>` и DoH-токенов используйте прямой порт панели, а выход для прокси-списков настройте на локальный SOCKS5 или экспортированный outbound Child-ноды. → [Глава 2](02-stealth-web-domain-tls.md), [Глава 8](08-smartdns-geohide-guide.md)
 - [ ] **Шаг 4. Подключение устройств и проверка в живом логе.** Пропишите выданный IP DNS на консоли/ТВ или DoH/DoT на телефоне, активируйте динамическую привязку `/dns-bind/<token>` и убедитесь в срабатывании правил в живом журнале запросов `#smartdns`. → [Глава 8](08-smartdns-geohide-guide.md)
@@ -177,8 +177,8 @@ flowchart LR
 | 21 | Симулятор маршрутов (`#routes`) | `../images/ru/21-routes-simulator.png` | 2-уровневая симуляция (клиент + сервер) и трассировка цели в живом ядре `tachyon-core` | [Глава 4](04-balancers-chain-and-routes.md) |
 | 22 | Мультиноды и кластер (`#nodes`) | `../images/ru/22-nodes-cluster.png` | Кнопка **«Управлять»**, IPv6-ноды, Мастер подключения, `managed_tachyon_node`, `auto_export_outbounds` | [Глава 5](05-protocols-nodes-and-tgbot.md), [Глава 7](07-full-setup-and-cluster-guide.md) |
 | 23 | Инспектор ноды и каскад | `../images/ru/23-node-drawer-cascade.png` | Трафик инбаунда, цепочка выхода (`relay`), быстрая смена SNI/страны и настройка `.trs`-политики | [Глава 5](05-protocols-nodes-and-tgbot.md) |
-| 24 | SmartDNS / GeoHide (`#smartdns`) | `../images/ru/24-smartdns-overview.png` | DNS `:53`, DoH `/dns-query`, DoT `:853`, SNI-прокси `:443/:80`, списки, AdBlock и живой лог | [Глава 8](08-smartdns-geohide-guide.md) |
-| 25 | Мастер настройки SmartDNS | `../images/ru/25-smartdns-wizard.png` | 4-шаговая пошаговая настройка портов, пресетов, выхода (`direct`/`socks5`/Child) и устройств | [Глава 8](08-smartdns-geohide-guide.md) |
+| 24 | Tachyon DNS / GeoHide (`#smartdns`) | `../images/ru/24-smartdns-overview.png` | DNS `:53`, DoH `/dns-query`, DoT `:853`, SNI-прокси `:443/:80`, списки, AdBlock и живой лог | [Глава 8](08-smartdns-geohide-guide.md) |
+| 25 | Мастер настройки Tachyon DNS | `../images/ru/25-smartdns-wizard.png` | 4-шаговая пошаговая настройка портов, пресетов, выхода (`direct`/`socks5`/Child) и устройств | [Глава 8](08-smartdns-geohide-guide.md) |
 | 26 | Бот и Биллинг (`#tgbot`) | `../images/ru/26-tgbot-billing.png` | Токен бота, платёжные шлюзы, тарифная сетка, промокоды, ваучеры `/redeem` и Live-симулятор | [Глава 5](05-protocols-nodes-and-tgbot.md) |
 | 27 | Мастер маскировки: Шаг 1 (Сайт) | `../images/ru/27-wizard-site-masking.png` | Выбор 6 шаблонов `SiteEngine` или `.zip` до 15 МБ, живой предпросмотр, активный Honeypot | [Глава 2](02-stealth-web-domain-tls.md) |
 | 28 | Мастер маскировки: Шаг 2 (`Unified 443`) | `../images/ru/28-wizard-domain-unified443.png` | 5 профилей домена, `Unified 443 Front`, ACME HTTP-01 / Cloudflare DNS-01, сниппеты NGINX/Caddy | [Глава 2](02-stealth-web-domain-tls.md) |

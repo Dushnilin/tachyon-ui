@@ -1,10 +1,10 @@
-# 8. Self-Hosted SmartDNS / GeoHide, SNI Proxy, DoH/DoT & Setup Wizard
+# 8. Self-Hosted Tachyon DNS / GeoHide, SNI Proxy, DoH/DoT & Setup Wizard
 
 [Back to Index](../../README.md) | [Chapter 7 — Full Setup & Cluster Guide](07-full-setup-and-cluster-guide.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Русский](../ru/08-smartdns-geohide-guide.md) | [Next: Chapter 9 — Protocol Encyclopedia](09-protocols-encyclopedia.md)
 
-Introduced in `v0.4.5` and expanded into **SmartDNS v2** in **`tachyon-ui v0.4.12`**, the panel includes a built-in **SmartDNS (GeoHide-style selective DNS) + transparent SNI proxy** written in pure Rust (zero external daemons such as `dnsmasq`, `nginx`, or `sniproxy`, and zero extra runtime dependencies). In under a minute you can deploy your own **UDP/TCP `:53`**, **DNS-over-HTTPS (DoH RFC 8484)**, and **DNS-over-TLS (DoT `:853`)** server for devices that cannot run a VPN app: **PS5, Xbox, Nintendo Switch, SmartTVs (LG, Samsung, Apple TV)**, desktops, phones, and routers.
+Introduced in `v0.4.5` and expanded into **Tachyon DNS v2** in **`tachyon-ui v0.4.12`**, the panel includes a built-in **Tachyon DNS (GeoHide-style selective DNS) + transparent SNI proxy** written in pure Rust (zero external daemons such as `dnsmasq`, `nginx`, or `sniproxy`, and zero extra runtime dependencies). In under a minute you can deploy your own **UDP/TCP `:53`**, **DNS-over-HTTPS (DoH RFC 8484)**, and **DNS-over-TLS (DoT `:853`)** server for devices that cannot run a VPN app: **PS5, Xbox, Nintendo Switch, SmartTVs (LG, Samsung, Apple TV)**, desktops, phones, and routers.
 
-![SmartDNS / GeoHide Overview](../images/en/24-smartdns-overview.png)
+![Tachyon DNS / GeoHide Overview](../images/en/24-smartdns-overview.png)
 
 ### `#smartdns` UI Control Reference
 
@@ -19,13 +19,13 @@ Introduced in `v0.4.5` and expanded into **SmartDNS v2** in **`tachyon-ui v0.4.1
 | **6 Built-in Presets (per-preset Egress)** | Toggle + per-category egress dropdown | `PUT /api/smart-dns` | Routes each service group independently (e.g., AI via US, Streaming via NL, rest direct). |
 | **`tachyon-lists` Catalog & Custom Lists** | Filter, `Sync Lists`, AdBlock/Hosts inputs | `GET /api/smart-dns/lists`, `POST /api/smart-dns/lists/sync` | Imports curated `.lst` domain packs (`PROXY` / `DIRECT` / `BLOCK`) and custom overrides. |
 | **Access Control & Live DNS/SNI Log** | Static `allowed_ips`, dynamic IPs, `allow_public` toggle, live query table | `PUT /api/smart-dns` | Keeps `allow_public = false` against DNS amplification and displays live domain decisions. |
-| **4-Step SmartDNS Wizard** | `Quick Setup Wizard` (`#modal-smartdns-wizard`) | `POST /api/smart-dns/wizard-apply` | Guided 4-step deployment (Diagnostics → Scenario & Egress → Access & Protocols → Ready cards with **`Without https://`**). |
+| **4-Step Tachyon DNS Wizard** | `Quick Setup Wizard` (`#modal-smartdns-wizard`) | `POST /api/smart-dns/wizard-apply` | Guided 4-step deployment (Diagnostics → Scenario & Egress → Access & Protocols → Ready cards with **`Without https://`**). |
 
 ---
 
-## 1. How It Works: SmartDNS + Transparent SNI Proxy
+## 1. How It Works: Tachyon DNS + Transparent SNI Proxy
 
-Unlike a full-tunnel VPN, **SmartDNS** requires no client software and leaves regular traffic direct:
+Unlike a full-tunnel VPN, **Tachyon DNS** requires no client software and leaves regular traffic direct:
 
 ```text
 ┌─────────────────────────────┐
@@ -33,7 +33,7 @@ Unlike a full-tunnel VPN, **SmartDNS** requires no client software and leaves re
 │ Phone / Router              ├───────────────────────────────────────────┐
 │ DNS = Your VPS IP           │                                           ▼
 └──────────────┬──────────────┘                              ┌──────────────────────────┐
-               │                                             │   tachyon-ui SmartDNS    │
+               │                                             │  tachyon-ui Tachyon DNS  │
                │                                             │  Client IP allowlist     │
                │                                             └───┬──────────────────┬───┘
                │                                                 │                  │
@@ -57,7 +57,7 @@ Unlike a full-tunnel VPN, **SmartDNS** requires no client software and leaves re
 - **Zero DNS Loop:** The SNI proxy resolves real origin IPs directly over UDP against `upstream_dns` (default `1.1.1.1:53`, `8.8.8.8:53`), never via local `:53`, and rejects loopback or self `proxy_ipv4` destinations.
 - **Flexible Egress (`direct`, `outbound:<tag>` Child SOCKS5 Bridge, or `socks5`):**
   - **`direct`** exits straight from the local VPS.
-  - **`outbound:<tag>` (Child / Balancer SOCKS5 Bridge)** routes SmartDNS SNI traffic through any `tachyon-core` outbound or balancer — including exported personal **Child** cluster nodes (`managed_tachyon_node`). Under the hood, `tachyon-ui` deterministically allocates loopback-only (`127.0.0.1`) SOCKS5 bridge listeners in port range `10890..=10989` inside `tachyon-core` (`smart_dns_bridge_ports`) and displays active bridge pills in `#smartdns`. You can even promote an unexported Child node to an outbound in 1 click directly from SmartDNS (`POST /api/smart-dns/export-node-egress`).
+  - **`outbound:<tag>` (Child / Balancer SOCKS5 Bridge)** routes Tachyon DNS SNI traffic through any `tachyon-core` outbound or balancer — including exported personal **Child** cluster nodes (`managed_tachyon_node`). Under the hood, `tachyon-ui` deterministically allocates loopback-only (`127.0.0.1`) SOCKS5 bridge listeners in port range `10890..=10989` inside `tachyon-core` (`smart_dns_bridge_ports`) and displays active bridge pills in `#smartdns`. You can even promote an unexported Child node to an outbound in 1 click directly from Tachyon DNS (`POST /api/smart-dns/export-node-egress`).
   - **`socks5`** forwards to any manual SOCKS5 endpoint (e.g., `127.0.0.1:10808`).
   - Both **built-in presets (`preset_egress`)** and **`tachyon-lists` rules** can override the global default egress independently per category or domain list.
 
@@ -75,7 +75,7 @@ Unlike a full-tunnel VPN, **SmartDNS** requires no client software and leaves re
 | **DNS-over-HTTPS (DoH)** | Panel port (e.g. `2053`) | RFC 8484 endpoints (`/dns-query` & `/dns-query/<token>`) | Panel port already open |
 
 > [!NOTE]
-> When **Automated Firewall Management** (`auto_firewall_enabled`) is enabled in **Settings**, `tachyon-ui` reconciles `UFW` / `firewalld` / `iptables` rules automatically for active SmartDNS ports (`dns_port`, `sni_https_port`, `sni_http_port`, `dot_port`). If your VPS provider enforces an external cloud security group / firewall (AWS, Oracle Cloud, Hetzner Cloud Firewall, etc.), allow those ports there as well.
+> When **Automated Firewall Management** (`auto_firewall_enabled`) is enabled in **Settings**, `tachyon-ui` reconciles `UFW` / `firewalld` / `iptables` rules automatically for active Tachyon DNS ports (`dns_port`, `sni_https_port`, `sni_http_port`, `dot_port`). If your VPS provider enforces an external cloud security group / firewall (AWS, Oracle Cloud, Hetzner Cloud Firewall, etc.), allow those ports there as well.
 
 ### Automatic `systemd-resolved` Coexistence (Ubuntu / Debian)
 On Ubuntu and Debian servers, `systemd-resolved` typically binds `127.0.0.53:53`, causing `0.0.0.0:53` to fail with `EADDRINUSE`. When `bind_addr` is empty (`auto` mode) and binding `0.0.0.0:53` hits `EADDRINUSE`, `tachyon-ui` automatically falls back to the host's external non-loopback IPv4 interface (e.g. `198.51.100.21:53`) without breaking system DNS resolution, and surfaces an informational banner in the UI.
@@ -86,18 +86,18 @@ On Ubuntu and Debian servers, `systemd-resolved` typically binds `127.0.0.53:53`
   - System **Android Private DNS (DoT)**, browsers, and **iOS** require a trusted CA certificate matching a hostname.
 - **Domain + Let's Encrypt (recommended for DoH/DoT):**
   - Bind a domain under **Settings → Domain & TLS** (ACME HTTP-01 / DNS-01) — see [Chapter 2](02-stealth-web-domain-tls.md).
-  - Check port `:443` ownership before enabling SNI `:443`: if `tachyon-core` (e.g. `VLESS REALITY`), **`Unified 443 Front`**, or a web site already binds `443`, move that inbound (for example to `8443`) or run SmartDNS on a dedicated node. Step 1 of the Setup Wizard probes all ports automatically.
+  - Check port `:443` ownership before enabling SNI `:443`: if `tachyon-core` (e.g. `VLESS REALITY`), **`Unified 443 Front`**, or a web site already binds `443`, move that inbound (for example to `8443`) or run Tachyon DNS on a dedicated node. Step 1 of the Setup Wizard probes all ports automatically.
 - **`Unified 443 Front` Client IP Note:**
   - If your panel sits behind **`Unified 443 Front`** (especially with REALITY stream multiplexing without `proxy_protocol`), the panel observes `127.0.0.1` or `::1` as `client_ip`.
-  - Binding loopback `127.0.0.1` into `allowed_ips` / `dynamic_ips` is intentionally blocked so SmartDNS does not mistake localhost for your home IP. In that setup, open the `/dns-bind/<token>` link directly against the panel's direct port (e.g. `:2053`), use the **DoH token URL** (`/dns-query/<token>`), or authorize your public IP explicitly in `allowed_ips`.
+  - Binding loopback `127.0.0.1` into `allowed_ips` / `dynamic_ips` is intentionally blocked so Tachyon DNS does not mistake localhost for your home IP. In that setup, open the `/dns-bind/<token>` link directly against the panel's direct port (e.g. `:2053`), use the **DoH token URL** (`/dns-query/<token>`), or authorize your public IP explicitly in `allowed_ips`.
 
 ---
 
 ## 3. One-Minute Deployment via the 4-Step Setup Wizard (`#smartdns`)
 
-Open **SmartDNS / GeoHide** (`#smartdns`) in the sidebar and click **Quick Setup Wizard** (`openSmartDnsWizard()`):
+Open **Tachyon DNS / GeoHide** (`#smartdns`) in the sidebar and click **Quick Setup Wizard** (`openSmartDnsWizard()`):
 
-![SmartDNS 4-Step Setup Wizard](../images/en/25-smartdns-wizard.png)
+![Tachyon DNS 4-Step Setup Wizard](../images/en/25-smartdns-wizard.png)
 
 1. **Step 1 — Diagnostics (`GET /api/smart-dns/probe`):**
    - Detects the server's public IPv4, your client IP, listener availability on ports `53`, `443`, `80`, and `853`, `systemd-resolved` state, valid TLS certificate status, `outbound` egress options, and local `socks_candidates`.
@@ -133,7 +133,7 @@ Open **SmartDNS / GeoHide** (`#smartdns`) in the sidebar and click **Quick Setup
 | `smarttv` | **SmartTV & Cinema Apps** | `lgappstv.com`, `lgtvcommon.com`, `samsungcloud.com`, `samsungqbe.com`, `tv.apple.com`, `itunes.apple.com`, `roku.com`, `plex.tv`, `kinopub.net` |
 
 ### Curated `tachyon-lists` `.lst` Catalog (`GET /api/smart-dns/lists`)
-SmartDNS v2 integrates the full [`tachyon-lists`](https://github.com/Dushnilin/tachyon-lists) `.lst` domain catalog right inside `#smartdns`:
+Tachyon DNS v2 integrates the full [`tachyon-lists`](https://github.com/Dushnilin/tachyon-lists) `.lst` domain catalog right inside `#smartdns`:
 - Browse by group tabs (**All**, **Selected**, and category filters) or live search by list ID, title, or description.
 - Click **Refresh catalog & lists** (`POST /api/smart-dns/lists/sync`) to fetch the latest `catalog.json` and cache `.lst` domain files in memory.
 - For each enabled `.lst` list, choose its action (**`PROXY`**, **`DIRECT`**, or **`BLOCK`**) and optionally assign a **per-list outbound egress** (such as routing streaming lists through a specific Child node while keeping AI services on another).
@@ -184,20 +184,20 @@ curl -I --resolve example.com:443:<VPS_IP> https://example.com/   # Expected: co
 ```
 
 > [!TIP]
-> If `nslookup` returns `198.18.x.x` (`FakeIP`), your **router or local PC VPN/TUN client** is transparently intercepting port `53`. Temporarily disable DNS interception/FakeIP or exempt the test device to verify SmartDNS directly.
+> If `nslookup` returns `198.18.x.x` (`FakeIP`), your **router or local PC VPN/TUN client** is transparently intercepting port `53`. Temporarily disable DNS interception/FakeIP or exempt the test device to verify Tachyon DNS directly.
 
 ---
 
-## 7. SmartDNS REST API & Public Endpoints
+## 7. Tachyon DNS REST API & Public Endpoints
 
 | Endpoint | Access | Description |
 | :--- | :--- | :--- |
 | `GET /api/smart-dns` | Admin | Returns `smart_dns` config, `presets`, `egress_options` (`unexported_managed_nodes`, `outbounds`), `bridge_ports`, live `status` (`stats`, `dynamic_ips`, `active_bridges`, `loaded_list_domains`, `recent_logs`), and ready `doh_url` / `dot_host` / `bind_url` |
-| `PUT /api/smart-dns` | Admin | Saves `SmartDnsConfig`, runs `reconcile_firewall`, updates `tachyon-core` SOCKS5 bridge listeners if changed, and reloads SmartDNS listeners |
+| `PUT /api/smart-dns` | Admin | Saves `SmartDnsConfig`, runs `reconcile_firewall`, updates `tachyon-core` SOCKS5 bridge listeners if changed, and reloads Tachyon DNS listeners |
 | `GET /api/smart-dns/probe` | Admin | Probes host IPv4, ports `53/443/80/853`, `systemd-resolved`, TLS cert validity, `egress_options`, and `socks_candidates` |
 | `GET /api/smart-dns/lists` | Admin | Returns cached `tachyon-lists` `.lst` catalog (`?fetch=1` fetches if missing) |
 | `POST /api/smart-dns/lists/sync` | Admin | Refreshes `catalog.json` and syncs `.lst` domain files (`{ "refresh_catalog": true, "list_ids": [...] }`) |
-| `POST /api/smart-dns/export-node-egress` | Admin | Exports a `managed_tachyon_node` (`{ "node_id": N }`) into `tachyon-core` outbounds so SmartDNS can route through it via SOCKS5 bridge |
+| `POST /api/smart-dns/export-node-egress` | Admin | Exports a `managed_tachyon_node` (`{ "node_id": N }`) into `tachyon-core` outbounds so Tachyon DNS can route through it via SOCKS5 bridge |
 | `POST /api/smart-dns/wizard-apply` | Admin | Applies scenario presets, egress mode, `tachyon-lists` selections, protocols, and optional client IP authorization |
 | `POST /api/smart-dns/bind-my-ip` | Admin | Adds/removes current client IP |
 | `DELETE /api/smart-dns/dynamic-ip/:ip` | Admin | Removes a dynamic client IP |

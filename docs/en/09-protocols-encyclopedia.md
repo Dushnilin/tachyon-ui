@@ -1,6 +1,6 @@
 # 9. Tachyon Protocol Encyclopedia: Every Supported Protocol in Plain Language
 
-[Back to Index](../../README.md) | [Chapter 8 — SmartDNS / GeoHide](08-smartdns-geohide-guide.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [Русский](../ru/09-protocols-encyclopedia.md) | [Next: Chapter 10 — Tachyon 2.0 Router Guide](10-tachyon-router-subscription-guide.md)
+[Back to Index](../../README.md) | [Chapter 8 — Tachyon DNS / GeoHide](08-smartdns-geohide-guide.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [Русский](../ru/09-protocols-encyclopedia.md) | [Next: Chapter 10 — Tachyon 2.0 Router Guide](10-tachyon-router-subscription-guide.md)
 
 This chapter is a practical, human-friendly reference covering **every single protocol** supported by `tachyon-ui` and the `tachyon-core` engine — starting with our flagship native transport **TewFai**. For every protocol you will find a plain real-world analogy, a step-by-step breakdown of how it works on the wire, pros and cons, domain/certificate requirements, and clear guidance on when to pick it.
 
@@ -574,10 +574,10 @@ Specialized building blocks for NAT traversal, SSH/Tor routing, Linux kernel int
   - **`socks` (SOCKS5):** Proxies TCP and UDP (`UDP ASSOCIATE`) with optional username/password authentication.
   - **`http` (HTTP CONNECT):** Handles HTTP and HTTPS `CONNECT` tunneling (plain or TLS).
   - **`mixed`:** Serves both SOCKS5 and HTTP CONNECT on a **single port** (e.g. `1080`) via automatic first-byte protocol detection.
-- **Pros:** 100% universal compatibility; essential for local chaining (for example, pointing the built-in SmartDNS SNI proxy to a local `tachyon-core` SOCKS5 listener on `127.0.0.1:10808`).
+- **Pros:** 100% universal compatibility; essential for local chaining (for example, pointing the built-in Tachyon DNS SNI proxy to a local `tachyon-core` SOCKS5 listener on `127.0.0.1:10808`).
 - **Cons:** Plaintext when `tls: none` — never expose unauthenticated plaintext SOCKS/HTTP ports to the public internet.
 - **Domain / Cert Required?** **No** for localhost (`127.0.0.1`); **Yes** for public HTTPS proxies.
-- **When to Choose:** For local app integration, router/SmartDNS chaining, and bridging into existing local or corporate proxies.
+- **When to Choose:** For local app integration, router/Tachyon DNS chaining, and bridging into existing local or corporate proxies.
 
 ### 7.7. Routing Meta-Outbounds: `direct`, `block`, `urltest`, `selector`, `chain`
 
@@ -591,4 +591,4 @@ Alongside transport protocols, `tachyon-ui` provides five routing meta-outbounds
 
 ---
 
-[Previous: Chapter 8 — SmartDNS / GeoHide](08-smartdns-geohide-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Index](../../README.md) | [Next: Chapter 10 — Tachyon 2.0 Router Guide](10-tachyon-router-subscription-guide.md) | [Русский](../ru/09-protocols-encyclopedia.md)
+[Previous: Chapter 8 — Tachyon DNS / GeoHide](08-smartdns-geohide-guide.md) | [Protocol Guides Catalog](protocols/README.md) | [UI Tab & Button Reference](11-ui-every-tab-and-button-guide.md) | [Index](../../README.md) | [Next: Chapter 10 — Tachyon 2.0 Router Guide](10-tachyon-router-subscription-guide.md) | [Русский](../ru/09-protocols-encyclopedia.md)

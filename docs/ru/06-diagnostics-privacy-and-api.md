@@ -12,7 +12,7 @@
 
 Главный экран панели собирает операционную сводку без необходимости переключаться по вкладкам:
 - **6 KPI-карточек и статус ядра `tachyon-core`:** состояние и аптайм ядра, входящие/клиенты, исходящие/здоровые шлюзы, активные подписки, текущий трафик (`Исходящий` / `Входящий`), память RSS и нагрузка системы с кнопкой **`Сжать RAM ядра`** (`POST /api/core/memory-trim`) для принудительного освобождения буферов памяти ядра.
-- **Бейджи подсистем и матрица протоколов:** индикаторы активности `Core`, `TLS/ACME`, `SmartDNS`, `TG Bot`, `Anti-Share`, `Auto-Healer`, `Failover`, `Watchdog`, а также быстрые кнопки запуска **`Подбор DPI-стратегий`**, **`AI Doctor v3.0`** и **`Мастер кластера / SSH`**.
+- **Бейджи подсистем и матрица протоколов:** индикаторы активности `Core`, `TLS/ACME`, `Tachyon DNS`, `TG Bot`, `Anti-Share`, `Auto-Healer`, `Failover`, `Watchdog`, а также быстрые кнопки запуска **`Подбор DPI-стратегий`**, **`AI Doctor v3.0`** и **`Мастер кластера / SSH`**.
 - **2-кнопочный трассировщик и проверка DNS:** поля домена/IP + опционально UDP DNS и кнопки **Маршрут** (`POST /api/core/route-check`) и **DNS** (`POST /api/core/dns-check`) прямо через работающее ядро `tachyon-core`.
 - **График пропускной способности (`Throughput`), карточка `.trs` и живые логи:** раздельный график скорости в реальном времени (**`↓ Download`** — зелёная кривая, **`↑ Upload`** — синяя кривая) с пиком за 60 секунд, установка стека `tachyon-lists`, таблица активных клиентов с кнопкой сброса сессии (**Кик**, `POST /api/core/kick`), а также окно вывода stdout/stderr `tachyon-core` с фильтром и копированием логов.
 
@@ -91,7 +91,7 @@
 
 **AI Doctor v3.0** (кнопка **`AI Doctor v3.0`** на дашборде, в меню **Инструменты** или `Ctrl+K`) объединяет детерминированный аудит состояния сервера, безопасное самовосстановление в 1 клик и интеллектуального помощника:
 
-- **14 локальных детерминированных проверок по 6 подсистемам (`GET /api/diagnostics/local-doctor`):** проверяются **1) Ядро `tachyon-core`**, **2) Инбаунды и TLS**, **3) Выходы и маршруты**, **4) SmartDNS / SNI**, **5) Кластер нод**, **6) Файрвол и защита**. Модуль строит сводный индекс здоровья (`0–100`), выделяет первопричины (`root cause`) и подавляет вторичные следствия.
+- **14 локальных детерминированных проверок по 6 подсистемам (`GET /api/diagnostics/local-doctor`):** проверяются **1) Ядро `tachyon-core`**, **2) Инбаунды и TLS**, **3) Выходы и маршруты**, **4) Tachyon DNS / SNI**, **5) Кластер нод**, **6) Файрвол и защита**. Модуль строит сводный индекс здоровья (`0–100`), выделяет первопричины (`root cause`) и подавляет вторичные следствия.
 - **1-клик исправления (`Quick-Fixes`, `POST /api/diagnostics/quick-fix`) с уровнями риска:**
   - **`safe`** (мгновенные неразрушающие действия: `trim_core_memory`, `flush_core_dns`, `create_snapshot`, `failover_restore`, `sync_cluster_nodes`);
   - **`disruptive`** (перезапуск/применение ядра или сброс пула: `start_core`, `restart_core`, `apply_core_config`, `reconcile_firewall`, `reset_outbound_pool:*`);
@@ -130,7 +130,7 @@
 
 | Секция `#settings` | Основные поля, переключатели и кнопки | API / действие | Назначение |
 | :--- | :--- | :--- | :--- |
-| **Общие настройки и авто-файрвол** | `web_base_path` (секретный префикс панели), `public_host` (домен/IP для подписок), порт панели, логирование, тумблер **`auto_firewall_enabled`** | `PUT /api/settings` | Безопасное открытие/очистка портов инбаундов и SmartDNS в `UFW` / `firewalld` / `iptables` (метка `tachyon-ui:managed`) без затрагивания SSH и ручных правил |
+| **Общие настройки и авто-файрвол** | `web_base_path` (секретный префикс панели), `public_host` (домен/IP для подписок), порт панели, логирование, тумблер **`auto_firewall_enabled`** | `PUT /api/settings` | Безопасное открытие/очистка портов инбаундов и Tachyon DNS в `UFW` / `firewalld` / `iptables` (метка `tachyon-ui:managed`) без затрагивания SSH и ручных правил |
 | **Безопасность и учётные данные** | Новый логин, текущий/новый пароль, **Cluster API (`node_api_token`)** + **`Перевыпустить токен`**, карточка **Ключ доступа (`Access Grant`)** | `PUT /api/settings`, `POST /api/settings/rotate-node-token`, `PUT /api/access-grant` | Смена пароля администратора, управление токеном дочерней ноды кластера и активация расширенных возможностей |
 | **Мастер маскировки, TLS/ACME и Аудит** | 4-шаговый Мастер (`#sw-step-1..4`): **Сайт-прикрытие + Honeypot**, **Домен / `Unified 443 Front` / Let's Encrypt ACME**, **Скрытые пути и `sub_portal_guard`**, **Covert Knock и `Web Self-Audit`** (`0–100`) | `/api/site/*`, `/api/domain/*`, `/api/tls/*`, `POST /api/web/self-audit` | Настройка публичного сайта-заглушки, единого порта `:443`, ACME-сертификатов и внешнего самоаудита (подробнее в [главе 2](02-stealth-web-domain-tls.md)) |
 | **Обновление ядра `tachyon-core` и панели** | Модальное окно **Центр обновлений** (из топбара или меню **Инструменты**) | `GET/POST /api/core/releases`, `update`, `/api/panel/*` | Просмотр релизов и обновление бинарников `tachyon-core` и `tachyon-ui` прямо из веб-интерфейса |
@@ -162,7 +162,7 @@
 **Что маскируется (`***`):**
 - Все приватные IPv4/IPv6-адреса и нестандартные порты (`198.51.100.21:443` → `***.***.***.**:****`).
 - Приватные доменные имена сервера и нод.
-- Ссылки и токены подписок (`/sub/...`, `/cdn/v2/...`, `?k=...`, `?v=...`, заголовки `If-None-Match` и `X-Client-Digest`), адреса DoH/DDNS SmartDNS.
+- Ссылки и токены подписок (`/sub/...`, `/cdn/v2/...`, `?k=...`, `?v=...`, заголовки `If-None-Match` и `X-Client-Digest`), адреса DoH/DDNS Tachyon DNS.
 - UUID, X25519/WireGuard/SS2022 ключи, пароли, HWID устройств, токены и ID Telegram-бота, Zone ID Cloudflare.
 - QR-коды (размываются, чтобы ссылку нельзя было считать с экрана).
 - Поля `<input>` / `<textarea>` с секретными значениями маскируются визуально (через SVG-паттерн поверх текста) **без изменения фактического `.value`**, поэтому формы продолжают работать и копирование в буфер копирует реальные значения.
@@ -182,10 +182,10 @@
 
 | Сочетание | Действие |
 | :--- | :--- |
-| **`Ctrl + K`** (или `Cmd + K`) | Глобальная палитра команд: мгновенный поиск по всем 9 вкладкам, инбаундам, аутбаундам, подпискам, нодам, темам оформления и быстрым действиям (`Apply`, `Restart`, `Auto-Heal SNI`, `Core Diag`, `SmartDNS Wizard`, `Snapshots`, `` Ctrl+` ``, `Alt+P`). |
+| **`Ctrl + K`** (или `Cmd + K`) | Глобальная палитра команд: мгновенный поиск по всем 9 вкладкам, инбаундам, аутбаундам, подпискам, нодам, темам оформления и быстрым действиям (`Apply`, `Restart`, `Auto-Heal SNI`, `Core Diag`, `Tachyon DNS Wizard`, `Snapshots`, `` Ctrl+` ``, `Alt+P`). |
 | **`` Ctrl + ` ``** (или `` Cmd + ` ``) | Открыть или свернуть нижний живой поток соединений (**Live Connections Dock**). |
 | **`Alt + P`** | Мгновенно включить или выключить режим маскировки приватных данных звёздочками (`Privacy Mask`). |
-| **`Alt + 1 … 9`** | Мгновенное переключение между всеми 9 разделами (`1: Обзор`, `2: Входящие`, `3: Исходящие`, `4: Подписки`, `5: Ноды`, `6: Бот и Биллинг`, `7: Маршруты`, `8: SmartDNS`, `9: Настройки`). |
+| **`Alt + 1 … 9`** | Мгновенное переключение между всеми 9 разделами (`1: Обзор`, `2: Входящие`, `3: Исходящие`, `4: Подписки`, `5: Ноды`, `6: Бот и Биллинг`, `7: Маршруты`, `8: Tachyon DNS`, `9: Настройки`). |
 | **`Shift + Клик`** | Выделение диапазона чекбоксов во Входящих, Исходящих и Подписках с вызовом плавающей панели пакетных операций (`Bulk Bar`). |
 | **`?`** | Открыть встроенную памятку `#modal-shortcuts` по всем горячим клавишам и жестам (вне полей ввода). |
 | **`Esc`** | Поочерёдное закрытие: мобильное меню → меню «Инструменты» → меню тем → дровер подписки → инспектор ноды → открытая модалка → Live Connections Dock. |
@@ -213,7 +213,7 @@
 | `POST /api/login` | Вход по `{ "username", "password" }`. Выдаёт нейтральную cookie `sid=...; HttpOnly; SameSite=Strict` (`+ ; Secure` на TLS) и `{ "token", "expires" }` (поддерживается в `Authorization: Bearer <token>`). |
 | `POST /api/logout` | Удаляет серверную сессию и очищает cookie `sid` и legacy `tachyon_session`. |
 
-### Основные ресурсы, кластер, SmartDNS v2, TLS и API ядра
+### Основные ресурсы, кластер, Tachyon DNS v2, TLS и API ядра
 
 | Группа | Маршруты |
 | :--- | :--- |
@@ -226,7 +226,7 @@
 | **Генераторы и сетевые инструменты** | `GET /api/generate/uuid \| reality-keys \| wg-keys \| ss-key \| password`, `POST /api/tools/sni-scan \| auto-heal \| port-hop \| unlock-probe \| cloudflare-dns` |
 | **Packet Strategy Fuzzer (DPI)** | `GET /api/fuzzer/strategies`, `GET /api/fuzzer/status`, `POST /api/fuzzer/start \| stop \| apply`, `GET/PUT /api/fuzzer/patterns`, `POST /api/fuzzer/patterns/reset`, `GET/DELETE /api/fuzzer/history` |
 | **AI Doctor v3.0 и диагностика** | `GET /api/diagnostics/local-doctor`, `POST /api/diagnostics/ai-doctor`, `POST /api/diagnostics/quick-fix`, `POST /api/diagnostics/remediation/execute`, `GET /api/diagnostics/incidents` |
-| **SmartDNS v2 и SNI-прокси** | `GET/PUT /api/smart-dns`, `GET /api/smart-dns/probe`, `GET /api/smart-dns/lists`, `POST /api/smart-dns/lists/sync`, `POST /api/smart-dns/export-node-egress`, `POST /api/smart-dns/wizard-apply`, `POST /api/smart-dns/bind-my-ip`, `DELETE /api/smart-dns/dynamic-ip/:ip`, `POST /api/smart-dns/rotate-token`, публичные `/dns-bind/<token>` и `/dns-query[/<token>]` |
+| **Tachyon DNS v2 и SNI-прокси** | `GET/PUT /api/smart-dns`, `GET /api/smart-dns/probe`, `GET /api/smart-dns/lists`, `POST /api/smart-dns/lists/sync`, `POST /api/smart-dns/export-node-egress`, `POST /api/smart-dns/wizard-apply`, `POST /api/smart-dns/bind-my-ip`, `DELETE /api/smart-dns/dynamic-ip/:ip`, `POST /api/smart-dns/rotate-token`, публичные `/dns-bind/<token>` и `/dns-query[/<token>]` |
 | **Подписки, Covert Knock и ваучеры** | `GET/POST /api/subs` (поддержка `old_sub_id` для переименования на месте с защитой `409 Conflict`, `device_limit`, `ip_limit` и `total_limit_bytes`), `DELETE /api/subs/:id`, `POST /api/subs/:id/reset-traffic \| rotate \| toggle \| extend \| covert-token \| rotate-secrets`, `DELETE /api/subs/:id/devices/:dev_id`, `POST /api/subs/rotate-token`, `POST /api/subs/clear-strikes`, `POST /api/subs/import-external`, `GET/POST /api/sub-profiles`, `DELETE /api/sub-profiles/:id`, `POST /api/subs/apply-profile`, `POST /api/subs/quick-invite`, `POST /api/subs/batch-action`, `POST /api/subs/inspect-headers`, `POST /api/vouchers/batch`, `POST /api/redeem` |
 | **Ноды, кластер, каскады и Telegram-бот** | `GET/POST /api/nodes`, `DELETE /api/nodes/:id`, `ANY /api/nodes/:id/proxy/*` (прозрачный прокси управления дочерней панелью), `POST /api/nodes/test-managed`, `POST /api/nodes/:id/sync-clients`, `POST /api/nodes/:id/export-outbound`, `DELETE /api/nodes/:id/export-outbound/:inb_id`, `POST /api/nodes/sync \| health-check \| multi-clone`, `POST /api/cluster/role`, `POST /api/cluster/probe`, `POST /api/cluster/ssh-provision/start \| cancel`, `GET /api/cluster/ssh-provision/status`, `POST /api/cascade/preview \| /api/cascade`, `GET/PUT /api/tg-bot`, `POST /api/tg-bot/verify \| broadcast \| send-message \| users/adjust \| backup-now \| test-alert`, `POST /api/tg-bot/promo`, `DELETE /api/tg-bot/promo/:code`, `POST /api/tg-bot/orders/:id/approve \| reject`, `DELETE /api/tg-bot/orders/:id`, `DELETE /api/tg-bot/tickets/:id`, `POST /api/billing/issue-sub` |
 | **Мост `tachyon-core` Runtime API** | `GET /api/core/connections`, `POST /api/core/connections/close \| kick \| block-domain \| route-domain`, `GET /api/core/proxies`, `POST /api/core/proxies/select \| delay`, `POST /api/core/outbound/reset`, `GET /api/core/health`, `GET /api/core/anomalies`, `GET/POST /api/core/failover`, `POST /api/core/failover/restore`, `POST /api/core/route-check`, `POST /api/core/connection-test`, `POST /api/core/dns-check \| dns/flush`, `GET/POST /api/core/leak`, `GET/DELETE /api/core/flight`, `GET /api/core/memory`, `POST /api/core/memory-trim`, `POST /api/core/warp/register`, `POST /api/core/telegram-ws-setup` |
