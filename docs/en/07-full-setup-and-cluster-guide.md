@@ -109,7 +109,7 @@ To accept both **IPv4** and **IPv6** traffic on the panel, `/sub/<id>` endpoints
 
 1. **Fresh installs on IPv6 hosts (`--reset-creds` / `--init-child`):** when `public_host` is an IPv6 address, `tachyon-ui` automatically sets both `settings.listen_addr` and default inbounds to `"::"`.
 2. **Existing servers:**
-   - Set **Panel Listen Address (`listen_addr`) = `::`** in **Settings**, switch inbounds to `:: (All IPv4 + IPv6)`, and run **Apply Core**.
+   - Set **Panel Listen Address (`listen_addr`) = `::`** in **Settings** (which also updates `web_https_bind_addr` from `0.0.0.0` to `::`, and ensures `unified_443_native` / `native_80_443` bind `::` on `:443`), switch inbounds to `:: (All IPv4 + IPv6)`, and run **Apply Core**.
    - Restart the panel service so the primary listener rebinds to `[::]:2053`: `systemctl restart tachyon-ui`.
 3. **Verify kernel dual-stack, firewall, and sockets:**
    ```bash
@@ -163,9 +163,9 @@ Open **Nodes (`#nodes`) → Cluster Wizard** (or **Dashboard → Cluster Wizard 
 
 ![Cluster Wizard — Flow B: Connect Existing Tachyon-UI Node](../images/ui/en/ui-13-cluster-wizard-existing.png)
 
-1. On the Child server, copy the panel URL and `node_api_token` from **Cluster Wizard → Make Panel Child** (or **Settings → Cluster API Token**).
+1. On the Child server, copy the panel URL and `node_api_token` from **Cluster Wizard → Make Panel Child** (or **Settings → Cluster API Token** — `node_api_token` is auto-generated whenever switching to `child`/`master`). When a cover site + `web_base_path` is enabled, both wizards automatically include `web_base_path` in the exported panel URL.
 2. On `Master`, open **Existing Tachyon-UI**:
-   - **Child Panel URL:** e.g. `https://198.51.100.20:2053`, **`https://[2001:db8::1]:2053`**, or `https://nl.example.com:2053/adm-9x4k` (base panel URL only — never `/sub/...`).
+   - **Child Panel URL:** e.g. `https://198.51.100.20:2053`, **`https://[2001:db8::1]:2053`**, or `https://nl.example.com:2053/adm-9x4k` (always include `web_base_path` if configured, never `/sub/...`).
    - Enable **Trust self-signed TLS (`tls_insecure`)** or paste a 64-hex **`tls_cert_sha256`** pin.
 3. Click **Test Connection** (`POST /api/cluster/probe`) → **Connect Server →** (`POST /api/nodes`).
 

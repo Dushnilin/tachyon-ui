@@ -17,8 +17,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/Dushnilin/tachyon-ui/main/inst
 ```
 
 The [install.sh](https://github.com/Dushnilin/tachyon-ui/blob/main/install.sh) script:
-1. Detects host CPU architecture (`x86_64` or `aarch64`) and installs the static `v0.4.14` binary to `/opt/tachyon-ui/tachyon-ui`.
-2. Creates `/opt/tachyon-ui/data` (all persistent state lives in `/opt/tachyon-ui/data/tachyon-ui.json`).
+1. Detects host CPU architecture (`x86_64` or `aarch64`) and installs the static binary to `/opt/tachyon-ui/tachyon-ui`.
+2. Creates `/opt/tachyon-ui/data` (all persistent panel and `tachyon-core` state lives in `/opt/tachyon-ui/data/tachyon-ui.yaml`, `schema: tachyon/v1`; existing `tachyon-ui.json` installs migrate automatically with a backup in `backup-pre-yaml/`).
 3. Downloads the `tachyon-core` engine and extracts archives safely (`tar --no-same-owner --no-same-permissions`).
 4. Detects the public IP via `curl -4`, automatically falls back to `curl -6` (`https://api64.ipify.org`, `https://ifconfig.me`) on IPv6-only servers, enables `net.ipv6.conf.all.forwarding = 1`, and wraps IPv6 literals as `[ipv6]` (`http://[2001:db8::1]:2053`) in the printed panel and subscription URLs.
 5. Installs the `tachyon-ui.service` systemd unit and the `/usr/local/bin/tachyon-panel` CLI tool.
@@ -112,11 +112,11 @@ Environment variables supported by `--reset-creds` and `--init-child`:
 | `TACHYON_AUTO_FIREWALL` | `--init-child` | Optional | Set `1` or `true` to enable `auto_firewall_enabled` (or `0` / `false` to disable). |
 
 The first positional argument sets `data_dir` (defaults to `./data`), containing:
-- `tachyon-ui.json` — main store (settings, subscriptions, protocols, routes, bot);
+- `tachyon-ui.yaml` — unified `schema: tachyon/v1` store for panel settings, subscriptions, protocols, routes, bot, and `tachyon-core` config (preserves custom comments and auto-migrates from legacy `tachyon-ui.json`);
+- `backup-pre-yaml/` — backup of legacy `tachyon-ui.json` created during automatic migration;
 - `snapshots.json` — bounded ring buffer of up to 10 configuration revisions (rollback points);
 - `cert.pem`, `key.pem` — active panel/domain TLS certificate;
-- `www/` — custom static website root (`custom_static`);
-- `tachyon.json` — generated runtime configuration for `tachyon-core`.
+- `www/` — custom static website root (`custom_static`).
 
 ---
 
@@ -204,7 +204,7 @@ By default, **Automatic Firewall Management** (`auto_firewall_enabled: true`) ke
 | `tachyon-panel start \| stop \| restart` | Controls the panel and engine service. |
 | `tachyon-panel logs` | Streams live service logs via `journalctl -u tachyon-ui -f -n 100`. |
 | `tachyon-panel reset-pass` | Resets admin username and password via `tachyon-ui --reset-creds` using salted iterative SHA-256 hashing. |
-| `tachyon-panel reset-path` | **Access recovery**: backs up `tachyon-ui.json`, resets `settings.web_base_path` to `""` (`/`), restarts the service, and prints the direct URL. |
+| `tachyon-panel reset-path` | **Access recovery**: backs up the active configuration, resets `settings.web_base_path` to `""` (`/`), restarts the service, and prints the direct URL. |
 | `tachyon-panel set-port` | Changes panel port and opens it in the firewall. |
 | `tachyon-panel open-web-ports [80] [443]` | Opens `80/tcp` and `443/tcp` safely via `ufw`, `firewalld`, or `iptables`/`ip6tables`. |
 | `tachyon-panel update-core` | Downloads the latest `tachyon-core` release from GitHub safely and restarts the service. |
@@ -226,7 +226,7 @@ By default, **Automatic Firewall Management** (`auto_firewall_enabled: true`) ke
 | Issue | Cause / Diagnostics | Recovery Action |
 | :--- | :--- | :--- |
 | Lost admin username or password | Sign-in rejected | Run `tachyon-panel reset-pass` or `TACHYON_ADMIN_USER=admin TACHYON_ADMIN_PASS='NewPass123!' ./tachyon-ui /opt/tachyon-ui/data --reset-creds` and restart the service. |
-| Forgotten secret `web_base_path` | Root `/` renders the public site | Run `tachyon-panel reset-path`: creates `tachyon-ui.json.bak.<ts>`, resets `web_base_path` to `""`, and restarts the service. |
+| Forgotten secret `web_base_path` | Root `/` renders the public site | Run `tachyon-panel reset-path`: backs up the config, resets `web_base_path` to `""`, and restarts the service. |
 | Port `80`/`443` conflict or TLS bind error | Port already bound by `nginx`/`caddy`/another process | Inspect `GET /api/tls/status` (`Primary` / `HttpsDedicated` bind warnings) and `ss -tulpn \| grep -E ':80\|:443'`; open firewall ports via `tachyon-panel open-web-ports` or switch to `reverse_proxy` / `unified_443_front`. |
 | Bad config after profile or cascade edit | Broken listener or routing state | Roll back to any of the last 10 revisions in `snapshots.json` via UI (**Tools → Snapshots**) or `POST /api/snapshots/restore`. |
 

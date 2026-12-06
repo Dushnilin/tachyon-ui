@@ -79,15 +79,17 @@ Controls what regular browsers, crawlers, and active probes see on `/`:
 
 | Profile | Ports & Architecture | When to Use |
 | :--- | :--- | :--- |
+| **`unified_443_native`** *(Recommended)* | Built-in L4/L7 front on `443/tcp` (REALITY passthrough + pooled `h2c` / HTTP1 reverse proxy, zero NGINX) + `443/udp` | Consolidates website, panel, subscriptions, REALITY (`shared_sni` with automatic `short_id` deduplication), Naive HTTPS, and L7 transports (`ws`, `grpc`, `httpupgrade`, `xhttp`, `http`/`h2`) onto `:443`. Supports Dual-Stack IPv6 (`::`). |
 | **`dual_single_port`** | Single port (`listen_port`, e.g. `2053`), `web_tls_mode = auto` | Fastest zero-proxy deployment: one port handles both `http://` and `https://`. |
-| **`native_80_443`** | `web_http_port = 80` (ACME HTTP-01 + `301` redirect to HTTPS), `web_https_port = 443` | Standard domain setup on dedicated port `:443` without Nginx/Caddy. |
-| **`reality_self_steal`** | `web_https_bind_addr = 127.0.0.1`, `web_https_port = 8443`, `web_http_port = 80`; external `:443` served by REALITY | Recommended for **REALITY Self-Steal**: REALITY listens on public `:443` and proxies unauthenticated TLS handshakes directly to `127.0.0.1:8443` on `tachyon-ui`. |
+| **`native_80_443`** | `web_http_port = 80` (ACME HTTP-01 + `301` redirect to HTTPS), `web_https_port = 443` | Standard domain setup on dedicated port `:443` without Nginx/Caddy (proxy inbounds listen on separate ports such as `8443+`). Supports Dual-Stack IPv6 (`::`). |
+| **`reality_self_steal`** | `web_https_bind_addr = 127.0.0.1`, `web_https_port = 8443`, `web_http_port = 80`; external `:443` served by REALITY | REALITY listens on public `:443` and proxies unauthenticated TLS handshakes directly to `127.0.0.1:8443` on `tachyon-ui`. |
 | **`reverse_proxy`** | Panel runs plain `http` on loopback/panel port behind Nginx or Caddy | Co-hosting alongside existing `:80/:443` sites. The wizard generates copy-ready Nginx and Caddy configs. |
-| **`unified_443_front`** | NGINX on `443/tcp` (`ssl_preread` + HTTP/L7), `tachyon-core` on `443/udp` + local `127.0.0.1` inbounds | Consolidates the entire node onto port `443` (`80/tcp` used only for ACME HTTP-01 and redirects). Auto-adapts inbounds and exports complete `nginx.conf` / `Caddyfile`. |
+| **`unified_443_front`** | NGINX on `443/tcp` (`ssl_preread` + HTTP/L7), `tachyon-core` on `443/udp` + local `127.0.0.1` inbounds | External NGINX front on `:443` for existing NGINX deployments. |
 
 > Clicking **Apply Profile** automatically creates a recovery snapshot (`/api/snapshots`) and rebinds listeners live via `ListenerSupervisor`:
 > - For `reality_self_steal`, updates `handshake.server = "127.0.0.1"` and `handshake.server_port = 8443` on REALITY inbounds.
-> - For `unified_443_front`, binds active L7 inbounds (`ws`, `httpupgrade`, `grpc`, `xhttp`/`http`) to `127.0.0.1:10001+` without TLS while exporting `panel.example.com:443` strict TLS (`external_port` / `external_tls`) to clients, and places the primary UDP inbound (`hysteria2` or `tuic`) on `0.0.0.0:443/udp` with `masquerade: http://127.0.0.1:18080`.
+> - For `unified_443_native` and `unified_443_front`, binds active L7 inbounds (`ws`, `httpupgrade`, `grpc`, `xhttp`, `http`/`h2`) to `127.0.0.1:10001+` with `tls.mode = "none"` (and exports `<domain>:443` strict TLS to clients), and deduplicates overlapping `short_id`s when sharing SNI (`shared_sni`). For `http`/`h2` L7 routes behind `unified_443_native`, always configure a dedicated non-root path (e.g., `/t-h2`, never `/`) with local `tls.mode = "none"`.
+> - When `listen_addr = "::"` (or `public_host` is IPv6), both `unified_443_native` and `native_80_443` bind `:443` to `"::"` (Dual-Stack IPv4 + IPv6).
 
 #### `Unified 443 Front (NGINX + Core)` Architecture & Limitations
 

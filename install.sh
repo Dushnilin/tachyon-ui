@@ -14,9 +14,22 @@ SERVICE_NAME="tachyon-ui"
 PANEL_PORT="${PANEL_PORT:-2053}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [[ $# -gt 0 ]]; then
-    echo "Использование: sudo bash install.sh" >&2
-    exit 1
+TACHYON_GRANT_UI=""
+for arg in "$@"; do
+    case "$arg" in
+        --grant) TACHYON_GRANT_UI=1 ;;
+        *)
+            echo "Использование: sudo bash install.sh [--grant]" >&2
+            exit 1
+            ;;
+    esac
+done
+if [[ -z "$TACHYON_GRANT_UI" ]]; then
+    if [[ -f "/etc/systemd/system/${SERVICE_NAME}.service" ]] && grep -q "TACHYON_GRANT_UI=1" "/etc/systemd/system/${SERVICE_NAME}.service"; then
+        TACHYON_GRANT_UI=1
+    else
+        TACHYON_GRANT_UI=0
+    fi
 fi
 
 # Цвета
@@ -27,7 +40,7 @@ warn()  { echo -e "${YELLOW}[!]${NC} $*"; }
 err()   { echo -e "${RED}[x]${NC} $*"; exit 1; }
 
 # ── 1. Проверка прав root и системных утилит ──
-[[ $EUID -eq 0 ]] || err "Запустите установщик от имени root: sudo bash install.sh"
+[[ $EUID -eq 0 ]] || err "Запустите установщик от имени root: sudo bash install.sh [--grant]"
 
 install_pkg() {
     if command -v apt-get >/dev/null 2>&1; then
@@ -43,7 +56,7 @@ install_pkg() {
     fi
 }
 
-for cmd in curl openssl tar; do
+for cmd in curl openssl; do
     command -v "$cmd" >/dev/null 2>&1 || { info "Установка $cmd..."; install_pkg "$cmd" ca-certificates; }
 done
 
@@ -98,7 +111,7 @@ fi
 
 # ── 4. Генерация пароля администратора (для новой установки) ──
 IS_FRESH_INSTALL=0
-if [[ ! -f "$DATA_DIR/tachyon-ui.json" ]]; then
+if [[ ! -f "$DATA_DIR/tachyon-ui.yaml" && ! -f "$DATA_DIR/tachyon-ui.json" ]]; then
     IS_FRESH_INSTALL=1
 fi
 ADMIN_PASS="${ADMIN_PASS:-$(openssl rand -hex 8)}"
@@ -117,46 +130,7 @@ elif [[ -f "./tachyon-ui" ]]; then
     chmod +x "$BIN_PATH"
     ok "Установлен бинарный файл панели: $BIN_PATH"
 else
-    info "Загрузка релиза tachyon-ui..."
-    case "$(uname -m)" in
-        aarch64|arm64) UI_ARCH="arm64" ;;
-        *)             UI_ARCH="amd64" ;;
-    esac
-    TACHYON_VERSION="${TACHYON_VERSION:-}"
-    if [[ -n "$TACHYON_VERSION" ]]; then
-        UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/download/${TACHYON_VERSION}/tachyon-ui-linux-${UI_ARCH}.tar.gz"
-    else
-        UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/latest/download/tachyon-ui-linux-${UI_ARCH}.tar.gz"
-    fi
-    TMPUI=$(mktemp -d)
-    DOWNLOADED=0
-    if curl -fsSL "$UI_URL" -o "$TMPUI/ui.tar.gz" 2>/dev/null; then
-        DOWNLOADED=1
-    elif [[ -z "$TACHYON_VERSION" ]]; then
-        UI_REL_JSON=$(curl -sL "https://api.github.com/repos/Dushnilin/tachyon-ui/releases?per_page=1" || true)
-        ALT_UI_URL=$(printf '%s' "$UI_REL_JSON" \
-            | grep -o "\"browser_download_url\": *\"[^\"]*tachyon-ui-linux-${UI_ARCH}\\.tar\\.gz\"" \
-            | head -1 | cut -d'"' -f4 || true)
-        if [[ -n "$ALT_UI_URL" ]] && curl -fsSL "$ALT_UI_URL" -o "$TMPUI/ui.tar.gz" 2>/dev/null; then
-            UI_URL="$ALT_UI_URL"
-            DOWNLOADED=1
-        fi
-    fi
-    if [[ "$DOWNLOADED" -eq 1 ]] && { tar --no-same-owner --no-same-permissions -xzf "$TMPUI/ui.tar.gz" -C "$TMPUI" 2>/dev/null || tar -oxzf "$TMPUI/ui.tar.gz" -C "$TMPUI"; }; then
-        UI_FOUND=$(find "$TMPUI" -type f -name "tachyon-ui" | head -1)
-        if [[ -n "$UI_FOUND" ]]; then
-            cp -f "$UI_FOUND" "$BIN_PATH"
-            chmod +x "$BIN_PATH"
-            ok "Установлен бинарный файл панели (из релиза GitHub): $BIN_PATH"
-        else
-            rm -rf "$TMPUI"
-            err "Бинарник tachyon-ui не найден внутри архива ${UI_URL}"
-        fi
-    else
-        rm -rf "$TMPUI"
-        err "Не удалось скачать ${UI_URL}. Распакуйте архив релиза вручную и запустите: sudo bash install.sh"
-    fi
-    rm -rf "$TMPUI"
+    err "Бинарный файл tachyon-ui не найден рядом с install.sh. Распакуйте архив релиза и запустите: sudo bash install.sh [--grant]"
 fi
 
 if [[ -f "$SCRIPT_DIR/tachyon-core" ]]; then
@@ -183,17 +157,6 @@ else
         LATEST_URL=$(printf '%s' "$REL_JSON" \
             | grep -o "\"browser_download_url\": *\"[^\"]*tachyon-core-${CORE_ALT}-v[^\"]*\\.tar\\.gz\"" \
             | head -1 | cut -d'"' -f4 || true)
-    fi
-    if [[ -z "$LATEST_URL" ]]; then
-        REL_JSON=$(curl -sL "https://api.github.com/repos/Dushnilin/tachyon-core/releases?per_page=1" || true)
-        LATEST_URL=$(printf '%s' "$REL_JSON" \
-            | grep -o "\"browser_download_url\": *\"[^\"]*tachyon-core-${CORE_ARCH}-v[^\"]*\\.tar\\.gz\"" \
-            | head -1 | cut -d'"' -f4 || true)
-        if [[ -z "$LATEST_URL" && -n "$CORE_ALT" ]]; then
-            LATEST_URL=$(printf '%s' "$REL_JSON" \
-                | grep -o "\"browser_download_url\": *\"[^\"]*tachyon-core-${CORE_ALT}-v[^\"]*\\.tar\\.gz\"" \
-                | head -1 | cut -d'"' -f4 || true)
-        fi
     fi
     if [[ -n "$LATEST_URL" ]]; then
         TMPCORE=$(mktemp)
@@ -249,6 +212,9 @@ Environment=RUST_LOG=info
 [Install]
 WantedBy=multi-user.target
 EOF
+if [[ "$TACHYON_GRANT_UI" == "1" ]]; then
+    sed -i '/^Environment=RUST_LOG=info$/a Environment=TACHYON_GRANT_UI=1' "/etc/systemd/system/${SERVICE_NAME}.service"
+fi
 
 # ── 8. Первичная настройка пароля, внешнего IP и запуск службы ──
 if [[ "$IS_FRESH_INSTALL" -eq 1 ]]; then
@@ -326,38 +292,92 @@ fi
 OPEN_WEB_PORTS="${OPEN_WEB_PORTS:-0}"
 info "Открытие портов панели (${PANEL_PORT}/tcp) и всех протоколов (8441-8472/tcp+udp)..."
 
-# Извлекаем все настроенные порты инбаундов и опциональные web-порты (80/443) из tachyon-ui.json
+# Извлекаем все настроенные порты инбаундов и опциональные web-порты (80/443) из tachyon-ui.yaml / tachyon-ui.json
+resolve_panel_cfg_file() {
+    if [[ -f "$DATA_DIR/tachyon-ui.yaml" ]]; then
+        echo "$DATA_DIR/tachyon-ui.yaml"
+    elif [[ -f "$DATA_DIR/tachyon-ui.json" ]]; then
+        echo "$DATA_DIR/tachyon-ui.json"
+    else
+        echo "$DATA_DIR/tachyon-ui.yaml"
+    fi
+}
+
 extract_public_inbound_ports() {
     local cfg="$1"
     if command -v python3 >/dev/null 2>&1; then
         python3 - "$cfg" <<'PYEOF' 2>/dev/null || true
-import json, sys
-try:
-    with open(sys.argv[1], "r", encoding="utf-8") as f:
-        data = json.load(f)
-except Exception:
-    sys.exit(0)
+import json, re, sys
+raw = open(sys.argv[1], "r", encoding="utf-8", errors="ignore").read()
 ports = set()
-for inb in data.get("inbounds") or []:
+if raw.lstrip().startswith("{"):
+    try:
+        data = json.loads(raw)
+    except Exception:
+        sys.exit(0)
+    inbounds = data.get("inbounds") or []
+else:
+    data = None
+    try:
+        import yaml
+        data = yaml.safe_load(raw)
+    except Exception:
+        data = None
+    if isinstance(data, dict):
+        panel_inb = (data.get("panel") or {}).get("inbounds")
+        inbounds = panel_inb if isinstance(panel_inb, list) else (data.get("listeners") or [])
+    else:
+        inbounds = []
+        section = None
+        cur = None
+        for line in raw.splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            indent = len(line) - len(line.lstrip(" "))
+            s = line.strip()
+            if indent == 0 and s.endswith(":"):
+                section = s[:-1]
+                cur = None
+                continue
+            if section == "listeners":
+                if indent == 2 and s.startswith("- "):
+                    if cur:
+                        inbounds.append(cur)
+                    cur = {}
+                    s = s[2:].strip()
+                elif cur is None:
+                    continue
+                if ":" in s:
+                    k, v = s.split(":", 1)
+                    v = v.strip().strip('"').strip("'")
+                    if k.strip() == "port" and v.isdigit():
+                        cur["port"] = int(v)
+                    else:
+                        cur[k.strip()] = v
+        if cur:
+            inbounds.append(cur)
+for inb in inbounds:
     if not isinstance(inb, dict) or not inb.get("enabled", True):
         continue
-    proto = str(inb.get("protocol") or "").strip().lower()
+    proto = str(inb.get("protocol") or inb.get("type") or "").strip().lower()
     if proto == "cloudflared":
         continue
     listen = str(inb.get("listen") or "").strip().lower()
     if listen in ("127.0.0.1", "::1", "localhost", "[::1]") or listen.startswith("127."):
         continue
-    if proto in ("mixed", "socks", "http"):
+    if proto in ("mixed", "socks", "http") and "clients" in inb:
         clients = inb.get("clients") or []
         if not any(isinstance(c, dict) and c.get("enabled", True) for c in clients):
             continue
-    p = inb.get("port") or 0
+    p = inb.get("port") or inb.get("listen_port") or 0
     if isinstance(p, int) and p > 0:
         ports.add(p)
+    elif isinstance(p, str) and p.isdigit() and int(p) > 0:
+        ports.add(int(p))
 for p in sorted(ports):
     print(p)
 PYEOF
-    elif command -v jq >/dev/null 2>&1; then
+    elif command -v jq >/dev/null 2>&1 && head -c 64 "$cfg" | grep -q '{'; then
         jq -r '
             (.inbounds // [])[]
             | select((.enabled // true) == true)
@@ -369,20 +389,21 @@ PYEOF
             | .port // 0 | select(. > 0)
         ' "$cfg" 2>/dev/null | sort -nu || true
     else
-        grep -o '"port": *[0-9]*' "$cfg" | awk -F: '{gsub(/ /,"",$2); if ($2 != 10808 && $2 != 10809 && $2 != 10810) print $2}' | sort -nu
+        grep -E -o '("\"port\": *|^[[:space:]]*port: *)[0-9]+' "$cfg" | awk -F: '{gsub(/ /,"",$2); if ($2 != 10808 && $2 != 10809 && $2 != 10810) print $2}' | sort -nu
     fi
 }
 
 INB_PORTS=()
 WEB_PORTS=()
-if [[ -f "$DATA_DIR/tachyon-ui.json" ]]; then
+PANEL_CFG_FILE="$(resolve_panel_cfg_file)"
+if [[ -f "$PANEL_CFG_FILE" ]]; then
     while IFS= read -r p; do
         [[ -n "$p" && "$p" -gt 0 ]] && INB_PORTS+=("$p")
-    done < <(extract_public_inbound_ports "$DATA_DIR/tachyon-ui.json")
+    done < <(extract_public_inbound_ports "$PANEL_CFG_FILE")
 
-    CFG_HTTP_PORT=$(grep -o '"web_http_port": *[0-9]*' "$DATA_DIR/tachyon-ui.json" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
-    CFG_HTTPS_PORT=$(grep -o '"web_https_port": *[0-9]*' "$DATA_DIR/tachyon-ui.json" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
-    CFG_HTTPS_BIND=$(grep -o '"web_https_bind_addr": *"[^"]*"' "$DATA_DIR/tachyon-ui.json" 2>/dev/null | head -1 | cut -d'"' -f4 || true)
+    CFG_HTTP_PORT=$(grep -E -o '("web_http_port": *|^[[:space:]]*web_http_port: *)[0-9]+' "$PANEL_CFG_FILE" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
+    CFG_HTTPS_PORT=$(grep -E -o '("web_https_port": *|^[[:space:]]*web_https_port: *)[0-9]+' "$PANEL_CFG_FILE" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
+    CFG_HTTPS_BIND=$(grep -E -o '("web_https_bind_addr": *"[^"]*"|^[[:space:]]*web_https_bind_addr: *[^\n#]+)' "$PANEL_CFG_FILE" 2>/dev/null | head -1 | sed -E 's/.*:[[:space:]]*"?([^"# ]*)"?.*/\1/' || true)
     if [[ "${CFG_HTTP_PORT:-}" =~ ^[0-9]+$ && "${CFG_HTTP_PORT}" -gt 0 && "${CFG_HTTP_PORT}" -ne "${PANEL_PORT}" ]]; then
         WEB_PORTS+=("${CFG_HTTP_PORT}")
     fi
@@ -405,6 +426,12 @@ open_firewall_ports() {
     # 1) UFW
     if command -v ufw >/dev/null 2>&1; then
         if ufw status 2>/dev/null | grep -qi "Status: active"; then
+            while IFS= read -r rule_num; do
+                [[ "$rule_num" =~ ^[0-9]+$ ]] && ufw --force delete "$rule_num" >/dev/null 2>&1 || true
+            done < <(ufw status numbered 2>/dev/null \
+                | awk '/^\[[ \t]*[0-9]+\][ \t]+10808:10810\/(tcp|udp)([ \t]+\(v6\))?[ \t]+ALLOW([ \t]+IN)?[ \t]+Anywhere([ \t]+\(v6\))?[ \t]+#[ \t]*tachyon-ui:managed[ \t]*$/ {
+                    sub(/^\[[ \t]*/, ""); sub(/\].*$/, ""); print
+                }' | sort -rn)
             ufw allow "${PANEL_PORT}/tcp" comment "Tachyon-UI Panel" >/dev/null 2>&1 || true
             ufw allow 8441:8472/tcp comment "Tachyon Inbounds TCP" >/dev/null 2>&1 || true
             ufw allow 8441:8472/udp comment "Tachyon Inbounds UDP" >/dev/null 2>&1 || true
@@ -493,7 +520,13 @@ cat > /usr/local/bin/tachyon-panel <<'EOFCLI'
 INSTALL_DIR="/opt/tachyon-ui"
 BIN_PATH="$INSTALL_DIR/tachyon-ui"
 DATA_DIR="/opt/tachyon-ui/data"
-CFG_FILE="$DATA_DIR/tachyon-ui.json"
+if [[ -f "$DATA_DIR/tachyon-ui.yaml" ]]; then
+    CFG_FILE="$DATA_DIR/tachyon-ui.yaml"
+elif [[ -f "$DATA_DIR/tachyon-ui.json" ]]; then
+    CFG_FILE="$DATA_DIR/tachyon-ui.json"
+else
+    CFG_FILE="$DATA_DIR/tachyon-ui.yaml"
+fi
 SERVICE_NAME="tachyon-ui"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; CYAN='\033[0;36m'; YELLOW='\033[1;33m'; NC='\033[0m'
@@ -503,18 +536,38 @@ get_setting_str() {
     if [[ -f "$CFG_FILE" ]]; then
         if command -v python3 >/dev/null 2>&1; then
             val=$(python3 -c '
-import json, sys
-try:
-    d = json.load(open(sys.argv[1], encoding="utf-8"))
-    v = d.get("settings", {}).get(sys.argv[2], sys.argv[3])
-    print("" if v is None else v)
-except Exception:
-    print(sys.argv[3])
+import json, re, sys
+raw = open(sys.argv[1], encoding="utf-8", errors="ignore").read()
+key, default = sys.argv[2], sys.argv[3]
+if raw.lstrip().startswith("{"):
+    try:
+        d = json.loads(raw)
+        v = d.get("settings", {}).get(key, default)
+        print(default if v is None else v)
+    except Exception:
+        print(default)
+else:
+    parsed = None
+    try:
+        import yaml
+        parsed = yaml.safe_load(raw)
+    except Exception:
+        parsed = None
+    if isinstance(parsed, dict):
+        v = ((parsed.get("panel") or {}).get("settings") or {}).get(key, parsed.get("settings", {}).get(key, default))
+        print(default if v is None else v)
+    else:
+        m = re.search(r"(?m)^\s*" + re.escape(key) + r":\s*(.+?)\s*$", raw)
+        if m:
+            v = m.group(1).strip().strip("\"\x27")
+            print(default if v in ("null", "~") else v)
+        else:
+            print(default)
 ' "$CFG_FILE" "$key" "$def" 2>/dev/null || true)
-        elif command -v jq >/dev/null 2>&1; then
+        elif command -v jq >/dev/null 2>&1 && head -c 64 "$CFG_FILE" | grep -q '{'; then
             val=$(jq -r --arg k "$key" --arg d "$def" '.settings[$k] // $d' "$CFG_FILE" 2>/dev/null || true)
         else
-            val=$(grep -o "\"${key}\": *\"[^\"]*\"" "$CFG_FILE" 2>/dev/null | head -1 | sed -E 's/^"[^"]+": *"([^"]*)"$/\1/' || true)
+            val=$(grep -E -o "(\"${key}\": *\"[^\"]*\"|^[[:space:]]*${key}: *[^\n#]+)" "$CFG_FILE" 2>/dev/null | head -1 | sed -E 's/^[^:]+:[[:space:]]*"?([^"#]*)"?[[:space:]]*$/\1/' || true)
             [[ -z "$val" ]] && val="$def"
         fi
     else
@@ -528,18 +581,34 @@ get_setting_num() {
     if [[ -f "$CFG_FILE" ]]; then
         if command -v python3 >/dev/null 2>&1; then
             val=$(python3 -c '
-import json, sys
-try:
-    d = json.load(open(sys.argv[1], encoding="utf-8"))
-    v = d.get("settings", {}).get(sys.argv[2], sys.argv[3])
-    print(sys.argv[3] if v is None or v == "" else v)
-except Exception:
-    print(sys.argv[3])
+import json, re, sys
+raw = open(sys.argv[1], encoding="utf-8", errors="ignore").read()
+key, default = sys.argv[2], sys.argv[3]
+if raw.lstrip().startswith("{"):
+    try:
+        d = json.loads(raw)
+        v = d.get("settings", {}).get(key, default)
+        print(default if v is None or v == "" else v)
+    except Exception:
+        print(default)
+else:
+    parsed = None
+    try:
+        import yaml
+        parsed = yaml.safe_load(raw)
+    except Exception:
+        parsed = None
+    if isinstance(parsed, dict):
+        v = ((parsed.get("panel") or {}).get("settings") or {}).get(key, parsed.get("settings", {}).get(key, default))
+        print(default if v is None or v == "" else v)
+    else:
+        m = re.search(r"(?m)^\s*" + re.escape(key) + r":\s*([0-9]+)\s*$", raw)
+        print(m.group(1) if m else default)
 ' "$CFG_FILE" "$key" "$def" 2>/dev/null || true)
-        elif command -v jq >/dev/null 2>&1; then
+        elif command -v jq >/dev/null 2>&1 && head -c 64 "$CFG_FILE" | grep -q '{'; then
             val=$(jq -r --arg k "$key" --arg d "$def" '.settings[$k] // $d' "$CFG_FILE" 2>/dev/null || true)
         else
-            val=$(grep -o "\"${key}\": *[0-9]*" "$CFG_FILE" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
+            val=$(grep -E -o "(\"${key}\": *|^[[:space:]]*${key}: *)[0-9]+" "$CFG_FILE" 2>/dev/null | head -1 | awk -F: '{gsub(/ /,"",$2); print $2}' || true)
         fi
     fi
     [[ -z "$val" ]] && val="$def"
@@ -764,7 +833,7 @@ change_port() {
 
 update_panel() {
     echo -e "${CYAN}[*] Обновление Tachyon-UI до последнего релиза на GitHub...${NC}"
-    local ui_arch url alt_url tmpdir bin_found downloaded=0 rel_json
+    local ui_arch url tmpdir bin_found
     case "$(uname -m)" in
         aarch64|arm64) ui_arch="arm64" ;;
         *)             ui_arch="amd64" ;;
@@ -772,19 +841,7 @@ update_panel() {
     url="https://github.com/Dushnilin/tachyon-ui/releases/latest/download/tachyon-ui-linux-${ui_arch}.tar.gz"
     echo -e "${CYAN}[*] Скачивание ${url}...${NC}"
     tmpdir=$(mktemp -d)
-    if curl -fsSL "$url" -o "$tmpdir/ui.tar.gz" 2>/dev/null; then
-        downloaded=1
-    else
-        rel_json=$(curl -sL "https://api.github.com/repos/Dushnilin/tachyon-ui/releases?per_page=1" || true)
-        alt_url=$(printf '%s' "$rel_json" \
-            | grep -o "\"browser_download_url\": *\"[^\"]*tachyon-ui-linux-${ui_arch}\\.tar\\.gz\"" \
-            | head -1 | cut -d'"' -f4 || true)
-        if [[ -n "$alt_url" ]] && curl -fsSL "$alt_url" -o "$tmpdir/ui.tar.gz" 2>/dev/null; then
-            url="$alt_url"
-            downloaded=1
-        fi
-    fi
-    if [[ "$downloaded" -eq 1 ]] && { tar --no-same-owner --no-same-permissions -xzf "$tmpdir/ui.tar.gz" -C "$tmpdir" 2>/dev/null || tar -oxzf "$tmpdir/ui.tar.gz" -C "$tmpdir"; }; then
+    if curl -fsSL "$url" -o "$tmpdir/ui.tar.gz" && { tar --no-same-owner --no-same-permissions -xzf "$tmpdir/ui.tar.gz" -C "$tmpdir" 2>/dev/null || tar -oxzf "$tmpdir/ui.tar.gz" -C "$tmpdir"; }; then
         bin_found=$(find "$tmpdir" -type f -name "tachyon-ui" | head -1)
         if [[ -n "$bin_found" ]]; then
             systemctl stop "$SERVICE_NAME" 2>/dev/null || true
@@ -845,7 +902,6 @@ case "${1:-}" in
     logs)           journalctl -u "$SERVICE_NAME" -f -n 100 ;;
     info)           show_info ;;
     reset-pass)     reset_creds ;;
-    reset-2fa)      shift; "$INSTALL_DIR/tachyon-ui" ctl reset-2fa "$@" -d "$DATA_DIR" ;;
     reset-path)     reset_web_path ;;
     set-port)       change_port ;;
     open-web-ports) open_web_ports "${2:-80}" "${3:-443}" ;;
@@ -869,12 +925,11 @@ case "${1:-}" in
         echo "  7) Открыть порты 80/tcp и 443/tcp в фаерволе (open-web-ports)"
         echo "  8) Обновить движок tachyon-core с GitHub (update-core)"
         echo "  9) Обновить панель tachyon-ui с GitHub (update-panel)"
-        echo " 10) Сбросить 2FA (TOTP) / белый список IP (ctl reset-2fa)"
-        echo " 11) Остановить службу (stop)"
-        echo " 12) Расширенное меню управления (ctl menu)"
+        echo " 10) Остановить службу (stop)"
+        echo " 11) Расширенное меню управления (ctl menu)"
         echo "  0) Выход"
         echo ""
-        read -rp "Выберите действие [0-12]: " choice
+        read -rp "Выберите действие [0-11]: " choice
         case "$choice" in
             1) show_info ;;
             2) systemctl restart "$SERVICE_NAME" && show_info ;;
@@ -885,9 +940,8 @@ case "${1:-}" in
             7) open_web_ports 80 443 ;;
             8) update_core ;;
             9) update_panel ;;
-            10) "$INSTALL_DIR/tachyon-ui" ctl reset-2fa -d "$DATA_DIR" ;;
-            11) systemctl stop "$SERVICE_NAME" ;;
-            12) "$INSTALL_DIR/tachyon-ui" ctl menu -d "$DATA_DIR" ;;
+            10) systemctl stop "$SERVICE_NAME" ;;
+            11) "$INSTALL_DIR/tachyon-ui" ctl menu -d "$DATA_DIR" ;;
             *) exit 0 ;;
         esac
         ;;
@@ -908,11 +962,11 @@ echo -e "  Логин:                 ${CYAN}admin${NC}"
 if [[ "$IS_FRESH_INSTALL" -eq 1 ]]; then
 echo -e "  Пароль:                ${GREEN}${ADMIN_PASS}${NC}"
 else
-echo -e "  Пароль:                ${YELLOW}(сохранён существующий из $DATA_DIR/tachyon-ui.json)${NC}"
+echo -e "  Пароль:                ${YELLOW}(сохранён существующий из $DATA_DIR/tachyon-ui.yaml)${NC}"
 fi
 echo ""
-echo -e "  Открытые порты:        ${GREEN}${PANEL_PORT}/tcp (панель), 8441-8472/tcp+udp${NC}"
-echo -e "  CLI-меню управления:   ${GREEN}tachyon-panel${NC} (или tachyon-panel {info|restart|logs|reset-pass|reset-2fa|reset-path|set-port|open-web-ports})"
+echo -e "  Открытые порты:        ${GREEN}${PANEL_PORT}/tcp (панель), 8441-8472/tcp+udp (32 протокола)${NC}"
+echo -e "  CLI-меню управления:   ${GREEN}tachyon-panel${NC} (или tachyon-panel {info|restart|logs|reset-pass|reset-path|set-port|open-web-ports})"
 echo -e "  Каталог установки:     ${INSTALL_DIR}"
 echo -e "  Каталог данных:        ${DATA_DIR}"
 echo -e "  Бинарный файл ядра:    ${CORE_BIN_PATH}"

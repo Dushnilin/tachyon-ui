@@ -42,6 +42,7 @@ The **Subscriptions (`#subs`)** module consolidates local inbounds, managed `Mas
 
 - **Local Inbounds**: Filter by search query, 2-letter ISO country code, or stack (`REALITY`, `QUIC`, `TLS`, `STEALTH`, `VPN`), and click the route icon on any chip to attach a per-node `.trs` traffic rule directly.
 - **Managed Cluster Nodes (`Master → Child API`)**: Toggle **Include all personal nodes automatically** or pick specific `managed_tachyon_node` servers (`direct` / `hybrid`; `relay`-only nodes are omitted from direct client exports).
+- **Per-User External Node & Subscription Selection (`remote_nodes_explicit` / `remote_node_ids`)**: Individually toggle which external `sub_url`, `tachyon_node`, or `manual_uris` sources are included in each user's subscription instead of exposing external nodes globally.
 - **External Aggregation & Access Grant (`TACHYON-GRANT-V1`)**:
   - Personal single-subscription aggregation of external nodes is available for personal use (isolated from Telegram Bot sales).
   - Commercial aggregation, importing third-party `sub_url` / `manual_uris` / `external_nodes` across multiple subscriptions, and client-emulation headers (`User-Agent` / `x-hwid`) require a host-bound `TACHYON-GRANT-V1` access grant (otherwise returning `403 grant_required`). **Contact the developer directly** with your server's `--host-fp` fingerprint to obtain a grant.

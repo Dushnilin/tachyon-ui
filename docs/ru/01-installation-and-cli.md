@@ -18,7 +18,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/Dushnilin/tachyon-ui/main/inst
 
 Скрипт [install.sh](https://github.com/Dushnilin/tachyon-ui/blob/main/install.sh):
 1. Определяет архитектуру (`x86_64` или `aarch64`) и устанавливает статический бинарник в `/opt/tachyon-ui/tachyon-ui`.
-2. Создаёт каталог данных `/opt/tachyon-ui/data` (конфигурация хранится в `/opt/tachyon-ui/data/tachyon-ui.json`).
+2. Создаёт каталог данных `/opt/tachyon-ui/data` (вся конфигурация панели и движка хранится в едином `/opt/tachyon-ui/data/tachyon-ui.yaml` формата `schema: tachyon/v1`; при обновлении со старой версии `tachyon-ui.json` автоматически мигрирует с резервной копией в `backup-pre-yaml/`).
 3. Загружает движок `tachyon-core` с распаковкой безопасными флагами (`tar --no-same-owner --no-same-permissions`).
 4. Определяет публичный адрес хоста (при отсутствии IPv4 автоматически срабатывает **IPv6 fallback через `curl -6`** с выводом URL в скобках `[ipv6]`).
 5. Настраивает службу `systemd` (`tachyon-ui.service`) и устанавливает CLI-утилиту `/usr/local/bin/tachyon-panel`.
@@ -121,11 +121,11 @@ TACHYON_MASTER_URL='https://master.example.com:2053' \
 | `TACHYON_AUTO_FIREWALL` | Опционально | Включение автоуправления фаерволом (`1` / `true`). |
 
 Первый позиционный аргумент задаёт `data_dir` (по умолчанию `./data`), в котором создаются:
-- `tachyon-ui.json` — основное хранилище настроек, подписок, протоколов, правил, кластера и бота;
+- `tachyon-ui.yaml` — единое YAML-хранилище настроек панели, подписок, протоколов, маршрутов, кластера, бота и конфигурации `tachyon-core` (`schema: tachyon/v1`, с сохранением пользовательских комментариев и автомиграцией из `tachyon-ui.json`);
+- `backup-pre-yaml/` — автоматическая резервная копия `tachyon-ui.json` при миграции со старых версий;
 - `snapshots.json` — кольцевой буфер до 10 ревизий конфигурации (точек отката);
 - `cert.pem`, `key.pem` — текущий TLS-сертификат панели/домена;
-- `www/` — каталог пользовательского статического сайта (`custom_static`);
-- `tachyon.json` — сгенерированный конфиг для `tachyon-core`.
+- `www/` — каталог пользовательского статического сайта (`custom_static`).
 
 ---
 
@@ -250,7 +250,7 @@ TACHYON_MASTER_URL='https://master.example.com:2053' \
 | `tachyon-panel start \| stop \| restart` | Управление службой панели и ядра. |
 | `tachyon-panel logs` | Потоковый просмотр логов `journalctl -u tachyon-ui -f -n 100`. |
 | `tachyon-panel reset-pass` | Безопасный сброс логина и пароля администратора через `tachyon-ui --reset-creds` (с salted итеративным хешированием). |
-| `tachyon-panel reset-path` | **Аварийное восстановление доступа**: создаёт бэкап `tachyon-ui.json.bak.<ts>`, сбрасывает `settings.web_base_path` в `""` (в корень `/`), перезапускает службу и печатает URL доступа. |
+| `tachyon-panel reset-path` | **Аварийное восстановление доступа**: создаёт бэкап активной конфигурации, сбрасывает `settings.web_base_path` в `""` (в корень `/`), перезапускает службу и печатает URL доступа. |
 | `tachyon-panel set-port` | Интерактивная смена порта панели с открытием нового порта в фаерволе. |
 | `tachyon-panel open-web-ports [80] [443]` | Безопасно открывает порты `80/tcp` и `443/tcp` в `ufw`, `firewalld` или `iptables`/`ip6tables`. |
 | `tachyon-panel update-core` | Загружает последний релиз `tachyon-core` с GitHub с безопасной распаковкой и перезапуском службы. |
@@ -272,7 +272,7 @@ TACHYON_MASTER_URL='https://master.example.com:2053' \
 | Ситуация | Причина / диагностика | Действие для восстановления |
 | :--- | :--- | :--- |
 | Потерян пароль или логин администратора | Неверные учётные данные при входе | Выполните `tachyon-panel reset-pass` или `TACHYON_ADMIN_USER=admin TACHYON_ADMIN_PASS='NewPass123!' ./tachyon-ui /opt/tachyon-ui/data --reset-creds` и перезапустите службу. |
-| Забыт секретный `web_base_path` | Панель возвращает публичный сайт на `/` | Выполните `tachyon-panel reset-path`: создаст `tachyon-ui.json.bak.<ts>`, сбросит `web_base_path` в `""` и перезапустит панель. |
+| Забыт секретный `web_base_path` | Панель возвращает публичный сайт на `/` | Выполните `tachyon-panel reset-path`: создаст бэкап конфига, сбросит `web_base_path` в `""` и перезапустит панель. |
 | Конфликт портов `80`/`443` или ошибка TLS | Порт занят `nginx`/`caddy`/другим сервисом | Проверьте `GET /api/tls/status` (`Primary` / `HttpsDedicated`, предупреждения bind) и `ss -tulpn \| grep -E ':80\|:443'`; при необходимости откройте порты через `tachyon-panel open-web-ports` или выберите профиль `reverse_proxy` / `unified_443_front`. |
 | Ошибка после смены профиля или конфига | Неудачная правка домена/каскада | Откатите ревизию из `snapshots.json` через UI (**Инструменты → История снимков**) или `POST /api/snapshots/restore`. |
 
