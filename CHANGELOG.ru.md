@@ -1,5 +1,18 @@
 # История изменений Tachyon-UI
 
+## v0.5.4 (2026-12-07)
+
+### Полная матрица пресетов для всех 23 протоколов и исправления CDN/xHTTP
+- **Исправление маршрутизации CDN + VLESS xHTTP на едином фронте `:443`**:
+  - `unified_front.rs` теперь собирает `local_tls_domains` из активных CDN/Worker ролей и L7-транспортов (`host` / `tls.server_name`), направляя такие SNI напрямую в локальный TLS-терминатор до ветки REALITY.
+  - В `sub_gen.rs` сохранён явный CDN/Host SNI при использовании origin-сертификатов (`resolve_cert_sni_for_export`), а CDN `host_header`-расширение подписки применяется только к L7 CDN/relay-транспортам и пропускается для REALITY.
+  - В `config_gen.rs` и `sub_gen.rs` (URI, JSON, Clash) принудительно очищается Vision `flow` (`xtls-rprx-vision`) на не-TCP транспортах VLESS (`xhttp`, `ws`, `httpupgrade`, `grpc`, `splithttp`, `h2`).
+- **81 UI-пресет и 41 backend quick-preset для всех 23 протоколов (`ui_version: 20261206-v59`)**:
+  - Расширены пресеты и корректные параметры по умолчанию для **TewfAI** (`REALITY Multi-Carrier`, `REALITY TCP Stealth`, `xHTTP CDN`), VLESS/VMess/Trojan (REALITY, Vision, xHTTP, WS, HTTPUpgrade, gRPC), Hysteria2, TUIC v5, AnyTLS, FPTN, Mieru (TCP/UDP), Snell v5, NaiveProxy, MASQUE (H3), OpenConnect (`globalprotect`/`anyconnect`), TrustTunnel, WDTT-RTP, Shadowsocks 2022 (128/256), ShadowTLS v3, WireGuard и AmneziaWG.
+  - В форме входящего подключения добавлен чистый сброс полей транспорта/TLS при смене пресета, автоподстановка домена панели и путей сертификата (`data/cert.pem`, `data/key.pem`), а также loopback-перехват для CDN-транспортов на `:443`.
+  - Эндпоинт `/api/generate/ss-key` теперь учитывает `bits`/`method` (16 байт для `2022-blake3-aes-128-gcm`, 32 байта для `256-gcm` / `chacha20-poly1305`).
+  - Обновлены каталоги протоколов и балансировщиков в Setup Wizard, Cluster и Cascade (`per_country`), а также читаемые метки экспортов подписок.
+
 ## v0.5.3 (2026-12-07)
 
 ### Интеграция новых возможностей `tachyon-core` и мониторинг

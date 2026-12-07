@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.3` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.4` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
 
-> **New in `v0.5.3`:** Dry-run **`reload-plan`** indicator before applying configuration changes; **live WebSocket streams** (`/traffic`, `/connections`, `/logs` over HTTP/1.1 and RFC 8441 HTTP/2); **Prometheus `/metrics`** export + `prometheus.yml` generator; **`probe-tls --format json` (uTLS)** in TCP Probe and AI Doctor; core-generated share links (`/proxies/{name}/link`); full **mTLS** (`client_certificate*`, `client_key*`, `client_certificate_public_key_sha256`) for inbounds, outbounds and cluster bridges; **OpenConnect `globalprotect`**, per-rule **`override_address` / `override_port`**, custom **`--overlay`** editor/validator, and **`inline` `rule_set`** support.
+> **New in `v0.5.4`:** Complete preset coverage for **all 23 protocols** (81 UI presets / 41 quick API presets) with validated defaults and clean field resets; **CDN + VLESS xHTTP / L7 unified `:443` front routing** (`local_tls_domains` SNI routing before REALITY, origin-cert SNI preservation in subscriptions, loopback auto-fronting, automatic stripping of TCP-only Vision `flow` on non-TCP VLESS transports); bit-exact **SS-2022 128/256 key generation** (`/api/generate/ss-key`); updated Setup/Cluster/Cascade (`per_country`) catalogs (`ui_version: 20261206-v59`).
+>
+> **Earlier in `v0.5.3`:** Dry-run **`reload-plan`** indicator before applying configuration changes; **live WebSocket streams** (`/traffic`, `/connections`, `/logs` over HTTP/1.1 and RFC 8441 HTTP/2); **Prometheus `/metrics`** export + `prometheus.yml` generator; **`probe-tls --format json` (uTLS)** in TCP Probe and AI Doctor; core-generated share links (`/proxies/{name}/link`); full **mTLS** (`client_certificate*`, `client_key*`, `client_certificate_public_key_sha256`) for inbounds, outbounds and cluster bridges; **OpenConnect `globalprotect`**, per-rule **`override_address` / `override_port`**, custom **`--overlay`** editor/validator, and **`inline` `rule_set`** support.
 >
 > **Earlier in `v0.5.2`:** Unified **`tachyon-ui.yaml` (`schema: tachyon/v1`)** configuration for both panel and `tachyon-core` with clean auto-migration from `tachyon-ui.json`; **per-user external node/subscription toggles** (`remote_nodes_explicit` / `remote_node_ids`); **persistent `h2c` connection pool** & HTTP/1.1 fallback in `Unified 443 Front`; unique per-inbound REALITY keys & automatic `short_id` deduplication under `shared_sni`; **`web_base_path`-aware Cluster/Setup Wizard URLs**, auto-generated `node_api_token` on role change, and end-to-end **Dual-Stack IPv6 (`::`)** binding on `:443` for `unified_443_native` and `native_80_443`.
 >
@@ -12,7 +14,7 @@ A lightweight, self-contained control panel for `tachyon-core` written in pure R
 
 ---
 
-## Key Features (version `v0.5.3`)
+## Key Features (version `v0.5.4`)
 
 | Subsystem | Capabilities |
 | :--- | :--- |
@@ -73,7 +75,7 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 
 ---
 
-## Documentation Index (`v0.5.3`)
+## Documentation Index (`v0.5.4`)
 
 0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
 1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)
