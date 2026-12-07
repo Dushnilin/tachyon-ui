@@ -1,5 +1,29 @@
 # История изменений Tachyon-UI
 
+## v0.5.3 (2026-12-07)
+
+### Интеграция новых возможностей `tachyon-core` и мониторинг
+- **Dry-run план применения конфигурации (`POST /api/core/reload-plan`, `POST /api/nodes/{id}/core/reload-plan`)**:
+  - Перед сохранением и развёртыванием настроек панель запрашивает у ядра план перезагрузки и заранее отображает в интерфейсе, какие секции изменились и применится ли конфигурация без разрыва текущих соединений или потребуется полный перезапуск.
+- **Живой WebSocket-мониторинг (`/api/core/ws/traffic`, `/api/core/ws/connections`, `/api/core/ws/logs`, `src/ws_bridge.rs`)**:
+  - Графики трафика, таблица активных соединений и потоковый журнал логов переведены на live WebSocket-мост (HTTP/1.1 и RFC 8441 HTTP/2 Extended CONNECT) с автоматическим переподключением и сохранением функции закрытия соединений.
+- **Экспорт метрик Prometheus (`GET /api/core/metrics`, `/api/core/metrics/prometheus-config`, `/api/metrics`)**:
+  - Добавлены проксирование метрик ядра в формате Prometheus, per-VPS агрегация в кластере и встроенный генератор `prometheus.yml` в UI.
+- **Инструмент `probe-tls --format json` (uTLS) в TCP Probe и AI Doctor**:
+  - Добавлена проверка TLS-доменов и отпечатков uTLS через `tachyon-core probe-tls --format json` (эндпоинт `/api/core/probe-tls` и инструмент `probe_tls` в AI Doctor).
+- **Генерация share-ссылок узла из ядра (`GET /api/core/proxies/link`)**:
+  - Получение актуальных URI-ссылок узлов напрямую из ядра через `/proxies/{name}/link`.
+
+### Протоколы, безопасность и маршрутизация
+- **Двусторонняя аутентификация `mTLS` (`client_certificate*`, `client_key*`, `client_authentication`, `client_certificate_public_key_sha256`)**:
+  - Добавлены настройка клиентских сертификатов, приватных ключей и проверки SPKI-отпечатков для инбаундов, аутбаундов и межузловых мостов кластера.
+- **Слой поверх автоконфига (`--overlay`) и встроенные списки (`rule_set` `type: "inline"`)**:
+  - Добавлен редактор и валидатор пользовательского overlay-слоя (`/api/core/overlay*`) с пробросом `--overlay` в команды `check`/`run` и ограничением доступа для `ReadOnly` API-ключей, а также поддержка `inline`-наборов правил.
+- **Маршрутизация и OpenConnect `GlobalProtect`**:
+  - Добавлена поддержка профиля `globalprotect` для OpenConnect (включая подписки и межузловую маршрутизацию) и полей `override_address` / `override_port` в правилах маршрутизации.
+- **Очистка неактуальных заготовок протоколов**:
+  - Удалены устаревшие заглушки `hysteria` (v1), `cloudflared`, `sudoku`, `ssh` outbound и `dns` outbound в генераторе конфига, UI, подписках и валидаторах при полном сохранении мастера SSH-кластера и Cloudflare DNS.
+
 ## v0.5.2 (2026-12-06)
 
 ### Единая конфигурация и миграция
