@@ -1,5 +1,25 @@
 # История изменений Tachyon-UI
 
+## v0.5.6 (2026-12-09)
+
+Патч-релиз с исправлениями управления дочерними нодами с мастера и строгого HTTP → HTTPS редиректа в режиме `Unified 443 Front`.
+
+### Исправления
+- **Дочерние ноды — синхронизация `web_base_path` на мастере (`src/cluster.rs`, `src/api.rs`, `src/ui.html`):**
+  - Добавлена `replace_node_url_base_path`, а в `handle_managed_node_proxy` после успешного `PUT /api/settings` (с изменением `web_base_path`) или `POST /api/settings/randomize-base-path` мастер автоматически обновляет `url` дочерней ноды в `remote_nodes` и сохраняет стор — связь с дочерней нодой больше не теряется.
+  - В `ui.html` (`saveSettings`, `randomizeAndApplyBasePath`) при активной дочерней ноде (`activeNodeId > 0`) смена `web_base_path` больше не редиректит окно браузера мастера (`location.href`), а обновляет `masterNodes` и продолжает работу в том же окне.
+- **Строгий HTTP → HTTPS редирект на `Primary` при `Unified 443 Front` (`src/acme_mgr.rs`, `src/api.rs`, `src/ui.html`):**
+  - В `build_domain_profile_plan`, мастере настройки в `ui.html` и `/api/domain/apply-profile` профили `unified_443_native` и `native_80_443` сохраняют или автоматически включают `web_tls_mode: "https"` при подключённом CA-сертификате (или уже активном `https`, и при успешном выпуске ACME-сертификата, если явно не выбран `http`), не блокируя первичную настройку по HTTP до получения сертификата.
+  - В `handle_conn` для `ListenerRole::Primary` включён редирект `301 HTTP → HTTPS` не только при `web_tls_mode = https/tls`, но и при legacy `auto` с профилями `unified_443_native` / `native_80_443`, заданным доменом и CA-подписанным сертификатом. Локальные прокси-запросы от `UnifiedFront443` (`127.0.0.1` + `X-Forwarded-Proto: https`) продолжают проходить напрямую без редиректа.
+- **Дочерние ноды — предпросмотр сайта и кнопка «Открыть» (`src/ui.html`, `src/api.rs`):**
+  - Добавлены клиентские хелперы `rewriteNodeApiPath`, `nodeApiUrl` и `getNodePublicSiteUrl`, которые автоматически направляют запросы панели в `/api/nodes/:id/proxy/...` при активной дочерней ноде (`activeNodeId > 0`).
+  - В мастере настройки публичного сайта (вкладка 1) предпросмотр `iframe#site-preview-iframe` теперь загружается с выбранной дочерней ноды через прокси мастера (`/api/nodes/:id/proxy/api/site/preview`), а кнопка «Открыть» (`#site-preview-ext-link`) формирует внешний URL дочерней ноды на основе её собственного `web_domain` / `tls_domain` / `host` / порта и базового пути (с добавлением `?decoy=1`, если `web_base_path` пустой) вместо адреса мастера.
+  - Настроенный домен ноды (`web_domain` / `tls_domain`) в `GET /api/site/preview` теперь имеет приоритет над заголовком `Host` при формировании `preview_host`.
+- **Проксирование мастера к дочерней ноде (`handle_managed_node_proxy` в `src/api.rs`):**
+  - Запросы `site/*` включены в таймаут длительных операций `long_op`.
+  - Для `site/preview` (`text/html`), `core/metrics` (`text/plain; version=0.0.4`) и бинарных ответов `backup/full` / `backup/download` (`application/octet-stream`) реализована сквозная передача ответа без JSON-обёртки; прямые вызовы `/api/backup/full`, `/api/backup/restore` и `/api/core/metrics` в UI переведены на `nodeApiUrl(...)`.
+  - Синхронизирован `ui_version` (`20261209-v62`), добавлены автотесты проксирования HTML-ответа `/proxy/site/preview`, автосинхронизации `web_base_path` дочерней ноды и авто-HTTPS редиректа при `unified_443_native`.
+
 ## v0.5.5 (2026-12-09)
 
 ### Строгий HTTPS-редирект, изоляция панели по домену и автозагрузка в установщике
