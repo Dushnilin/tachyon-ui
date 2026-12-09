@@ -12,7 +12,7 @@ CORE_BIN_DIR="$DATA_DIR/bin"
 CORE_BIN_PATH="$CORE_BIN_DIR/tachyon-core"
 SERVICE_NAME="tachyon-ui"
 PANEL_PORT="${PANEL_PORT:-2053}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd || pwd)"
 
 TACHYON_GRANT_UI=""
 for arg in "$@"; do
@@ -56,7 +56,7 @@ install_pkg() {
     fi
 }
 
-for cmd in curl openssl; do
+for cmd in curl openssl tar; do
     command -v "$cmd" >/dev/null 2>&1 || { info "Установка $cmd..."; install_pkg "$cmd" ca-certificates; }
 done
 
@@ -130,7 +130,34 @@ elif [[ -f "./tachyon-ui" ]]; then
     chmod +x "$BIN_PATH"
     ok "Установлен бинарный файл панели: $BIN_PATH"
 else
-    err "Бинарный файл tachyon-ui не найден рядом с install.sh. Распакуйте архив релиза и запустите: sudo bash install.sh [--grant]"
+    case "$(uname -m)" in
+        aarch64|arm64) UI_ARCH="arm64" ;;
+        x86_64|amd64)  UI_ARCH="amd64" ;;
+        *)             err "Неподдерживаемая архитектура для автозагрузки tachyon-ui: $(uname -m). Соберите бинарник вручную." ;;
+    esac
+    if [[ -n "${TACHYON_UI_VERSION:-}" ]]; then
+        UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/download/${TACHYON_UI_VERSION}/tachyon-ui-linux-${UI_ARCH}.tar.gz"
+    else
+        UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/latest/download/tachyon-ui-linux-${UI_ARCH}.tar.gz"
+    fi
+    info "Бинарный файл tachyon-ui не найден локально; загрузка (${UI_ARCH}) с GitHub Releases..."
+    TMPUI_DIR=$(mktemp -d)
+    if curl -fsSL --retry 3 --connect-timeout 15 "$UI_URL" -o "$TMPUI_DIR/ui.tar.gz" \
+        && { tar --no-same-owner --no-same-permissions -xzf "$TMPUI_DIR/ui.tar.gz" -C "$TMPUI_DIR" 2>/dev/null || tar -oxzf "$TMPUI_DIR/ui.tar.gz" -C "$TMPUI_DIR"; }; then
+        UI_BIN=$(find "$TMPUI_DIR" -type f -name "tachyon-ui" | head -1)
+        if [[ -n "$UI_BIN" ]]; then
+            cp -f "$UI_BIN" "$BIN_PATH"
+            chmod 0755 "$BIN_PATH"
+            rm -rf "$TMPUI_DIR"
+            ok "Установлен бинарный файл панели из GitHub Releases: $BIN_PATH"
+        else
+            rm -rf "$TMPUI_DIR"
+            err "Бинарный файл tachyon-ui не найден в архиве (${UI_URL}). Распакуйте архив релиза и запустите: sudo bash install.sh [--grant]"
+        fi
+    else
+        rm -rf "$TMPUI_DIR"
+        err "Не удалось скачать tachyon-ui (${UI_URL}). Проверьте доступ к GitHub или распакуйте архив релиза и запустите: sudo bash install.sh [--grant]"
+    fi
 fi
 
 if [[ -f "$SCRIPT_DIR/tachyon-core" ]]; then
