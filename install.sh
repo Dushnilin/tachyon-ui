@@ -796,7 +796,48 @@ reset_web_path() {
     systemctl stop "$SERVICE_NAME" 2>/dev/null || true
 
     local updated=0
-    if command -v python3 >/dev/null 2>&1; then
+    if [[ "$CFG_FILE" == *.yaml ]]; then
+        if command -v python3 >/dev/null 2>&1; then
+            if python3 -c '
+import re, sys
+path = sys.argv[1]
+lines = open(path, "r", encoding="utf-8").read().splitlines(keepends=True)
+out, in_panel, in_settings = [], False, False
+seen = {"web_base_path": False, "web_domain_only": False, "web_tls_mode": False}
+for ln in lines:
+    s = ln.rstrip("\r\n")
+    if re.match(r"^panel:\s*$", s):
+        in_panel, in_settings = True, False
+    elif in_panel and re.match(r"^[^\s#]", s):
+        in_panel, in_settings = False, False
+    elif in_panel and re.match(r"^  settings:\s*$", s):
+        in_settings = True
+    elif in_settings and re.match(r"^  [^\s#]", s):
+        if not seen["web_domain_only"]:
+            out.append("    web_domain_only: false\n")
+            seen["web_domain_only"] = True
+        in_settings = False
+    if in_settings:
+        if re.match(r"^    web_base_path:", s):
+            ln = "    web_base_path: \"\"\n"; seen["web_base_path"] = True
+        elif re.match(r"^    web_domain_only:", s):
+            ln = "    web_domain_only: false\n"; seen["web_domain_only"] = True
+        elif re.match(r"^    web_tls_mode:", s):
+            ln = "    web_tls_mode: auto\n"; seen["web_tls_mode"] = True
+    out.append(ln)
+with open(path + ".tmp", "w", encoding="utf-8") as f:
+    f.writelines(out)
+' "$CFG_FILE"; then
+                mv -f "${CFG_FILE}.tmp" "$CFG_FILE"
+                updated=1
+            else
+                rm -f "${CFG_FILE}.tmp"
+            fi
+        else
+            sed -i -E 's/^(    web_base_path:).*/\1 ""/; s/^(    web_domain_only:).*/\1 false/; s/^(    web_tls_mode:).*/\1 auto/' "$CFG_FILE"
+            updated=1
+        fi
+    elif command -v python3 >/dev/null 2>&1; then
         if python3 -c '
 import json, sys
 path = sys.argv[1]
@@ -805,6 +846,8 @@ with open(path, "r", encoding="utf-8") as f:
 if not isinstance(data.get("settings"), dict):
     data["settings"] = {}
 data["settings"]["web_base_path"] = ""
+data["settings"]["web_domain_only"] = False
+data["settings"]["web_tls_mode"] = "auto"
 tmp = path + ".tmp"
 with open(tmp, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
@@ -816,14 +859,14 @@ with open(tmp, "w", encoding="utf-8") as f:
             rm -f "${CFG_FILE}.tmp"
         fi
     elif command -v jq >/dev/null 2>&1; then
-        if jq '.settings.web_base_path = ""' "$CFG_FILE" > "${CFG_FILE}.tmp"; then
+        if jq '.settings.web_base_path = "" | .settings.web_domain_only = false | .settings.web_tls_mode = "auto"' "$CFG_FILE" > "${CFG_FILE}.tmp"; then
             mv -f "${CFG_FILE}.tmp" "$CFG_FILE"
             updated=1
         else
             rm -f "${CFG_FILE}.tmp"
         fi
     else
-        sed -i -E 's/("web_base_path": *)"[^"]*"/\1""/' "$CFG_FILE"
+        sed -i -E 's/("web_base_path": *)"[^"]*"/\1""/; s/("web_domain_only": *)(true|false)/\1false/; s/("web_tls_mode": *)"[^"]*"/\1"auto"/' "$CFG_FILE"
         updated=1
     fi
 
@@ -842,7 +885,7 @@ with open(tmp, "w", encoding="utf-8") as f:
     domain=$(get_setting_str "web_domain" "")
     display_host="${domain:-$host}"
     access_url=$(build_panel_url "$display_host" "$port" "$tls_mode" "$https_port" "")
-    echo -e "${GREEN}[+] settings.web_base_path сброшен в \"\", служба перезапущена.${NC}"
+    echo -e "${GREEN}[+] settings.web_base_path, web_domain_only и web_tls_mode сброшены, служба перезапущена.${NC}"
     echo -e "  Адрес доступа: ${GREEN}${access_url}${NC}"
 }
 
