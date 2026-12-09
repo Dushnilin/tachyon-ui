@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.6` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.7` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
 
-> **New in `v0.5.6`:** Fixed **child-node `web_base_path` sync & window routing** (updating `web_base_path` on a child node auto-updates its URL on the master without redirecting the master window), enforced **`301` HTTP → HTTPS redirect** on `Primary` for `Unified 443 Front` (`unified_443_native`) and `native_80_443` (while keeping loopback proxy requests from `:443` working seamlessly), and fixed **child-node site preview & external "Open" link routing** (`iframe` proxied via `/api/nodes/:id/proxy/api/site/preview`, external URL resolved from the child node's own domain/host/port, raw HTML/text/binary passthrough for `site/preview`, `core/metrics`, and `backup/*`).
+> **New in `v0.5.7`:** Fixed the built-in **ISO/IEC 18004 QR encoder** across both the subscription portal and admin UI (Format Info, v1–v20 Alignment Patterns, v7+ Version Info BCH, zigzag placement, multi-block Reed-Solomon interleaving, and ≥ 4-module quiet zone) and preserved **`?k=<portal_key>`** in portal subscription URLs, QR codes, deep-links, `/unbind-device`, and admin `showSubLinks` when `sub_portal_guard = secret_key`.
+>
+> **Earlier in `v0.5.6`:** Fixed **child-node `web_base_path` sync & window routing** (updating `web_base_path` on a child node auto-updates its URL on the master without redirecting the master window), enforced **`301` HTTP → HTTPS redirect** on `Primary` for `Unified 443 Front` (`unified_443_native`) and `native_80_443` (while keeping loopback proxy requests from `:443` working seamlessly), and fixed **child-node site preview & external "Open" link routing** (`iframe` proxied via `/api/nodes/:id/proxy/api/site/preview`, external URL resolved from the child node's own domain/host/port, raw HTML/text/binary passthrough for `site/preview`, `core/metrics`, and `backup/*`).
 >
 > **Earlier in `v0.5.5`:** Strict **`301` HTTP → HTTPS redirect** on the primary panel port when `web_tls_mode = "https"` (preserving loopback `127.0.0.1`, `X-Forwarded-Proto: https`, and ACME HTTP-01); **`web_domain_only`** isolation mode to hide the panel behind the decoy site on bare IP or unknown `Host` requests without leaking the domain (`ui_version: 20261209-v60`); automatic activation of `web_tls_mode = "https"` and `web_domain_only` after ACME certificate issuance (`POST /api/tls/issue-acme`) plus preserving `"https"` in `unified_443_native`; automatic binary download from GitHub Releases in `install.sh` one-liner and YAML-aware `reset-path` recovery.
 >
@@ -18,7 +20,7 @@ A lightweight, self-contained control panel for `tachyon-core` written in pure R
 
 ---
 
-## Key Features (version `v0.5.6`)
+## Key Features (version `v0.5.7`)
 
 | Subsystem | Capabilities |
 | :--- | :--- |
@@ -79,7 +81,7 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 
 ---
 
-## Documentation Index (`v0.5.6`)
+## Documentation Index (`v0.5.7`)
 
 0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
 1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)

@@ -1,5 +1,18 @@
 # История изменений Tachyon-UI
 
+## v0.5.7 (2026-12-09)
+
+Патч-релиз с исправлением встроенного генератора QR-кодов по стандарту ISO/IEC 18004 и проброса ключа доступа `?k=<portal_key>` на веб-портале подписки в режиме `sub_portal_guard = secret_key`.
+
+### Исправления
+- **Генератор QR-кодов ISO/IEC 18004 (`src/sub_gen.rs`, `src/ui.html`):**
+  - Исправлены обе копии Format Information (`0x77C4`, ECC Level L, Mask 0), таблица координат и правила пропуска Alignment Patterns для версий 1–20 (`alignPos`), кодирование 18-битной Version Information `BCH(18,6)` для версий ≥ 7, зигзаг-размещение данных и multi-block Reed-Solomon интерливинг (`ecSpec`) в портале подписки и админ-панели.
+  - Убрана обрезка строки на 260 символах в `sub_gen.rs` (поддерживается полная ёмкость до 858 байт UTF-8) и гарантирована белая рамка Quiet Zone ≥ 4 модулей (`Math.max(margin, cellSize * 4)`).
+- **Режим `sub_portal_guard = secret_key` (`src/sub_gen.rs`, `src/ui.html`, `src/api.rs`):**
+  - В `build_subscription_portal_html_with_grant` передаются поля `sub_portal_guard` и `portal_key` (только при `secret_key`). В скрипте портала `Portal.init()` и `Portal.activeUrl()` автоматически подставляют `?k=<portal_key>` в ссылку подписки, главный QR-код, клиентские deep-link'и и запросы `/unbind-device`.
+  - В окне ссылок подписки админки (`showSubLinks`) главный полиморфный URL и QR-код при `sub_portal_guard = secret_key` также включают `?k=<portal_key>`.
+  - Синхронизирован `ui_version` (`20261209-v63`), добавлен тест `test_subscription_portal_html_preserves_portal_key_for_secret_guard`.
+
 ## v0.5.6 (2026-12-09)
 
 Патч-релиз с исправлениями управления дочерними нодами с мастера и строгого HTTP → HTTPS редиректа в режиме `Unified 443 Front`.
