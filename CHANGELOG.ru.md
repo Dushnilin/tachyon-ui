@@ -1,5 +1,17 @@
 # История изменений Tachyon-UI
 
+## v0.5.8 (2026-12-10)
+
+Патч-релиз с автоматической синхронизацией адреса дочерней ноды на мастере при переходе с IP на домен, смене `tls_domain`, `web_tls_mode` или веб-профиля.
+
+### Исправления
+- **Дочерние ноды — автосинхронизация домена, TLS-режима и веб-профиля на мастере (`src/cluster.rs`, `src/api.rs`, `src/ui.html`):**
+  - Добавлена функция `build_child_url_candidates`, формирующая список кандидатов нового URL дочерней ноды по `panel_url`, домену, профилю (`unified_443_native`, `unified_443_front`, `native_80_443`, `reverse_proxy`, `reality_self_steal`, `dual_single_port`), `web_https_port` / `listen_port` и сохранённому `web_base_path` с фильтрацией loopback/wildcard адресов.
+  - `PUT /api/settings` и `POST /api/domain/apply-profile` (`handle_domain_apply_profile`) теперь возвращают актуальный `panel_url` (единообразно с `POST /api/tls/issue-acme`).
+  - В `handle_managed_node_proxy` после успешных `PUT settings`, `POST domain/apply-profile` и `POST tls/issue-acme` мастер проверяет кандидатов через `GET /api/status`: при ответе `2xx` переключает `rn.url` на новый доменный URL; если кандидаты ещё недоступны (например, DNS не обновился), сохраняет рабочий старый IP-адрес, а если старый адрес перестал отвечать (например, включились `web_domain_only` или HTTPS-редирект) — автоматически переключает `rn.url` на новый доменный URL и возвращает `master_node_url_updated`.
+  - В `ui.html` (`saveSettings`, `applyDomainProfile`, `issueAcmeTls`, `ui_version: 20261209-v64`) при работе с дочерней нодой (`activeNodeId > 0`) обновляется список `masterNodes` и отображается новый URL в уведомлении.
+  - Добавлены автотесты `cluster::tests::test_build_child_url_candidates` и `api::tests::test_managed_node_proxy_syncs_child_web_domain_change`.
+
 ## v0.5.7 (2026-12-09)
 
 Патч-релиз с исправлением встроенного генератора QR-кодов по стандарту ISO/IEC 18004 и проброса ключа доступа `?k=<portal_key>` на веб-портале подписки в режиме `sub_portal_guard = secret_key`.
