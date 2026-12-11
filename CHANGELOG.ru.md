@@ -1,5 +1,19 @@
 # История изменений Tachyon-UI
 
+## v0.5.11 (2026-12-11)
+
+Патч-релиз со сквозным выравниванием и проверкой всех 23 прокси-протоколов (инбаунды, клиенты и все типы исходящих) относительно валидатора `tachyon-core`.
+
+### Исправления
+- **Полное выравнивание формы исходящих и загрузки/сохранения для всех протоколов (`src/ui.html`, `ui_version: 20261209-v66`):**
+  - Исправлено «залипание» селектов и пропуск пустых значений в `editOutbound()` (в т.ч. `out-tls-fp` больше не сбрасывается на `chrome` при значении `none`, исправлено чтение `s1`/`s2` у `amneziawg`), переведена на по-протокольный словарь `extractExtraOutboundSettings()`, а `saveOutbound()` явно удаляет (`delete`) очищенные ключи из настроек.
+  - В клиентском модале (`editClient` / `saveClient`) добавлена нормализация `vision` → `xtls-rprx-vision` и автоматический сброс `flow` для VLESS с не-TCP транспортом.
+  - Для исходящих добавлены и выровнены поля: `vless` (`encryption`), `hysteria2` (`up_mbps`/`down_mbps`/`obfs`/`server_ports`/`hop_interval*`), `tuic` (`udp_relay_mode`/`zero_rtt_handshake`/`heartbeat`), `anytls` (`idle_session_*`/`min_idle_session`), `shadowtls` (`version` + TLS), `snell` (`version`/`psk`), `naive` (`quic` + исправлено сохранение `username`/`password`), `mieru` (`transport`/`multiplexing` + сохранение `username`/`password`), `masque` (`profile: standard|cloudflare`, `uri`, `ip`, `mtu`, `keep_alive_period`, `idle_timeout`, `private_key`, `public_key`), `trusttunnel` (`username`/`quic`), `openconnect` (`flavor`/`username`/`cookie`/`mtu` строкой/`ip`), `fptn` (`username`/`sni`/`obfuscation` без объекта `tls`), `wdtt` (`raw_port`), `amneziawg` 2.0 (`s3`/`s4`/`i1`–`i5`).
+  - В TLS-секции исходящих добавлены `ech` (`tls.ech.enabled`) и REALITY ML-KEM-768 (`tls.reality.support_x25519mlkem768`), в транспорт `vless`/`vmess`/`trojan` добавлен `quic` и выровнен формат `Host` для `ws` (`headers.Host`) и `http` (`host: [...]`).
+- **Совместимость с валидатором `tachyon-core` (`src/config_gen.rs`):**
+  - В `build_outbound_record_json()` добавлены: миграция `snell` (`password` → `psk`, нормализация `version`), очистка пустых `i1`–`i5` и нулевых `s3`/`s4` у `wireguard`/`amneziawg`, удаление объекта `tls` у `fptn`, преобразование `openconnect.mtu` в строку, нормализация `masque.profile` (`warp` → `cloudflare`), миграция `tls.reality.pq_key` → `support_x25519mlkem768: true`, очистка `downloadSettings` у исходящего `xhttp` и пустого `vless.encryption`.
+  - Добавлены юнит-тесты `outbound_snell_normalizes_psk_and_version` и `outbound_all_extended_protocols_preserve_configured_fields`.
+
 ## v0.5.10 (2026-12-11)
 
 Патч-релиз с добавлением выбора режима передачи `XHTTP` в форме исходящих подключений и исправлением сохранения значения `flow = none` для VLESS.

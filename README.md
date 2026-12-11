@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.10` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.11` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
 
-> **New in `v0.5.10`:** Added **XHTTP transfer mode (`auto`, `packet-up`, `stream-up`, `stream-one`) and `x_padding_bytes`** selection for VLESS / VMess / Trojan outbounds, dynamic transport-specific field visibility, and fixed **VLESS outbound `flow = none` persistence** (no longer resets back to `xtls-rprx-vision` when reopening or saving, and automatically clears Vision on non-TCP transports in both UI and core config generation).
+> **New in `v0.5.11`:** Complete cross-check & alignment of **all 23 proxy protocols** (143 outbound UI fields + client modal + `build_outbound_record_json` sanitizer) against `tachyon-core` validator rules: explicit select/checkbox loading without stale defaults (`out-tls-fp`, `amneziawg` `s1`/`s2`), protocol-aware `extractExtraOutboundSettings()`, full UI fields for `hysteria2`, `tuic`, `anytls`, `shadowtls`, `snell` (`psk`), `naive` (`quic`), `mieru`, `masque` (`standard`/`cloudflare`), `trusttunnel`, `openconnect` (string `mtu`), `fptn` (no `tls`), `wdtt` (`raw_port`), `amneziawg` 2.0 (`s3`/`s4`/`i1`–`i5`), `ech`, `support_x25519mlkem768`, and `ws`/`http`/`quic` transports (`ui_version: 20261209-v66`).
+>
+> **Earlier in `v0.5.10`:** Added **XHTTP transfer mode (`auto`, `packet-up`, `stream-up`, `stream-one`) and `x_padding_bytes`** selection for VLESS / VMess / Trojan outbounds, dynamic transport-specific field visibility, and fixed **VLESS outbound `flow = none` persistence** (no longer resets back to `xtls-rprx-vision` when reopening or saving, and automatically clears Vision on non-TCP transports in both UI and core config generation).
 >
 > **Earlier in `v0.5.9`:** Fixed **AmneziaWG / WireGuard client sharing & QR export** (default `.conf` QR and text for AmneziaWG, switcher to `vpn://` for AmneziaVPN, one-click `.conf` download, automatic server public key derivation when missing, and valid handshake padding length invariants in quick presets).
 >
@@ -26,7 +28,7 @@ A lightweight, self-contained control panel for `tachyon-core` written in pure R
 
 ---
 
-## Key Features (version `v0.5.10`)
+## Key Features (version `v0.5.11`)
 
 | Subsystem | Capabilities |
 | :--- | :--- |
@@ -87,7 +89,7 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 
 ---
 
-## Documentation Index (`v0.5.10`)
+## Documentation Index (`v0.5.11`)
 
 0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
 1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)
