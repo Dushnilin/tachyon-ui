@@ -2,9 +2,11 @@
 
 [English](README.md) | **Русский**
 
-Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.8` + `tachyon-core 0.7.4-rc.6`): единый статический бинарник без C-зависимостей и внешнего рантайма, единый файл конфигурации **`tachyon-ui.yaml` (`schema: tachyon/v1`)**, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и `HTTP/2` через пул `h2c`), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, персональный выбор внешних серверов для каждой подписки, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
+Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.9` + `tachyon-core 0.7.4-rc.6`): единый статический бинарник без C-зависимостей и внешнего рантайма, единый файл конфигурации **`tachyon-ui.yaml` (`schema: tachyon/v1`)**, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и `HTTP/2` через пул `h2c`), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, персональный выбор внешних серверов для каждой подписки, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
 
-> **Новое в `v0.5.8`:** Добавлена автоматическая **синхронизация URL дочерней ноды на мастере при смене IP на домен, изменении `tls_domain`, `web_tls_mode` или веб-профиля** (`build_child_url_candidates`, возврат `panel_url` из `PUT /api/settings` и `POST /api/domain/apply-profile`, проверка доступности кандидатов в `handle_managed_node_proxy` без разрыва связи при ненастроенном DNS и с автопереключением при закрытии IP-доступа через `web_domain_only`/HTTPS, а также обновление `masterNodes` в UI).
+> **Новое в `v0.5.9`:** Исправлен **экспорт клиентских конфигураций и QR-кодов для AmneziaWG / WireGuard** (в окне «Поделиться клиентом» по умолчанию показывается QR-код и текст `.conf` для AmneziaWG, добавлен переключатель в `vpn://` для AmneziaVPN, кнопка скачивания `.conf`, авто-вычисление публичного ключа сервера и проверка инвариантов отступов при создании пресетов).
+>
+> **Ранее в `v0.5.8`:** Добавлена автоматическая **синхронизация URL дочерней ноды на мастере при смене IP на домен, изменении `tls_domain`, `web_tls_mode` или веб-профиля** (`build_child_url_candidates`, возврат `panel_url` из `PUT /api/settings` и `POST /api/domain/apply-profile`, проверка доступности кандидатов в `handle_managed_node_proxy` без разрыва связи при ненастроенном DNS и с автопереключением при закрытии IP-доступа через `web_domain_only`/HTTPS, а также обновление `masterNodes` в UI).
 >
 > **Ранее в `v0.5.7`:** Исправлен встроенный **QR-генератор по стандарту ISO/IEC 18004** в портале подписки и админ-панели (Format Info, Alignment Patterns v1–v20, Version Info `BCH(18,6)` для v7+, зигзаг-размещение, multi-block Reed-Solomon интерливинг и Quiet Zone ≥ 4 модулей), а также добавлен проброс **`?k=<portal_key>`** в ссылку подписки, QR-код, deep-link'и, `/unbind-device` и модальное окно `showSubLinks` при `sub_portal_guard = secret_key`.
 >
@@ -20,7 +22,7 @@
 
 ---
 
-## Ключевые возможности (версия `v0.5.8`)
+## Ключевые возможности (версия `v0.5.9`)
 
 | Подсистема | Возможности |
 | :--- | :--- |
@@ -96,7 +98,7 @@ docker run -d --name tachyon-ui --restart unless-stopped \
 
 ---
 
-## Оглавление документации (`v0.5.8`)
+## Оглавление документации (`v0.5.9`)
 
 > Быстрый переход к полным справочникам:
 > - **[Универсальный Мастер настройки и новые модули `v0.5.0`](docs/ru/12-unified-setup-wizard-and-v050.md)** — настройка `Standalone` / `Master Fleet (1..50 нод)` / `Child` с сайтом-прикрытием, динамическими балансировщиками, итоговым Vault паролей и разбором 2FA, S3/WebDAV бэкапов, Squads/SRR, RRD, Webhooks, WARP и Telegram MTProxy Fake-TLS.
