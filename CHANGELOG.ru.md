@@ -1,5 +1,19 @@
 # История изменений Tachyon-UI
 
+## v0.5.10 (2026-12-11)
+
+Патч-релиз с добавлением выбора режима передачи `XHTTP` в форме исходящих подключений и исправлением сохранения значения `flow = none` для VLESS.
+
+### Исправления
+- **Исходящие подключения VLESS / VMess / Trojan с транспортом `xhttp` (`src/ui.html`, `src/config_gen.rs`):**
+  - В форме добавления и редактирования исходящего подключения добавлен выбор режима передачи **Режим XHTTP** (`mode`: `auto`, `packet-up`, `stream-up`, `stream-one`) и опциональное поле **XHTTP Padding Bytes** (`x_padding_bytes`).
+  - Реализовано динамическое отображение полей транспорта по выбранному типу (`Path` / `Host` для `ws` / `httpupgrade` / `xhttp` / `http`, `gRPC Service Name` для `grpc`, `Режим XHTTP` и `XHTTP Padding Bytes` для `xhttp`) и сохранение `downloadSettings` при редактировании.
+  - В `build_outbound_record_json` (`src/config_gen.rs`) добавлена очистка пустых строковых полей `transport` для `xhttp`.
+- **Исходящие VLESS — сохранение `flow = none` (`src/ui.html`, `src/config_gen.rs`):**
+  - В `editOutbound` поле `#out-flow` теперь выставляется явно всегда, поэтому при `none` оно больше не откатывается на первую опцию `xtls-rprx-vision` при повторном открытии формы (и корректно нормализует короткое значение `vision`).
+  - В `saveOutbound` при выборе `none` или не-TCP транспорта (`xhttp`, `ws`, `grpc`, `httpupgrade`, `http`) поле `settings.flow` явно удаляется; в UI при выборе не-TCP транспорта селект `Flow` автоматически сбрасывается на `none`, блокируется и показывает подсказку, что XTLS Vision работает только с транспортом TCP.
+  - В `build_outbound_record_json` (`src/config_gen.rs`) добавлена серверная очистка пустого `flow` и несовместимого `flow` на не-TCP транспортах для VLESS-исходящих; обновлена версия `ui_version` (`20261209-v65`) и добавлены автотесты `vless_xhttp_outbound_preserves_mode_and_strips_vision_flow` и `vless_tcp_outbound_keeps_vision_flow_and_drops_empty_flow`.
+
 ## v0.5.9 (2026-12-11)
 
 Патч-релиз с исправлением экспорта клиентских конфигураций и QR-кодов для AmneziaWG / WireGuard и валидации параметров обфускации.
