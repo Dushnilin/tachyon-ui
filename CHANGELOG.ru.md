@@ -1,5 +1,15 @@
 # История изменений Tachyon-UI
 
+## v0.5.12 (2026-12-13)
+
+Патч-релиз с исправлением изоляции контекста сертификатов при генерации подписок и профилей для удалённых `Child`-нод в кластере `Master ↔ Child`.
+
+### Исправления
+- **Изоляция `CertLookupCtx::remote()` при экспорте Child-нод (`src/sub_gen.rs`):**
+  - В `CertLookupCtx` добавлен флаг `allow_local_fs` (`true` в `CertLookupCtx::new`, `false` в `CertLookupCtx::remote`), а `resolve_cert_info_for_inbound()` теперь возвращает `None` при `!ctx.allow_local_fs` и отсутствии inline `certificate_pem`.
+  - Устранена ошибка, при которой при совпадении стандартного пути сертификата (`/opt/tachyon-ui/data/cert.pem`) на Master и Child мастер читал собственный локальный сертификат с диска и перезаписывал `sni` дочернего TLS-инбаунда (в частности `hysteria2`) доменом Master вместо `tls.server_name` дочерней ноды.
+  - Добавлен регрессионный тест `test_managed_child_tls_export_never_reads_master_cert_at_same_path`.
+
 ## v0.5.11 (2026-12-11)
 
 Патч-релиз со сквозным выравниванием и проверкой всех 23 прокси-протоколов (инбаунды, клиенты и все типы исходящих) относительно валидатора `tachyon-core`.
