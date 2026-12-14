@@ -1,5 +1,30 @@
 # История изменений Tachyon-UI
 
+## v0.5.13 (2026-12-14)
+
+Функциональный релиз: поиск страны для inbound, импорт outbound по share-ссылке и URL подписки, неразрушающая автомаскировка панели и протоколов за Nginx (`drop-in`), расширенный `XHTTP` `packet-up` (`GET`/заголовки) и исправление регистрации WARP/MASQUE.
+
+### Новые возможности
+- **Поиск страны при создании и редактировании inbound (`src/ui.html`):**
+  - В модальном окне inbound (`#inb-country`) и правой панели быстрого редактирования (`#drawer-inb-country`) обычный `<select>` заменён на поисковый combobox (`.country-combo`) с SVG-флагами.
+  - Реализована регистронезависимая фильтрация по двухбуквенному коду (`DE`, `NL`, `US` и др.), русскому и английскому названию с приоритетом точного совпадения по коду.
+  - При открытии списка срабатывает автофокус в поле поиска; поддержаны выбор с клавиатуры (`ArrowUp` / `ArrowDown` / `Enter` / `Escape`) и быстрый набор символов с кнопки выбора.
+- **Импорт outbound по ссылке и подписке (`src/sub_gen.rs`, `src/api.rs`, `src/ui.html`):**
+  - Добавлены серверные эндпоинты `POST /api/outbounds/parse-link` и `POST /api/outbounds/batch-create`, а также парсеры `parse_outbound_uri_single`, `parse_outbound_import_text` и загрузчик `fetch_subscription_text_for_outbound_import`.
+  - Поддерживается импорт одиночных share-ссылок (`vless://`, `vmess://`, `trojan://`, `ss://` SIP002 и legacy Base64, `hy2://` / `hysteria2://`, `tuic://`, `anytls://`, `naive*`, `wg://` / `awg://`, `socks://`) с предзаполнением всех полей формы (включая тег и описание из `#...`) через синхронный `applyOutboundRecordToForm()`.
+  - Поддерживается импорт подписок (`http://` / `https://`, открытый список URI, Base64, JSON) с фильтрацией и выбором одного или нескольких серверов с автоматической дедупликацией тегов и понятными ошибками формата/сети/HTML-ответа.
+- **Автомаскировка панели и протоколов за Nginx в неразрушающем режиме `drop-in` (`src/store.rs`, `src/acme_mgr.rs`, `src/api.rs`, `src/setup_wizard.rs`, `src/ui.html`):**
+  - Добавлен режим `nginx_mode: "dropin"` (по умолчанию) / `"full"` и per-inbound флаг `behind_nginx` в `tachyon-ui.yaml`.
+  - Генератор Nginx формирует отдельные drop-in файлы `tachyon-managed/http.conf` и `tachyon-managed/stream.conf` с изолированными переменными `$tachyon_conn_upgrade` и `$tachyon_backend_sni`, подключаемыми в основной `nginx.conf` через маркерные блоки `# BEGIN TACHYON MANAGED ... # END TACHYON MANAGED ...` без перезаписи пользовательских сайтов и существующих `stream {}` блоков, с проверкой `nginx -t` и автоматическим откатом.
+  - Добавлен переключатель «Прятать этот инбаунд за Nginx» (`#inb-behind-nginx`) при создании/редактировании инбаунда, автоподбор реально свободного порта на `127.0.0.1` (`GET /api/inbounds/free-internal-port`, с проверкой сокета на ОС), профили `unified_443_front` / `reverse_proxy` в Универсальном Мастере настройки и безопасное отключение маскировки (`POST /api/domain/disable-nginx`) с очисткой управляемых блоков и возвратом инбаундов.
+- **Расширенный транспорт `XHTTP` и профиль экспорта `?format=xray` (`src/api.rs`, `src/config_gen.rs`, `src/sub_gen.rs`, `src/ui.html`):**
+  - Добавлены поля `XHTTP` `packet-up` (`uplink_http_method`, `uplink_data_placement`, `uplink_data_key`, `uplink_chunk_size`, `sc_*`, `no_sse_header`, `server_max_header_bytes`), быстрый пресет `vless_xhttp_cdn_get` и формат экспорта подписок `?format=xray`.
+- **OpenAPI и UI:** в `src/openapi.rs` добавлены новые маршруты; `ui_version` обновлён до `20261214-v67`.
+
+### Исправления
+- **Валидация и частичная регистрация Cloudflare WARP / MASQUE (`src/core_mgr.rs`, `src/api.rs`, `src/ui.html`):** при ошибке регистрации или невалидных ключах MASQUE панель сохраняет рабочий WireGuard-профиль и возвращает диагностику `masque_error` вместо сохранения некорректного аутбаунда.
+- **Улучшения разбора share-ссылок (`src/sub_gen.rs`):** для `trojan://` TLS включается по умолчанию (если не указан `security=none`), исправлена регистронезависимая проверка схемы в TLS-секции, добавлена поддержка `vmess://` (`scy`, `alpn`, `fp`, транспорты `ws` с `Host`, `grpc`, `http`, `httpupgrade`, `xhttp`), `hy2://` (`mport`, `upmbps`, `downmbps`) и `tuic://` (`udp_relay_mode`, `reduce_rtt`).
+
 ## v0.5.12 (2026-12-13)
 
 Патч-релиз с исправлением изоляции контекста сертификатов при генерации подписок и профилей для удалённых `Child`-нод в кластере `Master ↔ Child`.

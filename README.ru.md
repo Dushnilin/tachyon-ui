@@ -2,9 +2,11 @@
 
 [English](README.md) | **Русский**
 
-Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.12` + `tachyon-core 0.7.4-rc.6`): единый статический бинарник без C-зависимостей и внешнего рантайма, единый файл конфигурации **`tachyon-ui.yaml` (`schema: tachyon/v1`)**, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и `HTTP/2` через пул `h2c`), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, персональный выбор внешних серверов для каждой подписки, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
+Лёгкая, полностью автономная панель управления движком `tachyon-core` на чистом Rust (`v0.5.13` + `tachyon-core 0.7.4-rc.6`): единый статический бинарник без C-зависимостей и внешнего рантайма, единый файл конфигурации **`tachyon-ui.yaml` (`schema: tachyon/v1`)**, встроенный веб-интерфейс с 16 темами (13 тёмных и 3 светлые) и **Универсальным Мастером настройки** (`Standalone` / `Master + Fleet` до 50 нод / `Child` + итоговый Vault паролей и токенов), TOTP 2FA и IP Allowlist, облачные бэкапы **S3 / R2 / WebDAV**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP**, встроенная **RRD-аналитика (`24h/7d/30d/90d`)**, **Event Webhooks (HMAC-SHA256)**, **1-Click Cloudflare WARP / WARP+**, нативный **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), улучшенный редактор балансировщиков (прокрутка без перекрытия и поиск узлов), двухпротокольный HTTP+HTTPS веб-стек, нативный ACME-менеджер, система маскировки под публичный сайт / `Decoy Reverse Proxy`, профиль `Unified 443 Front` (включая режим общего SNI на `443` для сайта, REALITY, Naive HTTPS и `HTTP/2` через пул `h2c`), многодоменные профили (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`), 4-уровневая защита подписок с Covert Knock и мультиформатными суффиксами, персональный выбор внешних серверов для каждой подписки, динамические селекторы балансировщиков (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), RBAC + Scoped API Keys `tyk_*` + OpenAPI 3.1.0, CLI `tachyon-panel ctl`, безопасное автоуправление файрволом, встроенный Telegram-бот с Mini App и кластер `Master ↔ Child` со сквозным Dual-Stack IPv6 и Offline-First Delta Sync.
 
-> **Новое в `v0.5.12`:** Исправлена **изоляция контекста сертификатов `CertLookupCtx::remote()`** при экспорте подписок, JSON-профилей и Clash YAML для удалённых `Child`-нод: при совпадении пути `certificate_path` (например, `/opt/tachyon-ui/data/cert.pem`) Master больше не читает свой локальный файл с диска и сохраняет собственный `sni` дочернего инбаунда (`hysteria2` и других TLS-протоколов).
+> **Новое в `v0.5.13`:** Добавлен **поисковый список выбора страны (`country-combo`)** при создании и редактировании inbound (фильтрация по коду и названию RU/EN, автофокус, управление стрелками и `Enter`); **импорт outbound по ссылке и подписке** (`vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, `tuic://`, `anytls://`, `naive*`, `wg/awg`, `http(s)://` с предзаполнением формы или выбором нескольких серверов); **неразрушающая автомаскировка панели и протоколов за Nginx (`drop-in`)** с автоподбором свободных портов `127.0.0.1`, переключателем в модалке inbound, профилями в мастере настройки и безопасным отключением (`disable-nginx`); **расширенный `XHTTP` `packet-up` (`GET`/заголовки)** + формат экспорта `?format=xray` и устойчивая **частичная регистрация WARP/MASQUE** (`ui_version: 20261214-v67`).
+>
+> **Ранее в `v0.5.12`:** Исправлена **изоляция контекста сертификатов `CertLookupCtx::remote()`** при экспорте подписок, JSON-профилей и Clash YAML для удалённых `Child`-нод: при совпадении пути `certificate_path` (например, `/opt/tachyon-ui/data/cert.pem`) Master больше не читает свой локальный файл с диска и сохраняет собственный `sni` дочернего инбаунда (`hysteria2` и других TLS-протоколов).
 >
 > **Ранее в `v0.5.11`:** Полное выравнивание и проверка **всех 23 протоколов** (143 поля формы исходящих + клиентский модал + санация `build_outbound_record_json`) относительно валидатора `tachyon-core`: устранено «залипание» селектов в `editOutbound()` (`out-tls-fp`, `amneziawg` `s1`/`s2`), добавлены поля для `vless` (`encryption`), `hysteria2`, `tuic`, `anytls`, `shadowtls` (+ TLS), `snell` (`psk`), `naive` (`quic`), `mieru`, `masque` (`standard`/`cloudflare`), `trusttunnel`, `openconnect` (строковый `mtu`), `fptn` (без `tls`), `wdtt` (`raw_port`), `amneziawg` 2.0 (`s3`/`s4`/`i1`–`i5`), `ech`, `support_x25519mlkem768` и `ws`/`http`/`quic` транспортов (`ui_version: 20261209-v66`).
 >
@@ -28,7 +30,7 @@
 
 ---
 
-## Ключевые возможности (версия `v0.5.12`)
+## Ключевые возможности (версия `v0.5.13`)
 
 | Подсистема | Возможности |
 | :--- | :--- |
@@ -104,7 +106,7 @@ docker run -d --name tachyon-ui --restart unless-stopped \
 
 ---
 
-## Оглавление документации (`v0.5.12`)
+## Оглавление документации (`v0.5.13`)
 
 > Быстрый переход к полным справочникам:
 > - **[Универсальный Мастер настройки и новые модули `v0.5.0`](docs/ru/12-unified-setup-wizard-and-v050.md)** — настройка `Standalone` / `Master Fleet (1..50 нод)` / `Child` с сайтом-прикрытием, динамическими балансировщиками, итоговым Vault паролей и разбором 2FA, S3/WebDAV бэкапов, Squads/SRR, RRD, Webhooks, WARP и Telegram MTProxy Fake-TLS.
