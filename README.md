@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.14` + `tachyon-core 0.7.4-rc.6`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.15` + `tachyon-core 0.7.7-beta.4`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
 
-> **New in `v0.5.14`:** Added **per-outbound routing for the Telegram Bot API** via an automatically provisioned loopback SOCKS5 bridge (supports any outbound, balancer, or tunnel, including admin backups) and an **invite-only bot mode** (`invite_only`) that hides billing, plans, trial, and referral UI/commands while keeping invite-code redemption (`/redeem`) active.
+> **New in `v0.5.15`:** Added **automatic VPS cost & Host Bandwidth Guard sync** from `Child` to `Master` with manual override preservation (`#8`), **centralized cluster routing policies** by server groups/countries with dry-run diff, 1-click rollout & drift detection (`#7`), **sequential cluster rolling updates** for `tachyon-core` and `tachyon-ui` with health checks & automatic rollback (`#5`), and **centralized cluster `/admin` Telegram bot management with Active/Standby HA** & Split-Brain protection (`#6`).
+>
+> **Earlier in `v0.5.14`:** Added **per-outbound routing for the Telegram Bot API** via an automatically provisioned loopback SOCKS5 bridge (supports any outbound, balancer, or tunnel, including admin backups) and an **invite-only bot mode** (`invite_only`) that hides billing, plans, trial, and referral UI/commands while keeping invite-code redemption (`/redeem`) active.
 >
 > **Earlier in `v0.5.13`:** Added **searchable country combobox** (`country-combo` with code/RU/EN filtering, autofocus & keyboard navigation) for inbound create/edit; **outbound import from share links & subscription URLs** (`vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, `tuic://`, `anytls://`, `naive*`, `wg/awg`, `http(s)://` with multi-select batch import & tag deduplication); **non-destructive Nginx auto-masking (`drop-in` mode)** (`tachyon-managed/{http.conf,stream.conf}`, `# BEGIN TACHYON MANAGED ...` markers, OS-checked free `127.0.0.1` port allocation, per-inbound masking toggle, setup wizard profiles & safe `disable-nginx` restore); **extended XHTTP `packet-up` (`GET`/headers)** + `?format=xray` subscription export; and **resilient WARP/MASQUE partial registration** (`ui_version: 20261214-v67`).
 >
@@ -34,7 +36,7 @@ A lightweight, self-contained control panel for `tachyon-core` written in pure R
 
 ---
 
-## Key Features (version `v0.5.14`)
+## Key Features (version `v0.5.15`)
 
 | Subsystem | Capabilities |
 | :--- | :--- |
@@ -95,7 +97,7 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 
 ---
 
-## Documentation Index (`v0.5.14`)
+## Documentation Index (`v0.5.15`)
 
 0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
 1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)
