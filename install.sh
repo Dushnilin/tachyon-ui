@@ -1,8 +1,8 @@
 #!/bin/bash
-# РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
-# Tachyon-UI + Tachyon Core РІР‚вЂќ Р С’Р Р†РЎвЂљР С•Р СР В°РЎвЂљР С‘РЎвЂЎР ВµРЎРѓР С”Р С‘Р в„– РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†РЎвЂ°Р С‘Р С” Р Т‘Р В»РЎРЏ Linux
-# Р СџР С•Р Т‘Р Т‘Р ВµРЎР‚Р В¶Р С‘Р Р†Р В°Р ВµРЎвЂљ: Ubuntu, Debian, AlmaLinux, Rocky, CentOS, Fedora, Arch
-# РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+# Tachyon-UI + Tachyon Core вЂ” РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРёР№ СѓСЃС‚Р°РЅРѕРІС‰РёРє РґР»СЏ Linux
+# РџРѕРґРґРµСЂР¶РёРІР°РµС‚: Ubuntu, Debian, AlmaLinux, Rocky, CentOS, Fedora, Arch
+# в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
 set -euo pipefail
 
 INSTALL_DIR="/opt/tachyon-ui"
@@ -19,7 +19,7 @@ for arg in "$@"; do
     case "$arg" in
         --grant) TACHYON_GRANT_UI=1 ;;
         *)
-            echo "Р ВРЎРѓР С—Р С•Р В»РЎРЉР В·Р С•Р Р†Р В°Р Р…Р С‘Р Вµ: sudo bash install.sh [--grant]" >&2
+            echo "РСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ: sudo bash install.sh [--grant]" >&2
             exit 1
             ;;
     esac
@@ -32,15 +32,15 @@ if [[ -z "$TACHYON_GRANT_UI" ]]; then
     fi
 fi
 
-# Р В¦Р Р†Р ВµРЎвЂљР В°
+# Р¦РІРµС‚Р°
 RED='\033[0;31m'; GREEN='\033[0;32m'; CYAN='\033[0;36m'; YELLOW='\033[1;33m'; NC='\033[0m'
 info()  { echo -e "${CYAN}[*]${NC} $*"; }
 ok()    { echo -e "${GREEN}[+]${NC} $*"; }
 warn()  { echo -e "${YELLOW}[!]${NC} $*"; }
 err()   { echo -e "${RED}[x]${NC} $*"; exit 1; }
 
-# РІвЂќР‚РІвЂќР‚ 1. Р СџРЎР‚Р С•Р Р†Р ВµРЎР‚Р С”Р В° Р С—РЎР‚Р В°Р Р† root Р С‘ РЎРѓР С‘РЎРѓРЎвЂљР ВµР СР Р…РЎвЂ№РЎвЂ¦ РЎС“РЎвЂљР С‘Р В»Р С‘РЎвЂљ РІвЂќР‚РІвЂќР‚
-[[ $EUID -eq 0 ]] || err "Р вЂ”Р В°Р С—РЎС“РЎРѓРЎвЂљР С‘РЎвЂљР Вµ РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†РЎвЂ°Р С‘Р С” Р С•РЎвЂљ Р С‘Р СР ВµР Р…Р С‘ root: sudo bash install.sh [--grant]"
+# в”Ђв”Ђ 1. РџСЂРѕРІРµСЂРєР° РїСЂР°РІ root Рё СЃРёСЃС‚РµРјРЅС‹С… СѓС‚РёР»РёС‚ в”Ђв”Ђ
+[[ $EUID -eq 0 ]] || err "Р—Р°РїСѓСЃС‚РёС‚Рµ СѓСЃС‚Р°РЅРѕРІС‰РёРє РѕС‚ РёРјРµРЅРё root: sudo bash install.sh [--grant]"
 
 install_pkg() {
     if command -v apt-get >/dev/null 2>&1; then
@@ -57,21 +57,21 @@ install_pkg() {
 }
 
 for cmd in curl openssl tar; do
-    command -v "$cmd" >/dev/null 2>&1 || { info "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р В° $cmd..."; install_pkg "$cmd" ca-certificates; }
+    command -v "$cmd" >/dev/null 2>&1 || { info "РЈСЃС‚Р°РЅРѕРІРєР° $cmd..."; install_pkg "$cmd" ca-certificates; }
 done
 
-# Р РЋР ВµРЎвЂљР ВµР Р†Р В°РЎРЏ Р Т‘Р С‘Р В°Р С–Р Р…Р С•РЎРѓРЎвЂљР С‘Р С”Р В° (MTR / traceroute) Р Т‘Р В»РЎРЏ Р Р†Р С”Р В»Р В°Р Т‘Р С”Р С‘ Р’В«Р вЂќР С‘Р В°Р С–Р Р…Р С•РЎРѓРЎвЂљР С‘Р С”Р В°Р’В» (#12)
+# РЎРµС‚РµРІР°СЏ РґРёР°РіРЅРѕСЃС‚РёРєР° (MTR / traceroute) РґР»СЏ РІРєР»Р°РґРєРё В«Р”РёР°РіРЅРѕСЃС‚РёРєР°В» (#12)
 if ! command -v mtr >/dev/null 2>&1 || ! command -v traceroute >/dev/null 2>&1; then
-    info "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р В° РЎС“РЎвЂљР С‘Р В»Р С‘РЎвЂљ РЎРѓР ВµРЎвЂљР ВµР Р†Р С•Р в„– Р Т‘Р С‘Р В°Р С–Р Р…Р С•РЎРѓРЎвЂљР С‘Р С”Р С‘ (mtr, traceroute)..."
+    info "РЈСЃС‚Р°РЅРѕРІРєР° СѓС‚РёР»РёС‚ СЃРµС‚РµРІРѕР№ РґРёР°РіРЅРѕСЃС‚РёРєРё (mtr, traceroute)..."
     if command -v apt-get >/dev/null 2>&1; then
-        install_pkg mtr-tiny traceroute || warn "Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ mtr-tiny / traceroute (Р Т‘Р С‘Р В°Р С–Р Р…Р С•РЎРѓРЎвЂљР С‘Р С”Р В° MTR Р С—Р С•РЎвЂљРЎР‚Р ВµР В±РЎС“Р ВµРЎвЂљ РЎР‚РЎС“РЎвЂЎР Р…Р С•Р в„– РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р С‘)"
+        install_pkg mtr-tiny traceroute || warn "РќРµ СѓРґР°Р»РѕСЃСЊ СѓСЃС‚Р°РЅРѕРІРёС‚СЊ mtr-tiny / traceroute (РґРёР°РіРЅРѕСЃС‚РёРєР° MTR РїРѕС‚СЂРµР±СѓРµС‚ СЂСѓС‡РЅРѕР№ СѓСЃС‚Р°РЅРѕРІРєРё)"
     else
-        install_pkg mtr traceroute || warn "Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ mtr / traceroute (Р Т‘Р С‘Р В°Р С–Р Р…Р С•РЎРѓРЎвЂљР С‘Р С”Р В° MTR Р С—Р С•РЎвЂљРЎР‚Р ВµР В±РЎС“Р ВµРЎвЂљ РЎР‚РЎС“РЎвЂЎР Р…Р С•Р в„– РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р С‘)"
+        install_pkg mtr traceroute || warn "РќРµ СѓРґР°Р»РѕСЃСЊ СѓСЃС‚Р°РЅРѕРІРёС‚СЊ mtr / traceroute (РґРёР°РіРЅРѕСЃС‚РёРєР° MTR РїРѕС‚СЂРµР±СѓРµС‚ СЂСѓС‡РЅРѕР№ СѓСЃС‚Р°РЅРѕРІРєРё)"
     fi
 fi
 
-# РІвЂќР‚РІвЂќР‚ 2. Р С›Р С—РЎвЂљР С‘Р СР С‘Р В·Р В°РЎвЂ Р С‘РЎРЏ РЎРѓР ВµРЎвЂљР ВµР Р†Р С•Р С–Р С• РЎРѓРЎвЂљР ВµР С”Р В° РЎРЏР Т‘РЎР‚Р В° Linux (BBR + Р В±РЎС“РЎвЂћР ВµРЎР‚РЎвЂ№ QUIC/UDP) РІвЂќР‚РІвЂќР‚
-info "Р СњР В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р В° РЎРѓР ВµРЎвЂљР ВµР Р†РЎвЂ№РЎвЂ¦ Р С—Р В°РЎР‚Р В°Р СР ВµРЎвЂљРЎР‚Р С•Р Р† РЎРЏР Т‘РЎР‚Р В° (TCP BBR, QUIC/UDP buffers, forwarding)..."
+# в”Ђв”Ђ 2. РћРїС‚РёРјРёР·Р°С†РёСЏ СЃРµС‚РµРІРѕРіРѕ СЃС‚РµРєР° СЏРґСЂР° Linux (BBR + Р±СѓС„РµСЂС‹ QUIC/UDP) в”Ђв”Ђ
+info "РќР°СЃС‚СЂРѕР№РєР° СЃРµС‚РµРІС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ СЏРґСЂР° (TCP BBR, QUIC/UDP buffers, forwarding)..."
 cat > /etc/sysctl.d/99-tachyon.conf <<'EOF'
 fs.file-max = 1048576
 net.core.default_qdisc = fq
@@ -87,9 +87,9 @@ net.ipv6.conf.all.forwarding = 1
 net.ipv6.bindv6only = 0
 EOF
 sysctl --system >/dev/null 2>&1 || true
-ok "Р СџР В°РЎР‚Р В°Р СР ВµРЎвЂљРЎР‚РЎвЂ№ РЎРЏР Т‘РЎР‚Р В° Р С—РЎР‚Р С‘Р СР ВµР Р…Р ВµР Р…РЎвЂ№"
+ok "РџР°СЂР°РјРµС‚СЂС‹ СЏРґСЂР° РїСЂРёРјРµРЅРµРЅС‹"
 
-# РІвЂќР‚РІвЂќР‚ 3. Р С›Р С—РЎР‚Р ВµР Т‘Р ВµР В»Р ВµР Р…Р С‘Р Вµ Р Р†Р Р…Р ВµРЎв‚¬Р Р…Р ВµР С–Р С• IP РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р В° РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 3. РћРїСЂРµРґРµР»РµРЅРёРµ РІРЅРµС€РЅРµРіРѕ IP СЃРµСЂРІРµСЂР° в”Ђв”Ђ
 PUBLIC_IP="${PUBLIC_IP:-}"
 if [[ -z "$PUBLIC_IP" ]]; then
     PUBLIC_IP=$(curl -4 -fsSL --max-time 4 https://api.ipify.org 2>/dev/null \
@@ -103,7 +103,7 @@ DISPLAY_HOST="$PUBLIC_IP"
 if [[ "$PUBLIC_IP" == *:* ]]; then
     DISPLAY_HOST="[${PUBLIC_IP}]"
 fi
-info "Р вЂ™Р Р…Р ВµРЎв‚¬Р Р…Р С‘Р в„– IP РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р В°: $PUBLIC_IP"
+info "Р’РЅРµС€РЅРёР№ IP СЃРµСЂРІРµСЂР°: $PUBLIC_IP"
 
 SERVER_COUNTRY="${SERVER_COUNTRY:-}"
 if [[ -z "$SERVER_COUNTRY" ]]; then
@@ -116,17 +116,17 @@ if [[ -z "$SERVER_COUNTRY" ]]; then
     fi
 fi
 if [[ -n "$SERVER_COUNTRY" ]]; then
-    info "Р вЂєР С•Р С”Р В°РЎвЂ Р С‘РЎРЏ РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р В° (ISO): $SERVER_COUNTRY"
+    info "Р›РѕРєР°С†РёСЏ СЃРµСЂРІРµСЂР° (ISO): $SERVER_COUNTRY"
 fi
 
-# РІвЂќР‚РІвЂќР‚ 4. Р вЂњР ВµР Р…Р ВµРЎР‚Р В°РЎвЂ Р С‘РЎРЏ Р С—Р В°РЎР‚Р С•Р В»РЎРЏ Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р В°РЎвЂљР С•РЎР‚Р В° (Р Т‘Р В»РЎРЏ Р Р…Р С•Р Р†Р С•Р в„– РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р С‘) РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 4. Р“РµРЅРµСЂР°С†РёСЏ РїР°СЂРѕР»СЏ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° (РґР»СЏ РЅРѕРІРѕР№ СѓСЃС‚Р°РЅРѕРІРєРё) в”Ђв”Ђ
 IS_FRESH_INSTALL=0
 if [[ ! -f "$DATA_DIR/tachyon-ui.yaml" && ! -f "$DATA_DIR/tachyon-ui.json" ]]; then
     IS_FRESH_INSTALL=1
 fi
 ADMIN_PASS="${ADMIN_PASS:-$(openssl rand -hex 8)}"
 
-# РІвЂќР‚РІвЂќР‚ 5. Р РЋР С•Р В·Р Т‘Р В°Р Р…Р С‘Р Вµ Р С”Р В°РЎвЂљР В°Р В»Р С•Р С–Р С•Р Р† Р С‘ РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р В° Р В±Р С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№РЎвЂ¦ РЎвЂћР В°Р в„–Р В»Р С•Р Р† РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 5. РЎРѕР·РґР°РЅРёРµ РєР°С‚Р°Р»РѕРіРѕРІ Рё СѓСЃС‚Р°РЅРѕРІРєР° Р±РёРЅР°СЂРЅС‹С… С„Р°Р№Р»РѕРІ в”Ђв”Ђ
 mkdir -p "$INSTALL_DIR" "$DATA_DIR" "$CORE_BIN_DIR"
 
 systemctl stop "${SERVICE_NAME}" 2>/dev/null || true
@@ -134,23 +134,23 @@ systemctl stop "${SERVICE_NAME}" 2>/dev/null || true
 if [[ -f "$SCRIPT_DIR/tachyon-ui" ]]; then
     cp -f "$SCRIPT_DIR/tachyon-ui" "$BIN_PATH"
     chmod +x "$BIN_PATH"
-    ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р… Р В±Р С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» Р С—Р В°Р Р…Р ВµР В»Р С‘: $BIN_PATH"
+    ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅ Р±РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» РїР°РЅРµР»Рё: $BIN_PATH"
 elif [[ -f "./tachyon-ui" ]]; then
     cp -f "./tachyon-ui" "$BIN_PATH"
     chmod +x "$BIN_PATH"
-    ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р… Р В±Р С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» Р С—Р В°Р Р…Р ВµР В»Р С‘: $BIN_PATH"
+    ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅ Р±РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» РїР°РЅРµР»Рё: $BIN_PATH"
 else
     case "$(uname -m)" in
         aarch64|arm64) UI_ARCH="arm64" ;;
         x86_64|amd64)  UI_ARCH="amd64" ;;
-        *)             err "Р СњР ВµР С—Р С•Р Т‘Р Т‘Р ВµРЎР‚Р В¶Р С‘Р Р†Р В°Р ВµР СР В°РЎРЏ Р В°РЎР‚РЎвЂ¦Р С‘РЎвЂљР ВµР С”РЎвЂљРЎС“РЎР‚Р В° Р Т‘Р В»РЎРЏ Р В°Р Р†РЎвЂљР С•Р В·Р В°Р С–РЎР‚РЎС“Р В·Р С”Р С‘ tachyon-ui: $(uname -m). Р РЋР С•Р В±Р ВµРЎР‚Р С‘РЎвЂљР Вµ Р В±Р С‘Р Р…Р В°РЎР‚Р Р…Р С‘Р С” Р Р†РЎР‚РЎС“РЎвЂЎР Р…РЎС“РЎР‹." ;;
+        *)             err "РќРµРїРѕРґРґРµСЂР¶РёРІР°РµРјР°СЏ Р°СЂС…РёС‚РµРєС‚СѓСЂР° РґР»СЏ Р°РІС‚РѕР·Р°РіСЂСѓР·РєРё tachyon-ui: $(uname -m). РЎРѕР±РµСЂРёС‚Рµ Р±РёРЅР°СЂРЅРёРє РІСЂСѓС‡РЅСѓСЋ." ;;
     esac
     if [[ -n "${TACHYON_UI_VERSION:-}" ]]; then
         UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/download/${TACHYON_UI_VERSION}/tachyon-ui-linux-${UI_ARCH}.tar.gz"
     else
         UI_URL="https://github.com/Dushnilin/tachyon-ui/releases/latest/download/tachyon-ui-linux-${UI_ARCH}.tar.gz"
     fi
-    info "Р вЂР С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» tachyon-ui Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р… Р В»Р С•Р С”Р В°Р В»РЎРЉР Р…Р С•; Р В·Р В°Р С–РЎР‚РЎС“Р В·Р С”Р В° (${UI_ARCH}) РЎРѓ GitHub Releases..."
+    info "Р‘РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» tachyon-ui РЅРµ РЅР°Р№РґРµРЅ Р»РѕРєР°Р»СЊРЅРѕ; Р·Р°РіСЂСѓР·РєР° (${UI_ARCH}) СЃ GitHub Releases..."
     TMPUI_DIR=$(mktemp -d)
     if curl -fsSL --retry 3 --connect-timeout 15 "$UI_URL" -o "$TMPUI_DIR/ui.tar.gz" \
         && { tar --no-same-owner --no-same-permissions -xzf "$TMPUI_DIR/ui.tar.gz" -C "$TMPUI_DIR" 2>/dev/null || tar -oxzf "$TMPUI_DIR/ui.tar.gz" -C "$TMPUI_DIR"; }; then
@@ -159,27 +159,27 @@ else
             cp -f "$UI_BIN" "$BIN_PATH"
             chmod 0755 "$BIN_PATH"
             rm -rf "$TMPUI_DIR"
-            ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р… Р В±Р С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» Р С—Р В°Р Р…Р ВµР В»Р С‘ Р С‘Р В· GitHub Releases: $BIN_PATH"
+            ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅ Р±РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» РїР°РЅРµР»Рё РёР· GitHub Releases: $BIN_PATH"
         else
             rm -rf "$TMPUI_DIR"
-            err "Р вЂР С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» tachyon-ui Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р… Р Р† Р В°РЎР‚РЎвЂ¦Р С‘Р Р†Р Вµ (${UI_URL}). Р В Р В°РЎРѓР С—Р В°Р С”РЎС“Р в„–РЎвЂљР Вµ Р В°РЎР‚РЎвЂ¦Р С‘Р Р† РЎР‚Р ВµР В»Р С‘Р В·Р В° Р С‘ Р В·Р В°Р С—РЎС“РЎРѓРЎвЂљР С‘РЎвЂљР Вµ: sudo bash install.sh [--grant]"
+            err "Р‘РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» tachyon-ui РЅРµ РЅР°Р№РґРµРЅ РІ Р°СЂС…РёРІРµ (${UI_URL}). Р Р°СЃРїР°РєСѓР№С‚Рµ Р°СЂС…РёРІ СЂРµР»РёР·Р° Рё Р·Р°РїСѓСЃС‚РёС‚Рµ: sudo bash install.sh [--grant]"
         fi
     else
         rm -rf "$TMPUI_DIR"
-        err "Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ РЎРѓР С”Р В°РЎвЂЎР В°РЎвЂљРЎРЉ tachyon-ui (${UI_URL}). Р СџРЎР‚Р С•Р Р†Р ВµРЎР‚РЎРЉРЎвЂљР Вµ Р Т‘Р С•РЎРѓРЎвЂљРЎС“Р С— Р С” GitHub Р С‘Р В»Р С‘ РЎР‚Р В°РЎРѓР С—Р В°Р С”РЎС“Р в„–РЎвЂљР Вµ Р В°РЎР‚РЎвЂ¦Р С‘Р Р† РЎР‚Р ВµР В»Р С‘Р В·Р В° Р С‘ Р В·Р В°Р С—РЎС“РЎРѓРЎвЂљР С‘РЎвЂљР Вµ: sudo bash install.sh [--grant]"
+        err "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєР°С‡Р°С‚СЊ tachyon-ui (${UI_URL}). РџСЂРѕРІРµСЂСЊС‚Рµ РґРѕСЃС‚СѓРї Рє GitHub РёР»Рё СЂР°СЃРїР°РєСѓР№С‚Рµ Р°СЂС…РёРІ СЂРµР»РёР·Р° Рё Р·Р°РїСѓСЃС‚РёС‚Рµ: sudo bash install.sh [--grant]"
     fi
 fi
 
 if [[ -f "$SCRIPT_DIR/tachyon-core" ]]; then
     cp -f "$SCRIPT_DIR/tachyon-core" "$CORE_BIN_PATH"
     chmod +x "$CORE_BIN_PATH"
-    ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С• РЎРЏР Т‘РЎР‚Р С• tachyon-core Р С‘Р В· Р В°РЎР‚РЎвЂ¦Р С‘Р Р†Р В°: $CORE_BIN_PATH"
+    ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅРѕ СЏРґСЂРѕ tachyon-core РёР· Р°СЂС…РёРІР°: $CORE_BIN_PATH"
 elif [[ -f "$SCRIPT_DIR/bin/tachyon-core" ]]; then
     cp -f "$SCRIPT_DIR/bin/tachyon-core" "$CORE_BIN_PATH"
     chmod +x "$CORE_BIN_PATH"
-    ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С• РЎРЏР Т‘РЎР‚Р С• tachyon-core Р С‘Р В· Р В°РЎР‚РЎвЂ¦Р С‘Р Р†Р В°: $CORE_BIN_PATH"
+    ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅРѕ СЏРґСЂРѕ tachyon-core РёР· Р°СЂС…РёРІР°: $CORE_BIN_PATH"
 else
-    info "Р вЂ”Р В°Р С–РЎР‚РЎС“Р В·Р С”Р В° Р С—Р С•РЎРѓР В»Р ВµР Т‘Р Р…Р ВµР С–Р С• РЎР‚Р ВµР В»Р С‘Р В·Р В° tachyon-core..."
+    info "Р—Р°РіСЂСѓР·РєР° РїРѕСЃР»РµРґРЅРµРіРѕ СЂРµР»РёР·Р° tachyon-core..."
     case "$(uname -m)" in
         aarch64|arm64) CORE_ARCH="aarch64"; CORE_ALT="" ;;
         armv7*)        CORE_ARCH="armv7"; CORE_ALT="" ;;
@@ -210,15 +210,15 @@ else
         fi
         rm -f "$TMPCORE"
         chmod +x "$CORE_BIN_PATH"
-        ok "tachyon-core Р В·Р В°Р С–РЎР‚РЎС“Р В¶Р ВµР Р…"
+        ok "tachyon-core Р·Р°РіСЂСѓР¶РµРЅ"
     else
-        warn "Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ РЎРѓР С”Р В°РЎвЂЎР В°РЎвЂљРЎРЉ tachyon-core Р В°Р Р†РЎвЂљР С•Р СР В°РЎвЂљР С‘РЎвЂЎР ВµРЎРѓР С”Р С‘; Р С—Р С•Р СР ВµРЎРѓРЎвЂљР С‘РЎвЂљР Вµ Р ВµР С–Р С• Р Р† $CORE_BIN_PATH"
+        warn "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєР°С‡Р°С‚СЊ tachyon-core Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё; РїРѕРјРµСЃС‚РёС‚Рµ РµРіРѕ РІ $CORE_BIN_PATH"
     fi
 fi
 
-# РІвЂќР‚РІвЂќР‚ 6. Р вЂњР ВµР Р…Р ВµРЎР‚Р В°РЎвЂ Р С‘РЎРЏ TLS-РЎРѓР ВµРЎР‚РЎвЂљР С‘РЎвЂћР С‘Р С”Р В°РЎвЂљР В° Р Т‘Р В»РЎРЏ QUIC/TLS Р С—РЎР‚Р С•РЎвЂљР С•Р С”Р С•Р В»Р С•Р Р† (Hysteria2, TUIC, Trojan, AnyTLS) РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 6. Р“РµРЅРµСЂР°С†РёСЏ TLS-СЃРµСЂС‚РёС„РёРєР°С‚Р° РґР»СЏ QUIC/TLS РїСЂРѕС‚РѕРєРѕР»РѕРІ (Hysteria2, TUIC, Trojan, AnyTLS) в”Ђв”Ђ
 if [[ ! -f "$DATA_DIR/cert.pem" || ! -f "$DATA_DIR/key.pem" ]]; then
-    info "Р вЂњР ВµР Р…Р ВµРЎР‚Р В°РЎвЂ Р С‘РЎРЏ ECDSA P-256 TLS-РЎРѓР ВµРЎР‚РЎвЂљР С‘РЎвЂћР С‘Р С”Р В°РЎвЂљР В° ($DATA_DIR/cert.pem)..."
+    info "Р“РµРЅРµСЂР°С†РёСЏ ECDSA P-256 TLS-СЃРµСЂС‚РёС„РёРєР°С‚Р° ($DATA_DIR/cert.pem)..."
     openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
         -days 3650 -nodes \
         -keyout "$DATA_DIR/key.pem" \
@@ -226,10 +226,10 @@ if [[ ! -f "$DATA_DIR/cert.pem" || ! -f "$DATA_DIR/key.pem" ]]; then
         -subj "/CN=www.bing.com" >/dev/null 2>&1
     chmod 600 "$DATA_DIR/key.pem"
     chmod 644 "$DATA_DIR/cert.pem"
-    ok "TLS-РЎРѓР ВµРЎР‚РЎвЂљР С‘РЎвЂћР С‘Р С”Р В°РЎвЂљ РЎРѓР С–Р ВµР Р…Р ВµРЎР‚Р С‘РЎР‚Р С•Р Р†Р В°Р Р…"
+    ok "TLS-СЃРµСЂС‚РёС„РёРєР°С‚ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅ"
 fi
 
-# РІвЂќР‚РІвЂќР‚ 7. Р РЋР С•Р В·Р Т‘Р В°Р Р…Р С‘Р Вµ Р С‘ Р В·Р В°Р С—РЎС“РЎРѓР С” РЎРѓР В»РЎС“Р В¶Р В±РЎвЂ№ systemd РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 7. РЎРѕР·РґР°РЅРёРµ Рё Р·Р°РїСѓСЃРє СЃР»СѓР¶Р±С‹ systemd в”Ђв”Ђ
 cat > "/etc/systemd/system/${SERVICE_NAME}.service" <<EOF
 [Unit]
 Description=Tachyon-UI Control Panel & Core Manager
@@ -253,7 +253,7 @@ if [[ "$TACHYON_GRANT_UI" == "1" ]]; then
     sed -i '/^Environment=RUST_LOG=info$/a Environment=TACHYON_GRANT_UI=1' "/etc/systemd/system/${SERVICE_NAME}.service"
 fi
 
-# РІвЂќР‚РІвЂќР‚ 8. Р СџР ВµРЎР‚Р Р†Р С‘РЎвЂЎР Р…Р В°РЎРЏ Р Р…Р В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р В° Р С—Р В°РЎР‚Р С•Р В»РЎРЏ, Р Р†Р Р…Р ВµРЎв‚¬Р Р…Р ВµР С–Р С• IP Р С‘ Р В·Р В°Р С—РЎС“РЎРѓР С” РЎРѓР В»РЎС“Р В¶Р В±РЎвЂ№ РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 8. РџРµСЂРІРёС‡РЅР°СЏ РЅР°СЃС‚СЂРѕР№РєР° РїР°СЂРѕР»СЏ, РІРЅРµС€РЅРµРіРѕ IP Рё Р·Р°РїСѓСЃРє СЃР»СѓР¶Р±С‹ в”Ђв”Ђ
 if [[ "$IS_FRESH_INSTALL" -eq 1 ]]; then
     TACHYON_ADMIN_USER="admin" \
     TACHYON_ADMIN_PASS="$ADMIN_PASS" \
@@ -262,8 +262,8 @@ if [[ "$IS_FRESH_INSTALL" -eq 1 ]]; then
     TACHYON_CORE_BIN="$CORE_BIN_PATH" \
     TACHYON_SERVER_COUNTRY="$SERVER_COUNTRY" \
     "$BIN_PATH" --reset-creds "$DATA_DIR" \
-        && ok "Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р… Р С—Р В°РЎР‚Р С•Р В»РЎРЉ Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р В°РЎвЂљР С•РЎР‚Р В° Р С‘ Р Р†Р Р…Р ВµРЎв‚¬Р Р…Р С‘Р в„– IP ($PUBLIC_IP)" \
-        || warn "Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ Р С—РЎР‚Р С‘Р СР ВµР Р…Р С‘РЎвЂљРЎРЉ Р С—Р ВµРЎР‚Р Р†Р С‘РЎвЂЎР Р…РЎвЂ№Р Вµ Р Р…Р В°РЎРѓРЎвЂљРЎР‚Р С•Р в„–Р С”Р С‘ РЎвЂЎР ВµРЎР‚Р ВµР В· --reset-creds"
+        && ok "РЈСЃС‚Р°РЅРѕРІР»РµРЅ РїР°СЂРѕР»СЊ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° Рё РІРЅРµС€РЅРёР№ IP ($PUBLIC_IP)" \
+        || warn "РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРёРјРµРЅРёС‚СЊ РїРµСЂРІРёС‡РЅС‹Рµ РЅР°СЃС‚СЂРѕР№РєРё С‡РµСЂРµР· --reset-creds"
 fi
 
 if command -v nginx >/dev/null 2>&1; then
@@ -290,10 +290,10 @@ fi
 
 systemctl daemon-reload
 systemctl enable "${SERVICE_NAME}" >/dev/null 2>&1
-info "Р вЂ”Р В°Р С—РЎС“РЎРѓР С” РЎРѓР В»РЎС“Р В¶Р В±РЎвЂ№ ${SERVICE_NAME}..."
+info "Р—Р°РїСѓСЃРє СЃР»СѓР¶Р±С‹ ${SERVICE_NAME}..."
 systemctl start "${SERVICE_NAME}"
 
-# Р вЂ“Р Т‘РЎвЂР С Р С–Р С•РЎвЂљР С•Р Р†Р Р…Р С•РЎРѓРЎвЂљР С‘ HTTP-РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р В° Р С—Р В°Р Р…Р ВµР В»Р С‘
+# Р–РґС‘Рј РіРѕС‚РѕРІРЅРѕСЃС‚Рё HTTP-СЃРµСЂРІРµСЂР° РїР°РЅРµР»Рё
 PANEL_READY=0
 PANEL_LOCAL_HOST="127.0.0.1"
 for _ in {1..15}; do
@@ -319,17 +319,17 @@ if [[ "$IS_FRESH_INSTALL" -eq 1 && "$PANEL_READY" -eq 1 ]]; then
         curl -s -g "http://${PANEL_LOCAL_HOST}:${PANEL_PORT}/api/core/apply" \
             -X POST \
             -H "Cookie: sid=$TOKEN" >/dev/null || true
-        ok "Р СџРЎР‚Р С•Р Р†Р ВµРЎР‚Р С”Р В° Р Р†РЎвЂ¦Р С•Р Т‘Р В° РЎРѓ Р Р…Р С•Р Р†РЎвЂ№Р С Р С—Р В°РЎР‚Р С•Р В»Р ВµР С Р С—РЎР‚Р С•Р в„–Р Т‘Р ВµР Р…Р В°"
+        ok "РџСЂРѕРІРµСЂРєР° РІС…РѕРґР° СЃ РЅРѕРІС‹Рј РїР°СЂРѕР»РµРј РїСЂРѕР№РґРµРЅР°"
     else
-        warn "Р С’Р Р†РЎвЂљР С•Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚Р С”Р В° Р Р†РЎвЂ¦Р С•Р Т‘Р В° /api/login Р Р…Р Вµ Р Р†Р ВµРЎР‚Р Р…РЎС“Р В»Р В° РЎвЂљР С•Р С”Р ВµР Р…; Р С—РЎР‚Р С‘ Р Р…Р ВµР С•Р В±РЎвЂ¦Р С•Р Т‘Р С‘Р СР С•РЎРѓРЎвЂљР С‘ Р Р†РЎвЂ№Р С—Р С•Р В»Р Р…Р С‘РЎвЂљР Вµ: tachyon-panel reset-pass"
+        warn "РђРІС‚РѕРїСЂРѕРІРµСЂРєР° РІС…РѕРґР° /api/login РЅРµ РІРµСЂРЅСѓР»Р° С‚РѕРєРµРЅ; РїСЂРё РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё РІС‹РїРѕР»РЅРёС‚Рµ: tachyon-panel reset-pass"
     fi
 fi
 
-# РІвЂќР‚РІвЂќР‚ 9. Р С’Р Р†РЎвЂљР С•Р СР В°РЎвЂљР С‘РЎвЂЎР ВµРЎРѓР С”Р С•Р Вµ Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљР С‘Р Вµ Р Р†РЎРѓР ВµРЎвЂ¦ Р С—Р С•РЎР‚РЎвЂљР С•Р Р† Р Р† Р СР ВµР В¶РЎРѓР ВµРЎвЂљР ВµР Р†Р С•Р С РЎРЊР С”РЎР‚Р В°Р Р…Р Вµ (UFW / firewalld / nftables / iptables) РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 9. РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРµ РѕС‚РєСЂС‹С‚РёРµ РІСЃРµС… РїРѕСЂС‚РѕРІ РІ РјРµР¶СЃРµС‚РµРІРѕРј СЌРєСЂР°РЅРµ (UFW / firewalld / nftables / iptables) в”Ђв”Ђ
 OPEN_WEB_PORTS="${OPEN_WEB_PORTS:-0}"
-info "Р С›РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљР С‘Р Вµ Р С—Р С•РЎР‚РЎвЂљР С•Р Р† Р С—Р В°Р Р…Р ВµР В»Р С‘ (${PANEL_PORT}/tcp) Р С‘ Р Р†РЎРѓР ВµРЎвЂ¦ Р С—РЎР‚Р С•РЎвЂљР С•Р С”Р С•Р В»Р С•Р Р† (8441-8472/tcp+udp)..."
+info "РћС‚РєСЂС‹С‚РёРµ РїРѕСЂС‚РѕРІ РїР°РЅРµР»Рё (${PANEL_PORT}/tcp) Рё РІСЃРµС… РїСЂРѕС‚РѕРєРѕР»РѕРІ (8441-8472/tcp+udp)..."
 
-# Р ВР В·Р Р†Р В»Р ВµР С”Р В°Р ВµР С Р Р†РЎРѓР Вµ Р Р…Р В°РЎРѓРЎвЂљРЎР‚Р С•Р ВµР Р…Р Р…РЎвЂ№Р Вµ Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ Р С‘Р Р…Р В±Р В°РЎС“Р Р…Р Т‘Р С•Р Р† Р С‘ Р С•Р С—РЎвЂ Р С‘Р С•Р Р…Р В°Р В»РЎРЉР Р…РЎвЂ№Р Вµ web-Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ (80/443) Р С‘Р В· tachyon-ui.yaml / tachyon-ui.json
+# РР·РІР»РµРєР°РµРј РІСЃРµ РЅР°СЃС‚СЂРѕРµРЅРЅС‹Рµ РїРѕСЂС‚С‹ РёРЅР±Р°СѓРЅРґРѕРІ Рё РѕРїС†РёРѕРЅР°Р»СЊРЅС‹Рµ web-РїРѕСЂС‚С‹ (80/443) РёР· tachyon-ui.yaml / tachyon-ui.json
 resolve_panel_cfg_file() {
     if [[ -f "$DATA_DIR/tachyon-ui.yaml" ]]; then
         echo "$DATA_DIR/tachyon-ui.yaml"
@@ -481,8 +481,8 @@ open_firewall_ports() {
             for wp in ${WEB_PORTS[@]+"${WEB_PORTS[@]}"}; do
                 ufw allow "${wp}/tcp" comment "Tachyon Web HTTP/HTTPS" >/dev/null 2>&1 || true
             done
-            ok "UFW: Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ ${PANEL_PORT}/tcp Р С‘ 8441:8472 (TCP/UDP) Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№"
-            [[ ${#WEB_PORTS[@]} -gt 0 ]] && ok "UFW: web-Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ (${WEB_PORTS[*]})/tcp Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№"
+            ok "UFW: РїРѕСЂС‚С‹ ${PANEL_PORT}/tcp Рё 8441:8472 (TCP/UDP) РѕС‚РєСЂС‹С‚С‹"
+            [[ ${#WEB_PORTS[@]} -gt 0 ]] && ok "UFW: web-РїРѕСЂС‚С‹ (${WEB_PORTS[*]})/tcp РѕС‚РєСЂС‹С‚С‹"
         fi
     fi
 
@@ -502,8 +502,8 @@ open_firewall_ports() {
                 firewall-cmd --permanent --add-port="${wp}/tcp" >/dev/null 2>&1 || true
             done
             firewall-cmd --reload >/dev/null 2>&1 || true
-            ok "firewalld: Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ ${PANEL_PORT}/tcp Р С‘ 8441-8472 (TCP/UDP) Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№"
-            [[ ${#WEB_PORTS[@]} -gt 0 ]] && ok "firewalld: web-Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ (${WEB_PORTS[*]})/tcp Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№"
+            ok "firewalld: РїРѕСЂС‚С‹ ${PANEL_PORT}/tcp Рё 8441-8472 (TCP/UDP) РѕС‚РєСЂС‹С‚С‹"
+            [[ ${#WEB_PORTS[@]} -gt 0 ]] && ok "firewalld: web-РїРѕСЂС‚С‹ (${WEB_PORTS[*]})/tcp РѕС‚РєСЂС‹С‚С‹"
         fi
     fi
 
@@ -532,7 +532,7 @@ open_firewall_ports() {
         elif [[ -d /etc/iptables ]]; then
             iptables-save > /etc/iptables/rules.v4 2>/dev/null || true
         fi
-        ok "iptables: Р С—РЎР‚Р В°Р Р†Р С‘Р В»Р В° РЎР‚Р В°Р В·РЎР‚Р ВµРЎв‚¬Р ВµР Р…Р С‘Р в„– Р Т‘Р В»РЎРЏ ${PANEL_PORT}/tcp Р С‘ 8441:8472 (TCP/UDP) Р Т‘Р С•Р В±Р В°Р Р†Р В»Р ВµР Р…РЎвЂ№"
+        ok "iptables: РїСЂР°РІРёР»Р° СЂР°Р·СЂРµС€РµРЅРёР№ РґР»СЏ ${PANEL_PORT}/tcp Рё 8441:8472 (TCP/UDP) РґРѕР±Р°РІР»РµРЅС‹"
     fi
 
     if command -v ip6tables >/dev/null 2>&1; then
@@ -551,7 +551,7 @@ open_firewall_ports() {
 
 open_firewall_ports
 
-# РІвЂќР‚РІвЂќР‚ 10. Р Р€РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р В° CLI-РЎС“РЎвЂљР С‘Р В»Р С‘РЎвЂљРЎвЂ№ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ `tachyon-panel` РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 10. РЈСЃС‚Р°РЅРѕРІРєР° CLI-СѓС‚РёР»РёС‚С‹ СѓРїСЂР°РІР»РµРЅРёСЏ `tachyon-panel` в”Ђв”Ђ
 cat > /usr/local/bin/tachyon-panel <<'EOFCLI'
 #!/bin/bash
 INSTALL_DIR="/opt/tachyon-ui"
@@ -729,7 +729,7 @@ open_web_ports() {
     elif [[ -d /etc/iptables ]]; then
         iptables-save > /etc/iptables/rules.v4 2>/dev/null || true
     fi
-    echo -e "${GREEN}[+] Web-Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ ${p_http}/tcp Р С‘ ${p_https}/tcp Р С—РЎР‚Р С•Р Р†Р ВµРЎР‚Р ВµР Р…РЎвЂ№/Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№ Р Р† Р СР ВµР В¶РЎРѓР ВµРЎвЂљР ВµР Р†Р С•Р С РЎРЊР С”РЎР‚Р В°Р Р…Р Вµ.${NC}"
+    echo -e "${GREEN}[+] Web-РїРѕСЂС‚С‹ ${p_http}/tcp Рё ${p_https}/tcp РїСЂРѕРІРµСЂРµРЅС‹/РѕС‚РєСЂС‹С‚С‹ РІ РјРµР¶СЃРµС‚РµРІРѕРј СЌРєСЂР°РЅРµ.${NC}"
 }
 
 show_info() {
@@ -748,60 +748,60 @@ show_info() {
     display_host="${domain:-$host}"
     panel_url=$(build_panel_url "$display_host" "$port" "$tls_mode" "$https_port" "$base_path")
     sub_url=$(build_panel_url "$display_host" "$port" "$tls_mode" "$https_port" "/sub/tachyon-all")
-    base_lbl="${base_path:-"(Р С”Р С•РЎР‚Р ВµР Р…РЎРЉ /)"}"
+    base_lbl="${base_path:-"(РєРѕСЂРµРЅСЊ /)"}"
 
     echo ""
-    echo -e "${CYAN}РІвЂќР‚РІвЂќР‚РІвЂќР‚ Tachyon-UI & Core РІР‚вЂќ Р ВР Р…РЎвЂћР С•РЎР‚Р СР В°РЎвЂ Р С‘РЎРЏ РІвЂќР‚РІвЂќР‚РІвЂќР‚${NC}"
-    echo -e "  Р РЋРЎвЂљР В°РЎвЂљРЎС“РЎРѓ РЎРѓР В»РЎС“Р В¶Р В±РЎвЂ№:     $(systemctl is-active $SERVICE_NAME 2>/dev/null)"
-    echo -e "  Р СџР В°Р Р…Р ВµР В»РЎРЉ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ: ${GREEN}${panel_url}${NC}"
+    echo -e "${CYAN}в”Ђв”Ђв”Ђ Tachyon-UI & Core вЂ” РРЅС„РѕСЂРјР°С†РёСЏ в”Ђв”Ђв”Ђ${NC}"
+    echo -e "  РЎС‚Р°С‚СѓСЃ СЃР»СѓР¶Р±С‹:     $(systemctl is-active $SERVICE_NAME 2>/dev/null)"
+    echo -e "  РџР°РЅРµР»СЊ СѓРїСЂР°РІР»РµРЅРёСЏ: ${GREEN}${panel_url}${NC}"
     if [[ "$tls_mode" == "auto" && "$https_port" -eq 0 ]]; then
         echo -e "  HTTPS (auto TLS):  ${GREEN}https://${display_host}:${port}$(format_base_url_path "$base_path")${NC}"
     fi
-    echo -e "  Р С™Р В»Р С‘Р ВµР Р…РЎвЂљРЎРѓР С”Р С‘Р в„– Р С—Р С•РЎР‚РЎвЂљР В°Р В»: ${GREEN}${sub_url}${NC}"
-    echo -e "  Р вЂєР С•Р С–Р С‘Р Р… Р В°Р Т‘Р СР С‘Р Р…Р В°:      ${CYAN}${user}${NC}"
+    echo -e "  РљР»РёРµРЅС‚СЃРєРёР№ РїРѕСЂС‚Р°Р»: ${GREEN}${sub_url}${NC}"
+    echo -e "  Р›РѕРіРёРЅ Р°РґРјРёРЅР°:      ${CYAN}${user}${NC}"
     echo -e "  web_tls_mode:      ${CYAN}${tls_mode}${NC}"
     echo -e "  listen_port:       ${CYAN}${port}${NC}"
     echo -e "  web_http_port:     ${CYAN}${http_port}${NC}"
     echo -e "  web_https_port:    ${CYAN}${https_port}${NC}"
-    echo -e "  web_domain:        ${CYAN}${domain:-"(Р Р…Р Вµ Р В·Р В°Р Т‘Р В°Р Р…)"}${NC}"
+    echo -e "  web_domain:        ${CYAN}${domain:-"(РЅРµ Р·Р°РґР°РЅ)"}${NC}"
     echo -e "  web_base_path:     ${CYAN}${base_lbl}${NC}"
-    echo -e "  site_mode:         ${CYAN}${site_mode:-"(Р С—Р С• РЎС“Р СР С•Р В»РЎвЂЎР В°Р Р…Р С‘РЎР‹)"}${NC}"
-    echo -e "  Р С™Р С•Р Р…РЎвЂћР С‘Р С–РЎС“РЎР‚Р В°РЎвЂ Р С‘РЎРЏ:      ${CFG_FILE}"
+    echo -e "  site_mode:         ${CYAN}${site_mode:-"(РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ)"}${NC}"
+    echo -e "  РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ:      ${CFG_FILE}"
     echo ""
 }
 
 reset_creds() {
-    read -rp "Р СњР С•Р Р†РЎвЂ№Р в„– Р В»Р С•Р С–Р С‘Р Р… Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р В°РЎвЂљР С•РЎР‚Р В° [admin]: " new_user
+    read -rp "РќРѕРІС‹Р№ Р»РѕРіРёРЅ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° [admin]: " new_user
     new_user="${new_user:-admin}"
-    read -rp "Р СњР С•Р Р†РЎвЂ№Р в„– Р С—Р В°РЎР‚Р С•Р В»РЎРЉ Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р В°РЎвЂљР С•РЎР‚Р В°: " new_pass
+    read -rp "РќРѕРІС‹Р№ РїР°СЂРѕР»СЊ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°: " new_pass
     if [[ -z "$new_pass" ]]; then
-        echo -e "${RED}Р СџР В°РЎР‚Р С•Р В»РЎРЉ Р Р…Р Вµ Р СР С•Р В¶Р ВµРЎвЂљ Р В±РЎвЂ№РЎвЂљРЎРЉ Р С—РЎС“РЎРѓРЎвЂљРЎвЂ№Р С.${NC}"
+        echo -e "${RED}РџР°СЂРѕР»СЊ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.${NC}"
         return 1
     fi
     systemctl stop "$SERVICE_NAME" 2>/dev/null || true
     if TACHYON_ADMIN_USER="$new_user" TACHYON_ADMIN_PASS="$new_pass" \
         "$INSTALL_DIR/tachyon-ui" --reset-creds "$DATA_DIR"; then
         systemctl start "$SERVICE_NAME"
-        echo -e "${GREEN}[+] Р Р€РЎвЂЎРЎвЂРЎвЂљР Р…РЎвЂ№Р Вµ Р Т‘Р В°Р Р…Р Р…РЎвЂ№Р Вµ Р С•Р В±Р Р…Р С•Р Р†Р В»Р ВµР Р…РЎвЂ№: Р В»Р С•Р С–Р С‘Р Р…=${new_user}${NC}"
+        echo -e "${GREEN}[+] РЈС‡С‘С‚РЅС‹Рµ РґР°РЅРЅС‹Рµ РѕР±РЅРѕРІР»РµРЅС‹: Р»РѕРіРёРЅ=${new_user}${NC}"
     else
         systemctl start "$SERVICE_NAME" 2>/dev/null || true
-        echo -e "${RED}[x] Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ Р С•Р В±Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ РЎС“РЎвЂЎРЎвЂРЎвЂљР Р…РЎвЂ№Р Вµ Р Т‘Р В°Р Р…Р Р…РЎвЂ№Р Вµ.${NC}"
+        echo -e "${RED}[x] РќРµ СѓРґР°Р»РѕСЃСЊ РѕР±РЅРѕРІРёС‚СЊ СѓС‡С‘С‚РЅС‹Рµ РґР°РЅРЅС‹Рµ.${NC}"
         return 1
     fi
 }
 
 reset_web_path() {
     if [[ ! -f "$CFG_FILE" ]]; then
-        echo -e "${RED}[x] Р В¤Р В°Р в„–Р В» Р С”Р С•Р Р…РЎвЂћР С‘Р С–РЎС“РЎР‚Р В°РЎвЂ Р С‘Р С‘ Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р…: ${CFG_FILE}${NC}"
+        echo -e "${RED}[x] Р¤Р°Р№Р» РєРѕРЅС„РёРіСѓСЂР°С†РёРё РЅРµ РЅР°Р№РґРµРЅ: ${CFG_FILE}${NC}"
         return 1
     fi
     local backup_file
     backup_file="${CFG_FILE}.bak.$(date +%Y%m%d_%H%M%S)"
     cp -f "$CFG_FILE" "$backup_file" || {
-        echo -e "${RED}[x] Р СњР Вµ РЎС“Р Т‘Р В°Р В»Р С•РЎРѓРЎРЉ РЎРѓР С•Р В·Р Т‘Р В°РЎвЂљРЎРЉ Р В±РЎРЊР С”Р В°Р С— ${backup_file}${NC}"
+        echo -e "${RED}[x] РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ Р±СЌРєР°Рї ${backup_file}${NC}"
         return 1
     }
-    echo -e "${CYAN}[*] Р РЋР С•Р В·Р Т‘Р В°Р Р… Р В±РЎРЊР С”Р В°Р С— Р С”Р С•Р Р…РЎвЂћР С‘Р С–РЎС“РЎР‚Р В°РЎвЂ Р С‘Р С‘: ${backup_file}${NC}"
+    echo -e "${CYAN}[*] РЎРѕР·РґР°РЅ Р±СЌРєР°Рї РєРѕРЅС„РёРіСѓСЂР°С†РёРё: ${backup_file}${NC}"
 
     systemctl stop "$SERVICE_NAME" 2>/dev/null || true
 
@@ -881,7 +881,7 @@ with open(tmp, "w", encoding="utf-8") as f:
     fi
 
     if [[ "$updated" -ne 1 ]]; then
-        echo -e "${RED}[x] Р С›РЎв‚¬Р С‘Р В±Р С”Р В° Р С•Р В±Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ web_base_path Р Р† ${CFG_FILE}${NC}"
+        echo -e "${RED}[x] РћС€РёР±РєР° РѕР±РЅРѕРІР»РµРЅРёСЏ web_base_path РІ ${CFG_FILE}${NC}"
         systemctl start "$SERVICE_NAME" 2>/dev/null || true
         return 1
     fi
@@ -895,12 +895,12 @@ with open(tmp, "w", encoding="utf-8") as f:
     domain=$(get_setting_str "web_domain" "")
     display_host="${domain:-$host}"
     access_url=$(build_panel_url "$display_host" "$port" "$tls_mode" "$https_port" "")
-    echo -e "${GREEN}[+] settings.web_base_path, web_domain_only Р С‘ web_tls_mode РЎРѓР В±РЎР‚Р С•РЎв‚¬Р ВµР Р…РЎвЂ№, РЎРѓР В»РЎС“Р В¶Р В±Р В° Р С—Р ВµРЎР‚Р ВµР В·Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…Р В°.${NC}"
-    echo -e "  Р С’Р Т‘РЎР‚Р ВµРЎРѓ Р Т‘Р С•РЎРѓРЎвЂљРЎС“Р С—Р В°: ${GREEN}${access_url}${NC}"
+    echo -e "${GREEN}[+] settings.web_base_path, web_domain_only Рё web_tls_mode СЃР±СЂРѕС€РµРЅС‹, СЃР»СѓР¶Р±Р° РїРµСЂРµР·Р°РїСѓС‰РµРЅР°.${NC}"
+    echo -e "  РђРґСЂРµСЃ РґРѕСЃС‚СѓРїР°: ${GREEN}${access_url}${NC}"
 }
 
 change_port() {
-    read -rp "Р СњР С•Р Р†РЎвЂ№Р в„– Р С—Р С•РЎР‚РЎвЂљ Р С—Р В°Р Р…Р ВµР В»Р С‘ [2053]: " new_port
+    read -rp "РќРѕРІС‹Р№ РїРѕСЂС‚ РїР°РЅРµР»Рё [2053]: " new_port
     new_port="${new_port:-2053}"
     systemctl stop "$SERVICE_NAME" 2>/dev/null || true
     if [[ -f "$CFG_FILE" ]]; then
@@ -908,18 +908,18 @@ change_port() {
     fi
     open_fw_tcp_port "${new_port}"
     systemctl start "$SERVICE_NAME"
-    echo -e "${GREEN}[+] Р СџР С•РЎР‚РЎвЂљ Р С—Р В°Р Р…Р ВµР В»Р С‘ Р С‘Р В·Р СР ВµР Р…РЎвЂР Р… Р Р…Р В° ${new_port} Р С‘ Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљ Р Р† РЎвЂћР В°Р ВµРЎР‚Р Р†Р С•Р В»Р Вµ.${NC}"
+    echo -e "${GREEN}[+] РџРѕСЂС‚ РїР°РЅРµР»Рё РёР·РјРµРЅС‘РЅ РЅР° ${new_port} Рё РѕС‚РєСЂС‹С‚ РІ С„Р°РµСЂРІРѕР»Рµ.${NC}"
 }
 
 update_panel() {
-    echo -e "${CYAN}[*] Р С›Р В±Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С‘Р Вµ Tachyon-UI Р Т‘Р С• Р С—Р С•РЎРѓР В»Р ВµР Т‘Р Р…Р ВµР С–Р С• РЎР‚Р ВµР В»Р С‘Р В·Р В° Р Р…Р В° GitHub...${NC}"
+    echo -e "${CYAN}[*] РћР±РЅРѕРІР»РµРЅРёРµ Tachyon-UI РґРѕ РїРѕСЃР»РµРґРЅРµРіРѕ СЂРµР»РёР·Р° РЅР° GitHub...${NC}"
     local ui_arch url tmpdir bin_found
     case "$(uname -m)" in
         aarch64|arm64) ui_arch="arm64" ;;
         *)             ui_arch="amd64" ;;
     esac
     url="https://github.com/Dushnilin/tachyon-ui/releases/latest/download/tachyon-ui-linux-${ui_arch}.tar.gz"
-    echo -e "${CYAN}[*] Р РЋР С”Р В°РЎвЂЎР С‘Р Р†Р В°Р Р…Р С‘Р Вµ ${url}...${NC}"
+    echo -e "${CYAN}[*] РЎРєР°С‡РёРІР°РЅРёРµ ${url}...${NC}"
     tmpdir=$(mktemp -d)
     if curl -fsSL "$url" -o "$tmpdir/ui.tar.gz" && { tar --no-same-owner --no-same-permissions -xzf "$tmpdir/ui.tar.gz" -C "$tmpdir" 2>/dev/null || tar -oxzf "$tmpdir/ui.tar.gz" -C "$tmpdir"; }; then
         bin_found=$(find "$tmpdir" -type f -name "tachyon-ui" | head -1)
@@ -928,18 +928,18 @@ update_panel() {
             cp -f "$bin_found" "$BIN_PATH"
             chmod 0755 "$BIN_PATH"
             systemctl start "$SERVICE_NAME"
-            echo -e "${GREEN}[+] Р СџР В°Р Р…Р ВµР В»РЎРЉ Tachyon-UI РЎС“РЎРѓР С—Р ВµРЎв‚¬Р Р…Р С• Р С•Р В±Р Р…Р С•Р Р†Р В»Р ВµР Р…Р В° Р С‘ Р С—Р ВµРЎР‚Р ВµР В·Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…Р В°!${NC}"
+            echo -e "${GREEN}[+] РџР°РЅРµР»СЊ Tachyon-UI СѓСЃРїРµС€РЅРѕ РѕР±РЅРѕРІР»РµРЅР° Рё РїРµСЂРµР·Р°РїСѓС‰РµРЅР°!${NC}"
         else
-            echo -e "${RED}[x] Р вЂР С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» tachyon-ui Р Р…Р Вµ Р Р…Р В°Р в„–Р Т‘Р ВµР Р… Р Р† Р В°РЎР‚РЎвЂ¦Р С‘Р Р†Р Вµ${NC}"
+            echo -e "${RED}[x] Р‘РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» tachyon-ui РЅРµ РЅР°Р№РґРµРЅ РІ Р°СЂС…РёРІРµ${NC}"
         fi
     else
-        echo -e "${RED}[x] Р С›РЎв‚¬Р С‘Р В±Р С”Р В° РЎРѓР С”Р В°РЎвЂЎР С‘Р Р†Р В°Р Р…Р С‘РЎРЏ ${url}${NC}"
+        echo -e "${RED}[x] РћС€РёР±РєР° СЃРєР°С‡РёРІР°РЅРёСЏ ${url}${NC}"
     fi
     rm -rf "$tmpdir"
 }
 
 update_core() {
-    echo -e "${CYAN}[*] Р СџР С•Р С‘РЎРѓР С” Р С—Р С•РЎРѓР В»Р ВµР Т‘Р Р…Р ВµР С–Р С• РЎР‚Р ВµР В»Р С‘Р В·Р В° Dushnilin/tachyon-core Р Р…Р В° GitHub...${NC}"
+    echo -e "${CYAN}[*] РџРѕРёСЃРє РїРѕСЃР»РµРґРЅРµРіРѕ СЂРµР»РёР·Р° Dushnilin/tachyon-core РЅР° GitHub...${NC}"
     local tag arch_part alt_arch="" url tmpdir
     tag=$(curl -fsSLI --max-time 8 -o /dev/null -w '%{url_effective}' "https://github.com/Dushnilin/tachyon-core/releases/latest" | awk -F/ '{print $NF}')
     [[ -z "$tag" || "$tag" == "latest" ]] && tag="v0.4.0"
@@ -950,11 +950,11 @@ update_core() {
         *)             arch_part="x86_64"; alt_arch="linux-amd64" ;;
     esac
     url="https://github.com/Dushnilin/tachyon-core/releases/download/${tag}/tachyon-core-${arch_part}-${tag}.tar.gz"
-    echo -e "${CYAN}[*] Р РЋР С”Р В°РЎвЂЎР С‘Р Р†Р В°Р Р…Р С‘Р Вµ ${url}...${NC}"
+    echo -e "${CYAN}[*] РЎРєР°С‡РёРІР°РЅРёРµ ${url}...${NC}"
     tmpdir=$(mktemp -d)
     if ! curl -fsSL "$url" -o "$tmpdir/core.tar.gz" && [[ -n "$alt_arch" ]]; then
         url="https://github.com/Dushnilin/tachyon-core/releases/download/${tag}/tachyon-core-${alt_arch}-${tag}.tar.gz"
-        echo -e "${CYAN}[*] Р СџРЎР‚Р С•Р В±РЎС“Р ВµР С Р В·Р В°Р С—Р В°РЎРѓР Р…Р С•Р в„– Р В°РЎР‚РЎвЂ¦Р С‘Р Р† ${url}...${NC}"
+        echo -e "${CYAN}[*] РџСЂРѕР±СѓРµРј Р·Р°РїР°СЃРЅРѕР№ Р°СЂС…РёРІ ${url}...${NC}"
         curl -fsSL "$url" -o "$tmpdir/core.tar.gz" || true
     fi
     if [[ -s "$tmpdir/core.tar.gz" ]] && { tar --no-same-owner --no-same-permissions -xzf "$tmpdir/core.tar.gz" -C "$tmpdir" 2>/dev/null || tar -oxzf "$tmpdir/core.tar.gz" -C "$tmpdir"; }; then
@@ -966,19 +966,19 @@ update_core() {
             cp -f "$bin_found" "$DATA_DIR/bin/tachyon-core"
             chmod 0755 "$DATA_DIR/bin/tachyon-core"
             systemctl start "$SERVICE_NAME"
-            echo -e "${GREEN}[+] Р вЂќР Р†Р С‘Р В¶Р С•Р С” tachyon-core РЎС“РЎРѓР С—Р ВµРЎв‚¬Р Р…Р С• Р С•Р В±Р Р…Р С•Р Р†Р В»РЎвЂР Р… Р Т‘Р С• ${tag} Р С‘ Р С—Р ВµРЎР‚Р ВµР В·Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…!${NC}"
+            echo -e "${GREEN}[+] Р”РІРёР¶РѕРє tachyon-core СѓСЃРїРµС€РЅРѕ РѕР±РЅРѕРІР»С‘РЅ РґРѕ ${tag} Рё РїРµСЂРµР·Р°РїСѓС‰РµРЅ!${NC}"
         fi
     else
-        echo -e "${RED}[x] Р С›РЎв‚¬Р С‘Р В±Р С”Р В° РЎРѓР С”Р В°РЎвЂЎР С‘Р Р†Р В°Р Р…Р С‘РЎРЏ РЎР‚Р ВµР В»Р С‘Р В·Р В° ${tag}${NC}"
+        echo -e "${RED}[x] РћС€РёР±РєР° СЃРєР°С‡РёРІР°РЅРёСЏ СЂРµР»РёР·Р° ${tag}${NC}"
     fi
     rm -rf "$tmpdir"
 }
 
 case "${1:-}" in
     status)         systemctl status "$SERVICE_NAME" --no-pager ;;
-    start)          systemctl start "$SERVICE_NAME" && echo -e "${GREEN}[+] Р вЂ”Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…Р С•${NC}" ;;
-    stop)           systemctl stop "$SERVICE_NAME" && echo -e "${YELLOW}[!] Р С›РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С•${NC}" ;;
-    restart)        systemctl restart "$SERVICE_NAME" && echo -e "${GREEN}[+] Р СџР ВµРЎР‚Р ВµР В·Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…Р С•${NC}" ;;
+    start)          systemctl start "$SERVICE_NAME" && echo -e "${GREEN}[+] Р—Р°РїСѓС‰РµРЅРѕ${NC}" ;;
+    stop)           systemctl stop "$SERVICE_NAME" && echo -e "${YELLOW}[!] РћСЃС‚Р°РЅРѕРІР»РµРЅРѕ${NC}" ;;
+    restart)        systemctl restart "$SERVICE_NAME" && echo -e "${GREEN}[+] РџРµСЂРµР·Р°РїСѓС‰РµРЅРѕ${NC}" ;;
     logs)           journalctl -u "$SERVICE_NAME" -f -n 100 ;;
     info)           show_info ;;
     reset-pass)     reset_creds ;;
@@ -993,23 +993,23 @@ case "${1:-}" in
     menu)           "$INSTALL_DIR/tachyon-ui" ctl menu -d "$DATA_DIR" ;;
     *)
         echo ""
-        echo -e "${CYAN}РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’${NC}"
-        echo -e "  ${GREEN}Tachyon-UI CLI${NC} РІР‚вЂќ Р Р€Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘Р Вµ Р С—Р В°Р Р…Р ВµР В»РЎРЉРЎР‹ Р С‘ РЎРЏР Т‘РЎР‚Р С•Р С"
-        echo -e "${CYAN}РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’${NC}"
-        echo "  1) Р СџР С•Р С”Р В°Р В·Р В°РЎвЂљРЎРЉ РЎРѓРЎРѓРЎвЂ№Р В»Р С”Р С‘ Р С‘ РЎРѓРЎвЂљР В°РЎвЂљРЎС“РЎРѓ (info)"
-        echo "  2) Р СџР ВµРЎР‚Р ВµР В·Р В°Р С—РЎС“РЎРѓРЎвЂљР С‘РЎвЂљРЎРЉ Р С—Р В°Р Р…Р ВµР В»РЎРЉ Р С‘ РЎРЏР Т‘РЎР‚Р С• (restart)"
-        echo "  3) Р СџРЎР‚Р С•РЎРѓР СР С•РЎвЂљРЎР‚ Р В»Р С•Р С–Р С•Р Р† Р Р† РЎР‚Р ВµР В°Р В»РЎРЉР Р…Р С•Р С Р Р†РЎР‚Р ВµР СР ВµР Р…Р С‘ (logs)"
-        echo "  4) Р РЋР В±РЎР‚Р С•РЎРѓР С‘РЎвЂљРЎРЉ Р В»Р С•Р С–Р С‘Р Р… Р С‘ Р С—Р В°РЎР‚Р С•Р В»РЎРЉ Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р В°РЎвЂљР С•РЎР‚Р В° (reset-pass)"
-        echo "  5) Р РЋР В±РЎР‚Р С•РЎРѓР С‘РЎвЂљРЎРЉ РЎРѓР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№Р в„– Р С—РЎС“РЎвЂљРЎРЉ Р С—Р В°Р Р…Р ВµР В»Р С‘ web_base_path (reset-path)"
-        echo "  6) Р ВР В·Р СР ВµР Р…Р С‘РЎвЂљРЎРЉ Р С—Р С•РЎР‚РЎвЂљ Р С—Р В°Р Р…Р ВµР В»Р С‘ (set-port)"
-        echo "  7) Р С›РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎРЉ Р С—Р С•РЎР‚РЎвЂљРЎвЂ№ 80/tcp Р С‘ 443/tcp Р Р† РЎвЂћР В°Р ВµРЎР‚Р Р†Р С•Р В»Р Вµ (open-web-ports)"
-        echo "  8) Р С›Р В±Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ Р Т‘Р Р†Р С‘Р В¶Р С•Р С” tachyon-core РЎРѓ GitHub (update-core)"
-        echo "  9) Р С›Р В±Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ Р С—Р В°Р Р…Р ВµР В»РЎРЉ tachyon-ui РЎРѓ GitHub (update-panel)"
-        echo " 10) Р С›РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С‘РЎвЂљРЎРЉ РЎРѓР В»РЎС“Р В¶Р В±РЎС“ (stop)"
-        echo " 11) Р В Р В°РЎРѓРЎв‚¬Р С‘РЎР‚Р ВµР Р…Р Р…Р С•Р Вµ Р СР ВµР Р…РЎР‹ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ (ctl menu)"
-        echo "  0) Р вЂ™РЎвЂ№РЎвЂ¦Р С•Р Т‘"
+        echo -e "${CYAN}в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ${NC}"
+        echo -e "  ${GREEN}Tachyon-UI CLI${NC} вЂ” РЈРїСЂР°РІР»РµРЅРёРµ РїР°РЅРµР»СЊСЋ Рё СЏРґСЂРѕРј"
+        echo -e "${CYAN}в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ${NC}"
+        echo "  1) РџРѕРєР°Р·Р°С‚СЊ СЃСЃС‹Р»РєРё Рё СЃС‚Р°С‚СѓСЃ (info)"
+        echo "  2) РџРµСЂРµР·Р°РїСѓСЃС‚РёС‚СЊ РїР°РЅРµР»СЊ Рё СЏРґСЂРѕ (restart)"
+        echo "  3) РџСЂРѕСЃРјРѕС‚СЂ Р»РѕРіРѕРІ РІ СЂРµР°Р»СЊРЅРѕРј РІСЂРµРјРµРЅРё (logs)"
+        echo "  4) РЎР±СЂРѕСЃРёС‚СЊ Р»РѕРіРёРЅ Рё РїР°СЂРѕР»СЊ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° (reset-pass)"
+        echo "  5) РЎР±СЂРѕСЃРёС‚СЊ СЃРєСЂС‹С‚С‹Р№ РїСѓС‚СЊ РїР°РЅРµР»Рё web_base_path (reset-path)"
+        echo "  6) РР·РјРµРЅРёС‚СЊ РїРѕСЂС‚ РїР°РЅРµР»Рё (set-port)"
+        echo "  7) РћС‚РєСЂС‹С‚СЊ РїРѕСЂС‚С‹ 80/tcp Рё 443/tcp РІ С„Р°РµСЂРІРѕР»Рµ (open-web-ports)"
+        echo "  8) РћР±РЅРѕРІРёС‚СЊ РґРІРёР¶РѕРє tachyon-core СЃ GitHub (update-core)"
+        echo "  9) РћР±РЅРѕРІРёС‚СЊ РїР°РЅРµР»СЊ tachyon-ui СЃ GitHub (update-panel)"
+        echo " 10) РћСЃС‚Р°РЅРѕРІРёС‚СЊ СЃР»СѓР¶Р±Сѓ (stop)"
+        echo " 11) Р Р°СЃС€РёСЂРµРЅРЅРѕРµ РјРµРЅСЋ СѓРїСЂР°РІР»РµРЅРёСЏ (ctl menu)"
+        echo "  0) Р’С‹С…РѕРґ"
         echo ""
-        read -rp "Р вЂ™РЎвЂ№Р В±Р ВµРЎР‚Р С‘РЎвЂљР Вµ Р Т‘Р ВµР в„–РЎРѓРЎвЂљР Р†Р С‘Р Вµ [0-11]: " choice
+        read -rp "Р’С‹Р±РµСЂРёС‚Рµ РґРµР№СЃС‚РІРёРµ [0-11]: " choice
         case "$choice" in
             1) show_info ;;
             2) systemctl restart "$SERVICE_NAME" && show_info ;;
@@ -1030,26 +1030,26 @@ EOFCLI
 chmod +x /usr/local/bin/tachyon-panel
 ln -sf /usr/local/bin/tachyon-panel /usr/local/bin/tachyon-ui-cli 2>/dev/null || true
 
-# РІвЂќР‚РІвЂќР‚ 11. Р ВРЎвЂљР С•Р С–Р С•Р Р†РЎвЂ№Р в„– Р С•РЎвЂљРЎвЂЎРЎвЂРЎвЂљ РІвЂќР‚РІвЂќР‚
+# в”Ђв”Ђ 11. РС‚РѕРіРѕРІС‹Р№ РѕС‚С‡С‘С‚ в”Ђв”Ђ
 echo ""
-echo "РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’"
-ok "Tachyon-UI + Tachyon Core РЎС“РЎРѓР С—Р ВµРЎв‚¬Р Р…Р С• РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р В»Р ВµР Р…РЎвЂ№ Р С‘ Р В·Р В°Р С—РЎС“РЎвЂ°Р ВµР Р…РЎвЂ№!"
-echo "РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’"
+echo "в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ"
+ok "Tachyon-UI + Tachyon Core СѓСЃРїРµС€РЅРѕ СѓСЃС‚Р°РЅРѕРІР»РµРЅС‹ Рё Р·Р°РїСѓС‰РµРЅС‹!"
+echo "в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ"
 echo ""
-echo -e "  Р СџР В°Р Р…Р ВµР В»РЎРЉ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ:     ${CYAN}http://${DISPLAY_HOST}:${PANEL_PORT}${NC}"
-echo -e "  Р РЋРЎвЂљРЎР‚Р В°Р Р…Р С‘РЎвЂ Р В° Р С—Р С•Р Т‘Р С—Р С‘РЎРѓР С”Р С‘:     ${CYAN}http://${DISPLAY_HOST}:${PANEL_PORT}/sub/tachyon-all${NC}"
-echo -e "  Р вЂєР С•Р С–Р С‘Р Р…:                 ${CYAN}admin${NC}"
+echo -e "  РџР°РЅРµР»СЊ СѓРїСЂР°РІР»РµРЅРёСЏ:     ${CYAN}http://${DISPLAY_HOST}:${PANEL_PORT}${NC}"
+echo -e "  РЎС‚СЂР°РЅРёС†Р° РїРѕРґРїРёСЃРєРё:     ${CYAN}http://${DISPLAY_HOST}:${PANEL_PORT}/sub/tachyon-all${NC}"
+echo -e "  Р›РѕРіРёРЅ:                 ${CYAN}admin${NC}"
 if [[ "$IS_FRESH_INSTALL" -eq 1 ]]; then
-echo -e "  Р СџР В°РЎР‚Р С•Р В»РЎРЉ:                ${GREEN}${ADMIN_PASS}${NC}"
+echo -e "  РџР°СЂРѕР»СЊ:                ${GREEN}${ADMIN_PASS}${NC}"
 else
-echo -e "  Р СџР В°РЎР‚Р С•Р В»РЎРЉ:                ${YELLOW}(РЎРѓР С•РЎвЂ¦РЎР‚Р В°Р Р…РЎвЂР Р… РЎРѓРЎС“РЎвЂ°Р ВµРЎРѓРЎвЂљР Р†РЎС“РЎР‹РЎвЂ°Р С‘Р в„– Р С‘Р В· $DATA_DIR/tachyon-ui.yaml)${NC}"
+echo -e "  РџР°СЂРѕР»СЊ:                ${YELLOW}(СЃРѕС…СЂР°РЅС‘РЅ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ РёР· $DATA_DIR/tachyon-ui.yaml)${NC}"
 fi
 echo ""
-echo -e "  Р С›РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљРЎвЂ№Р Вµ Р С—Р С•РЎР‚РЎвЂљРЎвЂ№:        ${GREEN}${PANEL_PORT}/tcp (Р С—Р В°Р Р…Р ВµР В»РЎРЉ), 8441-8472/tcp+udp (32 Р С—РЎР‚Р С•РЎвЂљР С•Р С”Р С•Р В»Р В°)${NC}"
-echo -e "  CLI-Р СР ВµР Р…РЎР‹ РЎС“Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘РЎРЏ:   ${GREEN}tachyon-panel${NC} (Р С‘Р В»Р С‘ tachyon-panel {info|restart|logs|reset-pass|reset-path|set-port|open-web-ports})"
-echo -e "  Р С™Р В°РЎвЂљР В°Р В»Р С•Р С– РЎС“РЎРѓРЎвЂљР В°Р Р…Р С•Р Р†Р С”Р С‘:     ${INSTALL_DIR}"
-echo -e "  Р С™Р В°РЎвЂљР В°Р В»Р С•Р С– Р Т‘Р В°Р Р…Р Р…РЎвЂ№РЎвЂ¦:        ${DATA_DIR}"
-echo -e "  Р вЂР С‘Р Р…Р В°РЎР‚Р Р…РЎвЂ№Р в„– РЎвЂћР В°Р в„–Р В» РЎРЏР Т‘РЎР‚Р В°:    ${CORE_BIN_PATH}"
-echo -e "  Р Р€Р С—РЎР‚Р В°Р Р†Р В»Р ВµР Р…Р С‘Р Вµ РЎРѓР В»РЎС“Р В¶Р В±Р С•Р в„–:    systemctl {status|restart|stop} ${SERVICE_NAME}"
+echo -e "  РћС‚РєСЂС‹С‚С‹Рµ РїРѕСЂС‚С‹:        ${GREEN}${PANEL_PORT}/tcp (РїР°РЅРµР»СЊ), 8441-8472/tcp+udp (32 РїСЂРѕС‚РѕРєРѕР»Р°)${NC}"
+echo -e "  CLI-РјРµРЅСЋ СѓРїСЂР°РІР»РµРЅРёСЏ:   ${GREEN}tachyon-panel${NC} (РёР»Рё tachyon-panel {info|restart|logs|reset-pass|reset-path|set-port|open-web-ports})"
+echo -e "  РљР°С‚Р°Р»РѕРі СѓСЃС‚Р°РЅРѕРІРєРё:     ${INSTALL_DIR}"
+echo -e "  РљР°С‚Р°Р»РѕРі РґР°РЅРЅС‹С…:        ${DATA_DIR}"
+echo -e "  Р‘РёРЅР°СЂРЅС‹Р№ С„Р°Р№Р» СЏРґСЂР°:    ${CORE_BIN_PATH}"
+echo -e "  РЈРїСЂР°РІР»РµРЅРёРµ СЃР»СѓР¶Р±РѕР№:    systemctl {status|restart|stop} ${SERVICE_NAME}"
 echo ""
-echo "РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’РІвЂўС’"
+echo "в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ"
