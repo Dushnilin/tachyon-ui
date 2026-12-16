@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.18` + `tachyon-core 0.7.7-beta.7`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
+A lightweight, self-contained control panel for `tachyon-core` written in pure Rust (`v0.5.19` + `tachyon-core 0.7.7-beta.7`): a single static binary with zero C dependencies or external runtimes, unified `tachyon-ui.yaml` configuration (`schema: tachyon/v1`), an embedded single-page UI (`ui.html`) with 16 built-in themes + **Unified Setup Wizard** (`Standalone` / `Master + Fleet` up to 50 nodes / `Child` + Credentials Vault), **TOTP 2FA & Admin IP Allowlist**, **S3 / R2 / WebDAV Cloud Backups**, **Squads & SRR**, **VPS Billing + Host Bandwidth Guard (`80%`/`95%`) + Soft FUP + RRD Analytics (`24h/7d/30d/90d`)**, **HMAC Event Webhooks**, **1-Click Cloudflare WARP / WARP+**, native **Telegram MTProxy (Fake-TLS)** (`mode: "telegram"`, `ee...`), upgraded balancer drawer with scrollable node search & strict selection, dynamic balancer selectors (`@all`, `@country:<CC>`, `@proto:<family>`, `@node:<id>`), a dual-protocol HTTP + HTTPS / **Dual-Stack IPv6 (`::`)** web stack, **Decoy Reverse Proxy**, **Multi-Domain Profiles (`SubOnly`, `CdnIpPool`, `ECH`, `Split xHTTP`)**, **Unified 443 Front (shared SNI, Naive HTTPS, pooled `h2c` HTTP/2)**, **RBAC & Scoped API Keys (`tyk_*`) + OpenAPI 3.1.0**, **`tachyon-panel ctl`** server CLI, multi-format subscription path suffixes + **Bulk Create** & CSV/JSON migration, and unified **`Master ↔ Child`** clustering with instant auto-sync and **Offline-First Delta Sync**.
 
-> **New in `v0.5.18`:** Fixed **Route Rule-Sets & Inbounds checkbox grid overlap** in the Routing Rule Editor modal and added live search filtering + selected count; upgraded **Centralized Cluster Rolling Update** with live auto-polling progress, per-node stage/version/health reporting (panel + core), safe pause-on-first-error + resume queue, optional update-Master-last mode, rollback detection, history log, and Telegram summaries (`#14`); and added **resilient cluster sync retry policy, separated Panel / Core / VPN / Sync node statuses (`Online` / `Degraded` / `Offline`), and Master HA witness-quorum + replica-freshness Split-Brain guard** (`#15`).
+> **New in `v0.5.19`:** Fixed **node traffic saturation (`16777216.0 TB` / `u64::MAX`)** caused by cluster traffic feedback loops: split `ClientRecord` remote deltas (`remote_up` / `remote_down`) so `GET /api/inbounds/client-stats` exports only local traffic, halted managed-node polling on `Standby` (`Master HA`) nodes + added self-loop (`instance_id`) guards and `remote_client_traffic` baseline preservation across HA replication, added automatic startup cleanup (`sanitize_corrupted_traffic_counters`) for legacy `u64::MAX` / `Host BW` counters on `tachyon-ui.yaml` load, and capped anomalous unpatched child readings/poll deltas (`>= 1 EB` / `> 100 TiB`).
+>
+> **Earlier in `v0.5.18`:** Fixed **Route Rule-Sets & Inbounds checkbox grid overlap** in the Routing Rule Editor modal and added live search filtering + selected count; upgraded **Centralized Cluster Rolling Update** with live auto-polling progress, per-node stage/version/health reporting (panel + core), safe pause-on-first-error + resume queue, optional update-Master-last mode, rollback detection, history log, and Telegram summaries (`#14`); and added **resilient cluster sync retry policy, separated Panel / Core / VPN / Sync node statuses (`Online` / `Degraded` / `Offline`), and Master HA witness-quorum + replica-freshness Split-Brain guard** (`#15`).
 >
 > **Earlier in `v0.5.17`:** Added **Active/Standby Master HA with DNS failover** (Cloudflare, REG.RU API 2, and manual mode, continuous replication of subscriptions/users/policies while preserving the Standby node's own VPN config, readiness & TLS `:443` verification, and Split-Brain fencing, `#13`); **automatic custom `systemd` unit detection, pre-swap binary validation, and verified restart with auto-rollback** during panel self-update (`#9`); **Child CPU% and RAM telemetry sync** on Master (`#10`); **Telegram HA Standby sync of API outbound routing and invite-only mode** with missing-outbound warnings (`#11`); and **automatic `mtr`/`traceroute` installation in `install.sh` plus UDP-aware inbound probing** (`TUIC`, `Hysteria2`, `AmneziaWG`, etc., `#12`).
 >
@@ -42,7 +44,7 @@ A lightweight, self-contained control panel for `tachyon-core` written in pure R
 
 ---
 
-## Key Features (version `v0.5.18`)
+## Key Features (version `v0.5.19`)
 
 | Subsystem | Capabilities |
 | :--- | :--- |
@@ -103,7 +105,7 @@ See [Chapter 1](docs/en/01-installation-and-cli.md) for environment flags (`ADMI
 
 ---
 
-## Documentation Index (`v0.5.18`)
+## Documentation Index (`v0.5.19`)
 
 0. [Complete End-to-End Guide: From Fresh Server to Production](docs/en/00-complete-guide.md)
 1. [Installation, Container Build, Source Build, Sign-In & CLI](docs/en/01-installation-and-cli.md)
