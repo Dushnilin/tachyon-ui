@@ -1,5 +1,22 @@
 # История изменений Tachyon-UI
 
+## v0.6.0 (2026-12-16)
+
+Релиз надёжности Telegram-бота в кластере: выдача единых ссылок подписки строго с канонического домена Master-ноды, жёсткая защита от Split-Brain polling на дочерних/резервных узлах и полная кластерная синхронизация перевыпуска ключа подписки.
+
+### Исправления и улучшения
+- **Защита от Split-Brain polling Telegram-бота на Child/Standby-нодах (`src/cluster_ops.rs`, `src/tg_bot.rs`, `src/api.rs`):**
+  - Функция `evaluate_tg_bot_ha_decision()` теперь возвращает `Disabled` для узлов в роли `child`, если они не находятся в активном HA-режиме `standby` — дочерние ноды больше не конкурируют с Master за `getUpdates` при наличии скопированного или локально включённого токена.
+  - При смене или сбросе `standby_node_id` через `POST /api/cluster/tg-ha/config` и `POST /api/cluster/master-ha/config` старый резервный узел автоматически отзывается через `revoke_tg_ha_on_node()` (`{"revoke": true}` в `/api/cluster/tg-ha/sync`: отключение бота, очистка токена и сброс роли в `standalone`).
+  - Перевод узла в `panel_role == "child"` через `POST /api/cluster/role` автоматически отключает локального standalone-бота.
+  - В `spawn_tg_bot_loop()` добавлены проверка свежести heartbeat/репликации, блокировка ложного автопромоушена при пустом `master_panel_url`, независимая перепроверка доступности Master (`check_master_reachability_independent()`) и обработка HTTP `409 Conflict` от Telegram API.
+- **Канонический домен Master-ноды для ссылок подписки в Telegram-боте (`src/domains.rs`, `src/master_ha.rs`, `src/tg_bot.rs`, `src/cluster_ops.rs`, `src/api.rs`):**
+  - Добавлена `resolve_master_subscription_origin()`: приоритетно выбирается активный `DomainRole::SubOnly` / `sub_public_url`, на `Child`/`Standby` исключается откат на локальный `web_domain`/`tls_domain`/`public_host` узла (используется `panel_public_url` / `master_panel_url`), а на `Master` корректно вычисляется origin с учётом домена и HTTPS-профиля.
+  - Выделена `derive_master_panel_api_url()` (с сохранением `web_base_path`, кастомного порта и HTTPS-профиля); `sub_public_url`, `panel_public_url`, `sub_path` и `master_panel_url` теперь передаются и сохраняются при TG HA sync, репликации Master HA и подключении дочерней ноды.
+  - `resolve_sub_base_url()` в Telegram-боте переведена на `resolve_sub_base_url_for_store()` с использованием `resolve_master_subscription_origin()`.
+- **Полная синхронизация перевыпуска подписки в боте (`sub_rotate` в `src/tg_bot.rs`):**
+  - При смене ключа подписки (`sub_rotate`) теперь также обновляется `sub_id` во всех заказах пользователя (`tg_bot.orders`) и запускается `spawn_sync_managed_nodes_clients()` для немедленного перевыпуска на дочерних серверах кластера.
+
 ## v0.5.19 (2026-12-16)
 
 Патч-релиз стабильности кластера: устранение переполнения статистики трафика нод (`16777216.0 TB` / `u64::MAX`) и защита от петель обратной связи.
